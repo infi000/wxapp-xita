@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "dist/",
-  "projectname": "mydemo1",
+  "projectname": "烯铊科探",
   "description": "test",
-  "appid": "wx772ff4b63e617a3a",
+  "appid": "wxebffe4cf6de33f12",
   "setting": {
     "urlCheck": false,
     "es6": false,

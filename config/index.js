@@ -1,5 +1,5 @@
 const config = {
-  projectName: 'mydemo1',
+  projectName: '烯铊科探',
   date: '2020-6-21',
   designWidth: 750,
   deviceRatio: {
