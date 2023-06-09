@@ -2,6 +2,7 @@ const MOCK = 'http://easy-mock.sftcwl.com/mock/5f6a20a67266ef5678785185/wxschool
 const MOCK2 = 'http://easy-mock.sftcwl.com/mock/5f1a8bf410c3f359faddc7df/test';
 const yjw_test = 'https://dev.tangguostore.com/index.php/MiniApi';
 const yjw = 'https://dev.tangguostore.com/index.php/MiniApi';
+const community = 'http://heshenghui.zhiheworld.com';
 const WxApiRoot = yjw;
 // https://www.tangguostore.com/index.php/MiniApi/CC/myowns?openid=oKDX35X2NHYdiZdb8ukgFZmqwM8M
 export default {
@@ -49,4 +50,9 @@ export default {
   picketCheck:   WxApiRoot + '/Picket/check', //	验票
   modifyAddress:   WxApiRoot + '/Order/modifyaddress', //	修改订单地址
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
+
+  // 社区相关接口
+  channel:   community + '/api/community', //	获取频道接口
+  communityList:   community + '/api/post', //	根据频道ID获取列表信息
+  communityDetail:   community + '/api/post/', //	获取详情
 };

@@ -1,0 +1,34 @@
+.index {
+//     width: 100%;
+//    height: 900px;
+//    background-color: aquamarine;
+}
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #fff;
+    padding-bottom: 10px;
+}
+// 内容居中显示
+.icon-left {
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+}
+.icon-right {
+    display: flex;
+    justify-content:flex-end;
+    align-items: center;
+}
+
+.content {
+    background-color: #f8fafe;
+}
+
+.fab-btn {
+    position: fixed; 
+    top: 82%;
+    left: 80%;
+    z-index: 11;
+}

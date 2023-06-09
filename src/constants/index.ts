@@ -9,7 +9,8 @@ export const ROUTER_NAME_MAP = {
     main:'Main',
     goodGoods:'GoodGoods',
     photowall:'PhotoWall',
-    me:'Me'
+    me:'Me',
+    community: 'Community'
 };
 
 export const ORDER_OTYPE_MAP = new Map([

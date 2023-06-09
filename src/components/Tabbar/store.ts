@@ -14,6 +14,12 @@ export default {
         selectedImage: goodsSelected,
       },
       {
+        title: '社区',
+        type: ROUTER_NAME_MAP.community,
+        image: goods,
+        selectedImage: goodsSelected,
+      },
+      {
         title: '我的',
         type: ROUTER_NAME_MAP.me,
         image: Home,

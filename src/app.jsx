@@ -60,7 +60,9 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
-
+        'pages/Community/index',
+        'pages/CommunityDetail/index',
+        'pages/Community/Add/index',
       // 'pages/PicketQr/index',
       'pages/Main/index',
       'pages/Choujiang/index',
@@ -77,6 +79,7 @@ class App extends Component {
       'pages/SearchRes/index',
       'pages/Collect/index',
       'pages/SortPage/index',
+      
     ],
     window: {
       backgroundTextStyle: 'light',

@@ -1,0 +1,31 @@
+.index {
+    width: 100%;
+    
+    background-color: #F7F7F7;
+}
+.user {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.article {
+    background-color:#fff;
+    padding: 15px;
+}
+
+.reply {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50rpx;
+    font-size: 25px;
+    color: #999;
+
+    .message-icon {
+        margin-right: 10rpx;
+    }
+}
+
+
+
