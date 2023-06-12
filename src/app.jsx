@@ -61,11 +61,12 @@ class App extends Component {
     pages: [
         //  'pages/ZcyTest/index',
         // 'pages/Lease/index',
-        'pages/Community/index',
-        'pages/CommunityDetail/index',
-        'pages/Community/Add/index',
+        // 'pages/Community/index',
+  
       // 'pages/PicketQr/index',
       'pages/Main/index',
+      'pages/CommunityDetail/index',
+      'pages/Community/Add/index',
       'pages/Choujiang/index',
       'pages/SetAddrId/index',
       'pages/PicketResult/index',
