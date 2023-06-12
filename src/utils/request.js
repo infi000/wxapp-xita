@@ -9,7 +9,6 @@ function request(url, data = {}, method = 'GET') {
   let header = {
     'Content-Type': 'application/json',
   };
-  console.log('12312332131312313212')
   try {
     var value = Taro.getStorageSync('wxUserInfo'); 
     // var value = {openid: '888888'} ; // todo 测试用

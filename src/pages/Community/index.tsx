@@ -21,9 +21,9 @@ const Community = () => {
     setCurrentChildTab(value);
   }
 
-  const channel= async() => {
+  const channel= () => {
     setLoading(true);
-    await getChannel().then((result) => {
+    getChannel().then((result) => {
       for (let index in result) {
         result[index]['title'] = result[index]['name'];
       }
