@@ -9,7 +9,8 @@ import order from '@/pages/Order/store';
 import myvip from '@/pages/MyVip/store';
 import photoWall from '@/pages/PhotoWall/store';
 import reserve from '@/pages/Reserve/store';
+import lease from '@/pages/Lease/store';
 
 export default [
-  main,tabbar,address,goodsShow,goodGoods,order,collect,myvip,photoWall, reserve
+  main,tabbar,address,goodsShow,goodGoods,order,collect,myvip,photoWall, reserve, lease
 ]

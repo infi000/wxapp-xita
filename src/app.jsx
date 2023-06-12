@@ -86,7 +86,7 @@ class App extends Component {
     window: {
       backgroundTextStyle: 'light',
       navigationBarBackgroundColor: '#fff',
-      navigationBarTitleText: '糖',
+      navigationBarTitleText: '烯铊科探',
       navigationBarTextStyle: 'black',
     },
     subpackages: [

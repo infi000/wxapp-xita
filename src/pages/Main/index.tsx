@@ -18,7 +18,7 @@ const Main = (props) => {
     //   console.log(res.target)
     // }
     return {
-      title: '糖',
+      title: '烯铊科探',
       path: '/pages/Main/index'
     }
   })
