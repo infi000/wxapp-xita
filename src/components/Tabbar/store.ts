@@ -14,6 +14,12 @@ export default {
         selectedImage: goodsSelected,
       },
       {
+        title: '预约',
+        type: ROUTER_NAME_MAP.reserve,
+        image: Home,
+        selectedImage: HomeSelected,
+      },
+      {
         title: '我的',
         type: ROUTER_NAME_MAP.me,
         image: Home,

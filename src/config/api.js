@@ -49,4 +49,7 @@ export default {
   picketCheck:   WxApiRoot + '/Picket/check', //	验票
   modifyAddress:   WxApiRoot + '/Order/modifyaddress', //	修改订单地址
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
+  choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
+  experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
+
 };
