@@ -1,16 +1,21 @@
-import Taro, { useState, useReachBottom, useEffect,useDidShow } from '@tarojs/taro';
-import { View, Text, ScrollView } from '@tarojs/components';
-import { AtTabs, AtTabsPane, AtFab } from 'taro-ui'
+import Taro, { useState, useEffect,useDidShow } from '@tarojs/taro';
+import { View, Text } from '@tarojs/components';
+import { AtTabs, AtTabsPane, AtFab, AtToast } from 'taro-ui'
 
-import Recomend from './Modules/recomend';
+// import Recomend from './Modules/recomend';
+import Recomend from './Modules/recomenda';
 
 import './index.scss';
+
 import { getChannel } from './services';
+
 
 const Community = () => {
   const state = {
     currentChildTab: 0,
   };
+
+  const [loading, setLoading] = useState(false)
 
   const [currentChildTab, setCurrentChildTab] = useState(state.currentChildTab);
   const [currentChildTabData, setCurrentChildTabData] = useState([]);
@@ -20,11 +25,13 @@ const Community = () => {
   }
 
   const channel= async() => {
+    setLoading(true);
     await getChannel().then((result) => {
       for (let index in result) {
         result[index]['title'] = result[index]['name'];
       }
       setCurrentChildTabData(result)
+      setLoading(false);
     })
   }
 
@@ -35,15 +42,19 @@ const Community = () => {
     channel();
   })
 
+  // useReachBottom(()=>{
+  //   console.log("分页")
+  // })
+
   // 发布新内容
   const dumpSendPage = () => {
     Taro.navigateTo({
-      url: "/pages/Community/Add/index"
+      url: "/pages/Community/Add/index?cid="+currentChildTab
     });
   }
 
   return (
-    <View className='index'>
+    <View className='comunity-warp'>
       <View className='header'>
         <AtTabs
           current={currentChildTab}
@@ -52,11 +63,9 @@ const Community = () => {
           onClick={handleClickChildTab}>
              {currentChildTabData.map((item,i)=>(
             <AtTabsPane key={item.id} current={currentChildTab} index={i}>
-              {/* <View key={"View_"+item.id} style='font-size:18px; width: 100%; overflow: hidden;'> */}
-                <ScrollView key={"ScrollView_"+item.id}>
+              <View style='font-size:18px; width: 100%; height: 100vh;overflow-y: auto;'>
                   <Recomend key={"Recomend_"+item.id} cid={item.id}></Recomend>
-                </ScrollView>
-              {/* </View> */}
+              </View>
             </AtTabsPane>
           ))}
         </AtTabs>
@@ -69,7 +78,7 @@ const Community = () => {
           <Text className='at-fab__icon at-icon at-icon-add'></Text>
         </AtFab>
       </View>
-
+      <AtToast isOpened={loading} text={"加载中"} icon="{icon}"></AtToast>
     </View>
   );
 }

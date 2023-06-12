@@ -1,34 +1,75 @@
-import Taro, { useState } from '@tarojs/taro';
+import Taro, { useState, useRouter, useEffect } from '@tarojs/taro';
 import { View } from '@tarojs/components';
 import { AtAvatar, AtIcon, AtFloatLayout, AtTextarea, AtButton } from 'taro-ui'
 
 
 import './index.scss';
 import Comment from './Modules/Comment';
+import { getDetail, reply } from './services';
 
 const CommunityDetail = () => {
 
-  const [title, setTitle] = useState("这里是文章标题");
-  const [nickname, setNickname] = useState("昵称");
-  const [articleDate, setArticleDate] = useState("2023-06-05");
+  const [title, setTitle] = useState("");
+  const [nickname, setNickname] = useState("");
+  const [avatar, setAvatar] = useState("");
+  const [articleDate, setArticleDate] = useState("");
+  const [comments, setComments] = useState<any>([]);
+  const [content, setContent] = useState<any>();
+
+  const [postId, setPostId] = useState<any>(0);
+  const [fatherId, setFatherId] = useState<any>();
+
+  const [commentDetail, setCommentDetail] = useState<any>([]);
+  const commentChange = (value, event) => {
+    setCommentDetail(value);
+  }
+
+  const router = useRouter();
 
   const [atFloatLayoutStatus, setAtFloatLayoutStatus] = useState(false);
   const changeAtFloatLayoutStatus = (status) => {
-    setAtFloatLayoutStatus(atFloatLayoutStatus => status);
+    setAtFloatLayoutStatus(true);
   }
+
   // 回复弹窗关闭事件
   const atFloatLayoutOnClose = () => {
     // 初始化当前回复用户临时信息
+    setAtFloatLayoutStatus(false);
   }
 
-  const [content, setContent] = useState<any>();
-  const contentChange = (value, event) => {
-    setContent(content => value);
-  }
-
+  
+  
   const send = () => {
-    console.log("send:", title, content)
+    console.log("send:", title, commentDetail)
+    reply({
+      content: commentDetail,
+      post_id: parseInt(postId),
+      // father_id: fatherId
+    })
+
+    setAtFloatLayoutStatus(false)
+    getDetailData();
   }
+
+  const getDetailData = async () => {
+    let articleId = router.params.id
+    console.log("articleId", articleId);
+    await getDetail(articleId).then((res) => {
+      console.log("帖子详情：", res);
+      setTitle(res.title)
+      setNickname(res.user.nickname)
+      setAvatar(res.user.avatar)
+      setArticleDate(res.created_at)
+      setContent(res.content)
+      setComments(res.reply);
+      setPostId(res.id);
+      // setFatherId(res.father_id)
+    });
+  }
+
+  useEffect(()=>{
+    getDetailData();
+  }, [])
 
   return (
     <View className='index'>
@@ -37,7 +78,7 @@ const CommunityDetail = () => {
 
         <View className='user'>
           <View className='avatar'>
-            <AtAvatar circle image='https://jdc.jd.com/img/200'></AtAvatar>
+            <AtAvatar circle image={avatar}></AtAvatar>
           </View>
           <View className='at-article__info'>
             <View className='nickname'>{nickname}</View>
@@ -45,7 +86,7 @@ const CommunityDetail = () => {
           </View>
         </View>
 
-        <View className='at-article__p'>这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文这里是正文</View>
+        <View className='at-article__p'>{content}</View>
         <View className='reply'>
           <View onClick={changeAtFloatLayoutStatus}>
             <AtIcon className='message-icon' value='message' size='20' color='#999'></AtIcon>
@@ -53,13 +94,13 @@ const CommunityDetail = () => {
           </View>
         </View>
       </View>
-      <Comment></Comment>
+      <Comment datalist={comments} getDetail={getDetailData}></Comment>
       <AtFloatLayout isOpened={atFloatLayoutStatus} onClose={atFloatLayoutOnClose} title={"回复：" + nickname}>
         <View className='content'>
           <AtTextarea
             height={300}
-            value={content}
-            onChange={contentChange}
+            value={commentDetail}
+            onChange={commentChange}
             maxLength={400}
             placeholder='请输入回复内容'
           />

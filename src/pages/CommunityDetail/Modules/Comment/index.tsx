@@ -1,27 +1,35 @@
-import Taro, { Component, useState } from '@tarojs/taro';
-import { View, Text, Image, RichText, Editor, Button } from '@tarojs/components';
+import Taro, { useState } from '@tarojs/taro';
+import { View, Text } from '@tarojs/components';
 import { AtAvatar, AtIcon, AtFloatLayout, AtTextarea, AtButton } from 'taro-ui'
 
 import "taro-ui/dist/style/components/article.scss";
 
 import './index.scss';
 
-const Comment = () => {
+import { reply } from '../../services';
+
+const Comment = (props) => {
+
+    const [postId, setPostId] = useState(0);
+    const [fatherId, setFatherId] = useState(0);
+
 
     // 当前回复用户临时信息
-
-    const [message, setMessage] = useState("这个是一级评论，这个是一级评论，这个是一级评论，这个是一级评论");
-
     const [atFloatLayoutStatus, setAtFloatLayoutStatus] = useState(false);
     const changeAtFloatLayoutStatus = (event) => {
-        // console.log("changeAtFloatLayoutStatus:", event)
+        console.log("changeAtFloatLayoutStatus:", event)
+        let postId = event.currentTarget.dataset.postid
+        let fatherId = event.currentTarget.dataset.fatherid
+        setPostId(postId);
+        setFatherId(fatherId);
 
-        setAtFloatLayoutStatus(atFloatLayoutStatus => event);
+        setAtFloatLayoutStatus(true);
     }
     // 回复弹窗关闭事件
     const atFloatLayoutOnClose = () => {
         // 初始化当前回复用户临时信息
         console.log("回复弹窗关闭：初始化当前回复用户临时信息");
+        setAtFloatLayoutStatus(false);
     }
 
     const [content, setContent] = useState<any>();
@@ -31,50 +39,45 @@ const Comment = () => {
 
     const send = () => {
         console.log("send:", content)
+        reply({
+            content: content,
+            post_id: postId,
+            father_id: fatherId
+        })
+      
+        setAtFloatLayoutStatus(false)
+        props.getDetail();
     }
 
     return (
-        <View className='index'>
-            <View className='at-article comment'>
-                <View className='comment-header'>
-                    <View className='user'>
-                        <AtAvatar circle image='https://jdc.jd.com/img/200' size='small'></AtAvatar>
-                        <Text className='at-article__info nickname'>Nickname</Text>
+        <View className='comment-warp'>
+           
+            {props.datalist.length >0 ? props.datalist.map((item, index) => (
+                <View key={index} className='at-article comment'>
+                    <View className='comment-header'>
+                        <View className='user'>
+                            <AtAvatar circle image={item.user.avatar} size='small'></AtAvatar>
+                            <Text className='at-article__info nickname'>{item.user.nickname}</Text>
+                        </View>
+                        <Text className='at-article__info comment-date'>{item.created_at}</Text>
                     </View>
-                    <Text className='at-article__info comment-date'>2023-06-06 12:58:29</Text>
+                    <View className='at-article__p level-1-comment'>{item.content}</View>
+                    {item.reply.length > 0?(
+                    <View className='at-article__p level-2-comment'>
+                        {item.reply.map((itemChild, i) => (
+                            <View key={i}><b>{itemChild.user.nickname}：</b>{itemChild.content}</View>
+                        ))}
+                    </View>
+                    ):''}
+                    <View className='reply'>
+                        <View data-postid={item.post_id} data-fatherid={item.id} onClick={changeAtFloatLayoutStatus}>
+                            <AtIcon className='message-icon' value='message' size='17' color='#999'></AtIcon>
+                            回复
+                        </View>
+                    </View>
                 </View>
-                <View className='at-article__p level-1-comment'><b>微信用户: </b>{message}</View>
-                <View className='at-article__p level-2-comment'>
+            )):''}           
 
-                    <View><b>微信用户2: </b>dasdasdasdasdsa</View>
-                    <View><b>微信用户2: </b>dasdasdasdasdsa</View>
-                </View>
-                <View className='reply'>
-                    <View data-user={"微信用户"} onClick={changeAtFloatLayoutStatus}>
-                        <AtIcon className='message-icon' value='message' size='17' color='#999'></AtIcon>
-                        回复
-                    </View>
-                </View>
-            </View>
-            <View className='at-article comment'>
-                <View className='comment-header'>
-                    <View className='user'>
-                        <AtAvatar circle image='https://jdc.jd.com/img/200' size='small'></AtAvatar>
-                        <Text className='at-article__info nickname'>Nickname</Text>
-                    </View>
-                    <Text className='at-article__info comment-date'>2023-06-06 12:58:29</Text>
-                </View>
-                <View className='at-article__p level-1-comment'><b>微信用户: </b>{message}</View>
-                <View className='at-article__p level-2-comment'>
-                    <b>微信用户2: </b>dasdasdasdasdsa
-                </View>
-                <View className='reply'>
-                    <View onClick={changeAtFloatLayoutStatus}>
-                        <AtIcon className='message-icon' value='message' size='17' color='#999'></AtIcon>
-                        回复
-                    </View>
-                </View>
-            </View>
             <AtFloatLayout isOpened={atFloatLayoutStatus} onClose={atFloatLayoutOnClose} title="回复">
                 <View className='content'>
                     <AtTextarea

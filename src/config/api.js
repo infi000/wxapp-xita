@@ -55,4 +55,7 @@ export default {
   channel:   community + '/api/community', //	获取频道接口
   communityList:   community + '/api/post', //	根据频道ID获取列表信息
   communityDetail:   community + '/api/post/', //	获取详情
+  uploadImg: community + '/api/upload/file', //	上传图片
+  send: community + '/api/post', //	发帖
+  reply: community + '/api/reply', //	回复
 };

@@ -19,12 +19,14 @@ function request(url, data = {}, method = 'GET') {
   if (method === 'FORM') {
     data.append('openid', openid);
     header = {
-      "Content-Type": "application/x-www-form-urlencoded"
+      "Content-Type": "application/x-www-form-urlencoded",
+      'Authorization': 'Bearer agXvPnn-VFwDrOWUymLVopN1_xeFWxzE_1678028883'
     }
   } else if (method === 'POST') {
     data = { openid, ...data };
     header = {
-      "Content-Type": "application/x-www-form-urlencoded"
+      "Content-Type": "application/x-www-form-urlencoded",
+      'Authorization': 'Bearer agXvPnn-VFwDrOWUymLVopN1_xeFWxzE_1678028883'
     }
   }else {
     data = { openid, ...data };
@@ -133,6 +135,60 @@ request.formData = (url, data) => {
           }
         } else {
           console.log("res",res);
+          showErrorToast(res.data.errdata);
+        }
+      },
+      fail: function(err) {
+        console.log(err);
+        showErrorToast('接口错误')
+        // reject(err);
+      },
+    });
+  });
+};
+
+request.uploadFile = (url, data) => {
+  let openid = '';
+  try {
+    var value = Taro.getStorageSync('wxUserInfo');
+    if (value) {
+      openid = value.openid;
+    }
+  } catch (e) {}
+
+  return new Promise(function(resolve, reject) {
+    Taro.uploadFile({
+      url:url,
+      filePath:data,
+      name: 'file',
+      formData: {
+        'openid': openid,
+        ...data
+      },
+      header:{
+        'content-type': 'multipart/form-data',
+        'Authorization': 'Bearer agXvPnn-VFwDrOWUymLVopN1_xeFWxzE_1678028883'
+      },
+      success: function(res) {
+        if (res.statusCode == 200) {
+          res.data = JSON.parse(res.data);
+            // resolve(res.data);
+          if (res.data.errno == 501) {
+            
+          } else if (res.data.res == 'succ') {
+            resolve(res.data.data);
+          } else {
+            // Taro.showModal({
+            //   title: '错误信息',
+            //   content: res.data.errmsg,
+            //   showCancel: false
+            // });
+            console.log("res1",res);
+            showErrorToast(res.data.errdata);
+            // reject(res.data.errdata);
+          }
+        } else {
+          console.log("res2",res);
           showErrorToast(res.data.errdata);
         }
       },

@@ -60,6 +60,7 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
+        // 'pages/Lease/index',
         'pages/Community/index',
         'pages/CommunityDetail/index',
         'pages/Community/Add/index',

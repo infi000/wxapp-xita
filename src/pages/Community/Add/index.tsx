@@ -1,12 +1,13 @@
-import Taro, { useState } from '@tarojs/taro';
+import Taro, { useState, useRouter } from '@tarojs/taro';
 import { View } from '@tarojs/components';
-import { AtInput, AtTextarea, AtButton } from 'taro-ui'
+import { AtInput, AtTextarea, AtButton,AtImagePicker } from 'taro-ui'
 
 
 import './index.scss';
+import { upload, sendContent } from './services';
 
 const DetailAdd = () => {
-
+    const router = useRouter();
     const [title, setTitle] = useState<any>();
     const titleChange = (value, event) => {
         setTitle(title=>value);
@@ -17,14 +18,74 @@ const DetailAdd = () => {
         setContent(content=>value);
     }
 
-    const send = () => {
-        console.log("send:", title, content)
+    const send = async() => {
+        console.log("send:", title, content, files)
+        let ret = {
+            comunity_id: router.params.cid,
+            title: title,
+            content: content,
+            image: '',
+            images: [] as any []
+        };
+        // 先上传文件
+        let images = [] as any []
+        if(files.length > 0){
+            for(let i=0; i<files.length; i++) {
+                let uploadRes = await upload(files[i].url)
+                // uploadRes = JSON.parse(uploadRes);
+                
+                images.push(uploadRes.path);
+            }
+            ret.image = images[0];
+            ret.images = images;
+        }
+        console.log("uploadImgUrl", images);
+        // 获取文件地址后，提交后台
+        let sendRes = await sendContent(ret);
+        if(sendRes){
+            setTitle('');
+            setContent('');
+            setFiles([]);
+            Taro.showToast({
+                title:'发布成功',
+                duration:2000,
+                icon:'success',  
+                mask:true,
+            })
+            Taro.navigateTo({
+                url: "/pages/Community/index"
+            });
+        }else{
+            setTitle('');
+            setContent('');
+            setFiles([]);
+            Taro.showToast({
+                title:'发布失败',
+                duration:2000,
+                icon:'success',  
+                mask:true,
+            })
+        }
+    }
+
+
+    const [files, setFiles] = useState<any>([])
+    const imagePickerChange = (event) => {
+        console.log("imagePickerChange", event)
+        setFiles([...event])
+    }
+    const imagePickerFail = (event) => {
+        console.log("imagePickerFail", event)
+    }
+    const imagePickerImageClick = (event) => {
+        console.log("imagePickerImageClick", event)
     }
 
     return (
         <View className='container'>
-            <View className='title'>
+            <View>
                 <AtInput
+                    className='title'
                     name='title'
                     type='text'
                     placeholder='请输入标题'
@@ -34,13 +95,22 @@ const DetailAdd = () => {
             </View>
             <View className='content'>
                 <AtTextarea
-                    height={800}
+                    className='detail-add-content'
+                    // height={400}
                     value={content}
                     onChange={contentChange}
                     maxLength={400}
                     placeholder='请输入文章内容'
                 />
             </View>
+            <AtImagePicker
+                length={3}
+                count={9}
+                files={files}
+                onChange={imagePickerChange}
+                onFail={imagePickerFail}
+                onImageClick={imagePickerImageClick}
+            />
             <View className='send-btn'>
                 <AtButton type='primary' onClick={send}>发布</AtButton>
             </View>

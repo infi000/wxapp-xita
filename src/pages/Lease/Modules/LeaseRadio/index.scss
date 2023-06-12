@@ -1,0 +1,53 @@
+
+
+.LeaseRadio-warp {
+    width: 160px;
+    border: 1px solid #DCDFE6;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-left: 0.2rem;
+    margin-top: 0rem;
+    margin-bottom: 0.1rem;
+}
+.LeaseRadio-warp-selector {
+    width: 160px;
+    border: 1px solid #E6A23C;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-left: 0.2rem;
+    margin-top: 0rem;
+    margin-bottom: 0.1rem;
+}
+
+.LeaseRadio-name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 10px;
+    color: #606266;
+
+}
+
+.LeaseRadio-money {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #909399;
+    font-size: 23px;
+}
+
+.LeaseRadio-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    color: #E6A23C;
+    font-size: 26px;
+
+    .at-icon {
+        margin-right: 10px;
+    }
+}
+
