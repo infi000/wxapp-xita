@@ -36,11 +36,13 @@ declare interface IGoods{
   issale: '-1' | '1'
 }
 
-declare interface ISearchGoodsParams {
+declare interface IPageParams {
+  offset?: number | string
+  count?: number | string
+}
+declare interface ISearchGoodsParams extends IPageParams{
   key?: string
   stype?: string
   ctype?: string
   cid?: string
-  offset?: number | string
-  count?: number | string
 }

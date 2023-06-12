@@ -6,6 +6,7 @@ import Tabbar from '@/components/Tabbar';
 import Me from '@/pages/Me';
 import GoodGoods from '@/pages/GoodGoods';
 import Community from '@/pages/Community';
+import Reserve from '@/pages/Reserve';
 import { ROUTER_NAME_MAP } from '@/constants/index';
 import './index.scss';
 
@@ -27,6 +28,7 @@ const Main = (props) => {
       {nav[currentNavIndex].type == ROUTER_NAME_MAP.me && <Me />}
       {nav[currentNavIndex].type == ROUTER_NAME_MAP.goodGoods && <GoodGoods />}
       {nav[currentNavIndex].type == ROUTER_NAME_MAP.community && <Community />}
+      {nav[currentNavIndex].type == ROUTER_NAME_MAP.reserve && <Reserve />}
       <Tabbar />
     </View>
   );

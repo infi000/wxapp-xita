@@ -58,4 +58,7 @@ export default {
   uploadImg: community + '/api/upload/file', //	上传图片
   send: community + '/api/post', //	发帖
   reply: community + '/api/reply', //	回复
+  choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
+  experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
+
 };
