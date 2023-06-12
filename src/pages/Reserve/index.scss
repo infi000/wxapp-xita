@@ -8,14 +8,19 @@
 .reserve-wrap {
   background-color: $bg-grey-color;
   // height: calc(100vh + 680px);
-  height:100vh;
+  height: 100vh;
   overflow: hidden;
-
 }
-.reserve-box{
+.reserve-box {
   @include con;
   @include base-con;
 
-  height: 300px
-
+  height: 300px;
+  position: relative;
+  .reserve-box-title {
+    position: absolute;
+    top: 25px;
+    background-color: #ffffff85;
+    color: #000;
+  }
 }

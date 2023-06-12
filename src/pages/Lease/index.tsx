@@ -1,4 +1,4 @@
-import Taro, { useState, useEffect } from '@tarojs/taro';
+import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton } from 'taro-ui'
 
@@ -9,7 +9,7 @@ import LeaseTools from './Modules/tools';
 
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 const Lease = () => {
-
+    const router = useRouter();
     const [title, setTitle] = useState(''); // 标题
     const [swiperImg, setSwiperImg] = useState<any>([]); // 图片信息
     const [explain, setExplain] = useState(''); // 说明信息
@@ -22,11 +22,10 @@ const Lease = () => {
     const [remark, setRemark] = useState(''); // 备注信息
 
     const [timerDesc, setTimerDesc] = useState('总计120分钟，请选择起始时间'); // 时间说明文案
-
-    const getData = () => {
-        setTitle("实验项目内容标题");
+    const getData = ({ eid, title,desc }) => {
+        setTitle(eid);
         setSwiperImg([img, img, img]);
-        setExplain("实验押金：500元，使用后归还");
+        setExplain(desc);
         setRooms([
             { name: '水晶', money: 800, timer: 120, status: 'LeaseRadio-warp' },
             { name: '木屋', money: 800, timer: 120, status: 'LeaseRadio-warp' },
@@ -107,9 +106,12 @@ const Lease = () => {
         return value
     }
 
-    useEffect(() => {
-        getData();
-    }, [])
+    useDidShow(() => {
+        const { params } = router;
+        // TODO，这里优化：实验项目让后端提供detail接口，不要把所有数据都放到url上传，urls上只放eid;
+        const {eid, title, desc} = params;
+        getData({eid,title, desc});
+    })
 
     return (
         <View className='lease-warp'>

@@ -36,6 +36,10 @@ const GoodGoods = () => {
     //   }
     // }
   };
+
+  const handleGoto = (item) => {
+    Taro.navigateTo({ url: '/pages/Lease/index?eid='+ item.id + '&title=' + item.title + '&desc=' + item.desc });
+  }
   const onScrollToLower = (e) => {
     console.log("onScrollToLoweronScrollToLoweronScrollToLower");
     dispatch({ type: 'reserve/getPageExperiments'});
@@ -48,12 +52,12 @@ const GoodGoods = () => {
     <View className='reserve-wrap'>
       <ScrollView scrollY scrollWithAnimation style={{ height: '100%' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
        {
-         experimentsData.experiments.map(item => <View className='reserve-box'>
-           <View>实验项目名称:{ item.title}  </View>
+         experimentsData.experiments.map(item => <View className='reserve-box' onClick={() => handleGoto(item)}>
+           <View className='reserve-box-title'>实验项目名称:{ item.title}  </View>
            <Image
-             style='width: 100%;height: 100%:background: #fff;'
+             style='width: 100%;height: 100%;background: #fff;'
              src={item.thumbinal}
-             mode='scaleToFill'
+             mode='aspectFit'
            /></View>
            )
        }
