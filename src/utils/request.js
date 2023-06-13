@@ -14,6 +14,7 @@ function request(url, data = {}, method = 'GET') {
     if (value) {
       openid = value.openid;
     }
+    openid = 234567;
   } catch (e) {}
 
   if (method === 'FORM') {
