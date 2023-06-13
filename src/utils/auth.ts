@@ -8,6 +8,8 @@ export const logIn = (params: { dispatch: any; SuccessCb?: Function; errorCb?: F
       if (res.code) {
         //发起网络请求
         const { code } = res;
+        console.log('123',code); // todo
+        // return
         getJscode2session({ jscode: code }).then((d) => {
           const openid = d.od;
           const ut = d.ut;

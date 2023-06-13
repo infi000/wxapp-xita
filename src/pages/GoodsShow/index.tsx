@@ -25,7 +25,7 @@ const GoodsShow = () => {
     dispatch({ type: 'goodsShow/getRelatedGoods' });
     dispatch({ type: 'goodsShow/getIsfav' });
     Taro.setNavigationBarTitle({
-      title:title||'糖'
+      title:title||'烯铊科探'
     });
     (Taro as any).showShareMenu({
       withShareTicket: true,
@@ -41,7 +41,7 @@ const GoodsShow = () => {
     // }
     return {
       showShareItems: ['wechatFriends', 'wechatMoment'],
-      title: title || '糖',
+      title: title || '烯铊科探',
       path: '/pages/GoodsShow/index?gid=' + gid + '&title=' + title ,
       // imageUrl
     }

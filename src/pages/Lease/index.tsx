@@ -1,4 +1,5 @@
-import Taro, { useState, useEffect, useRouter, useDidShow } from '@tarojs/taro';
+
+import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
@@ -13,9 +14,9 @@ const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/1431
 const Lease = () => {
     const router = useRouter();
     const { experimentsDetail } = useSelector((state) => state.goodsShow);
-    const dispatch = useDispatch();
 
     const [id, setId] = useState(0); // 项目ID
+console.assert('experimentsDetail', experimentsDetail);
     const [title, setTitle] = useState(''); // 标题
     const [swiperImg, setSwiperImg] = useState<any>([]); // 图片信息
     const [explain, setExplain] = useState(''); // 说明信息
@@ -26,15 +27,15 @@ const Lease = () => {
     const [endTimeSel, setEndTimeSel] = useState(''); // 选择结束时间
     const [phone, setPhone] = useState(''); // 手机号
     const [remark, setRemark] = useState(''); // 备注信息
+    const dispatch = useDispatch();
 
     const [residue, setResidue] = useState<any>([]); // 当日时间段剩余信息
 
     const [timerDesc, setTimerDesc] = useState('总计120分钟，请选择起始时间'); // 时间说明文案
-
-    const getData = () => {
-        // setTitle("实验项目内容标题");
-        // setSwiperImg([img, img, img]);
-        setExplain("实验押金：500元，使用后归还");
+    const getData = ({ eid, title,desc }) => {
+        setTitle(eid);
+        setSwiperImg([img, img, img]);
+        setExplain(desc);
         setRooms([
             { name: '水晶', money: 800, timer: 120, status: 'LeaseRadio-warp' },
             { name: '木屋', money: 800, timer: 120, status: 'LeaseRadio-warp' },
@@ -142,21 +143,11 @@ const Lease = () => {
         return value
     }
 
-    // useEffect(() => {
-    //     console.log("2345678",router.params)
-    //     getData();
-    //     setId(parseInt(router.params.id));
-    //     setTitle(router.params.title);
-    //     setSwiperImg(JSON.parse(router.params.swiper));
-    // }, [])
-
     useDidShow(() => {
         const { params } = router;
-        console.log("experimentsDetail:", params)
         const {eid} = params;
         dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
         // getData({eid,title, desc});
-        console.log("experimentsDetail:", experimentsDetail)
     })
 
     return (

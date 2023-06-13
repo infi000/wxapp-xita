@@ -25,7 +25,7 @@ export default {
     *getExperimentDetail(_, { all, call, put }) {
       const { payload } = _;
       const res = yield call(getExperimentDetailService, { ...payload});
-      console.log("aaaaaaaaaaaa:",res);
+      console.log(res);
       yield put({ type: 'updateExperimentsDetail', payload: res });
     },
 

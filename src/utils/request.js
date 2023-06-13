@@ -10,7 +10,8 @@ function request(url, data = {}, method = 'GET') {
     'Content-Type': 'application/json',
   };
   try {
-    var value = Taro.getStorageSync('wxUserInfo');
+    var value = Taro.getStorageSync('wxUserInfo'); 
+    // var value = {openid: '888888'} ; // todo 测试用
     if (value) {
       openid = value.openid;
     }
@@ -32,6 +33,8 @@ function request(url, data = {}, method = 'GET') {
   }else {
     data = { openid, ...data };
   }
+  console.log('data', data);
+  console.log('openid', openid);
   return new Promise(function(resolve, reject) {
     Taro.request({
       url,
@@ -93,7 +96,8 @@ request.form = (url, data) => {
 request.formData = (url, data) => {
   let openid = '';
   try {
-    var value = Taro.getStorageSync('wxUserInfo');
+       var value = Taro.getStorageSync('wxUserInfo');
+      //  var value = {openid: '888888'} ; // todo 测试用
     if (value) {
       openid = value.openid;
     }

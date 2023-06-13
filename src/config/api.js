@@ -61,5 +61,9 @@ export default {
 
   // 租赁接口
   leaseExperiments: WxApiRoot + '/Lease/experiments', //	实验项目列表
+  
+  choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
+  experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
+  experimentDetail:   WxApiRoot + '/Lease/experimentdetail', //	实验项目
 
 };

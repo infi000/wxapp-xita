@@ -11,22 +11,19 @@ import { getChannel } from './services';
 
 
 const Community = () => {
-  const state = {
-    currentChildTab: 0,
-  };
 
   const [loading, setLoading] = useState(false)
 
-  const [currentChildTab, setCurrentChildTab] = useState(state.currentChildTab);
+  const [currentChildTab, setCurrentChildTab] = useState(0);
   const [currentChildTabData, setCurrentChildTabData] = useState([]);
 
   const handleClickChildTab = (value) => {
     setCurrentChildTab(value);
   }
 
-  const channel= async() => {
+  const channel= () => {
     setLoading(true);
-    await getChannel().then((result) => {
+    getChannel().then((result) => {
       for (let index in result) {
         result[index]['title'] = result[index]['name'];
       }
@@ -38,10 +35,14 @@ const Community = () => {
   useEffect(() => {
     // channel();
   }, [currentChildTabData]);
-  useDidShow(()=>{
-    channel();
-  })
-
+  // useDidShow(()=>{
+  //   console.log('123123123');
+  //   channel();
+  // })
+useEffect(()=> {
+  channel();
+  console.log('useEffect');
+},[])
   // useReachBottom(()=>{
   //   console.log("分页")
   // })
