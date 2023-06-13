@@ -1,6 +1,7 @@
-import Taro, { useState, useEffect, useRouter } from '@tarojs/taro';
+import Taro, { useState, useEffect, useRouter, useDidShow } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton } from 'taro-ui'
+import { useSelector, useDispatch } from '@tarojs/redux';
 
 
 import './index.scss';
@@ -11,6 +12,8 @@ import Residue from './Modules/residue';
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 const Lease = () => {
     const router = useRouter();
+    const { experimentsDetail } = useSelector((state) => state.goodsShow);
+    const dispatch = useDispatch();
 
     const [id, setId] = useState(0); // 项目ID
     const [title, setTitle] = useState(''); // 标题
@@ -139,19 +142,28 @@ const Lease = () => {
         return value
     }
 
-    useEffect(() => {
-        console.log("2345678",router.params)
-        getData();
-        setId(parseInt(router.params.id));
-        setTitle(router.params.title);
-        setSwiperImg(JSON.parse(router.params.swiper));
-    }, [])
+    // useEffect(() => {
+    //     console.log("2345678",router.params)
+    //     getData();
+    //     setId(parseInt(router.params.id));
+    //     setTitle(router.params.title);
+    //     setSwiperImg(JSON.parse(router.params.swiper));
+    // }, [])
+
+    useDidShow(() => {
+        const { params } = router;
+        console.log("experimentsDetail:", params)
+        const {eid} = params;
+        dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
+        // getData({eid,title, desc});
+        console.log("experimentsDetail:", experimentsDetail)
+    })
 
     return (
         <View className='lease-warp'>
             <View className='at-article lease-title'>
                 <View className='at-article__h2'>
-                    {title}
+                    {experimentsDetail.title}
                 </View>
             </View>
             <View>

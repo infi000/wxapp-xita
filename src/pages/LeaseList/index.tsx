@@ -35,10 +35,10 @@ const LeaseList = () => {
     const dumpLease = (event) => {
         console.log(event);
         let id = event.currentTarget.dataset.id;
-        let title = event.currentTarget.dataset.title;
-        let swiper = event.currentTarget.dataset.swiper;
+        // let title = event.currentTarget.dataset.title;
+        // let swiper = event.currentTarget.dataset.swiper;
         Taro.navigateTo({
-          url: "/pages/Lease/index?id="+id+"&title="+title+"&swiper="+JSON.stringify(swiper)
+          url: "/pages/Lease/index?eid="+id//+"&title="+title+"&swiper="+JSON.stringify(swiper)
         });
     }
 
