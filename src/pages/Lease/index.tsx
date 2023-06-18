@@ -15,6 +15,24 @@ import { getExperimentDetailService, getEquipmentsService, getToolsService, getT
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 const Lease = () => {
     const router = useRouter();
+    const roomDefault = [
+        { num: '余1', money: 800, timer: "7:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "8:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "9:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "10:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "11:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "12:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "13:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "14:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "15:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "16:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "17:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "18:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "19:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "20:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "21:00", status: 'Residue-warp' },
+        { num: '余1', money: 800, timer: "22:00", status: 'Residue-warp' }
+    ];
     // const edeposit = 500.00; // 押金
     // const { experimentsDetail } = useSelector((state) => state.goodsShow);
     // console.assert('experimentsDetail', experimentsDetail);
@@ -65,24 +83,7 @@ const Lease = () => {
             setTools(res.toolboxs);
         });
 
-        setResidue([
-            { num: '余1', money: 800, timer: "7:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "8:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "9:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "10:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "11:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "12:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "13:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "14:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "15:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "16:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "17:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "18:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "19:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "20:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "21:00", status: 'Residue-warp' },
-            { num: '余1', money: 800, timer: "22:00", status: 'Residue-warp' }
-        ]);
+        setResidue(roomDefault);
     }
 
     // 选择房间
@@ -231,20 +232,26 @@ const Lease = () => {
             epid: epid,
             prebookdate: prebookdate
         }).then((res) => {
-            for (let v = 0; v < res.prebooks.length; v++) {
-                let starttime = new Date(parseInt(res.prebooks[v]['starttime']) * 1000);
-                let endtime = new Date(parseInt(res.prebooks[v]['endtime']) * 1000);
-                let starttimeHour = starttime.getHours();
-                let endtimeHour = endtime.getHours();
+            console.log("res.prebooks.length:", res.prebooks.length)
+            if(res.prebooks.length == 0){
+               
+                setResidue(roomDefault);
+            }else{
+                for (let v = 0; v < res.prebooks.length; v++) {
+                    let starttime = new Date(parseInt(res.prebooks[v]['starttime']) * 1000);
+                    let endtime = new Date(parseInt(res.prebooks[v]['endtime']) * 1000);
+                    let starttimeHour = starttime.getHours();
+                    let endtimeHour = endtime.getHours();
 
-                for (let i = 0; i < residue.length; i++) {
-                    let _hour = parseFloat(residue[i]['timer']);
-                    if (_hour >= starttimeHour && _hour < endtimeHour) {
-                        residue[i]['status'] = 'Residue-warp-disabled';
+                    for (let i = 0; i < residue.length; i++) {
+                        let _hour = parseFloat(residue[i]['timer']);
+                        if (_hour >= starttimeHour && _hour < endtimeHour) {
+                            residue[i]['status'] = 'Residue-warp-disabled';
+                        }
                     }
                 }
+                setResidue([...residue]);
             }
-            setResidue([...residue]);
         });
     }
 

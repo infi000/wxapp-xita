@@ -50,6 +50,10 @@ const Others = () => {
       }
     })
   }
+  const handleLeaseOrder = () => {
+    // eslint-disable-next-line no-undef
+    Taro.navigateTo({ url: "/pages/LeaseOrderList/index"});
+  }
   useEffect(() => {
     getAllTemplate().then(d=>{
       const temids = isArray(d)?d.map(item=>item.templateid):[];
@@ -88,6 +92,10 @@ const Others = () => {
         <View className='at-col-6 textR'></View>
       </View>
       }
+      <View className='at-row me-others-con' onClick={handleLeaseOrder}>
+        <View className='at-col-6 textL'>预约订单</View>
+        <View className='at-col-6 textR'></View>
+      </View>
     </View>
   );
 };
