@@ -17,7 +17,7 @@ const LeaseTools = (props) => {
 
     return (
         <View className={props.status}>
-            <Image className='LeaseTools-img' src={pic}  mode='widthFix'></Image>
+            <Image className='LeaseTools-img' src={pic}  mode='aspectFill'></Image>
             <View className='LeaseTools-name'>{name}</View>
         </View>
     )

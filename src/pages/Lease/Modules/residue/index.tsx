@@ -18,9 +18,11 @@ const Residue = (props) => {
 
     return (
         <View className={props.status}>
-            <View className='Residue-money'>￥{money}</View>
+            <View className='Residue-money'></View>
+            {/* ￥{money} */}
             <View className='Residue-timer'>{timer}</View>
-            <View className='Residue-name'>{num}</View>
+            <View className='Residue-name'></View>
+            {/* {num} */}
         </View>
     )
 }

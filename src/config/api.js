@@ -61,9 +61,16 @@ export default {
 
   // 租赁接口
   leaseExperiments: WxApiRoot + '/Lease/experiments', //	实验项目列表
+  leaseEquipments: WxApiRoot + '/Lease/equipments', //	设备列表
+  leaseToolboxs: WxApiRoot + '/Lease/toolboxs', //	工具箱列表
+  leaseToolbox: WxApiRoot + '/Lease/tools', //	工具列表
+  leaseEquipmentbooktimes: WxApiRoot + '/Lease/equipmentbooktimes', // 房间已预约时间段
+  leaseOrderadd: WxApiRoot + '/Lease/orderadd', // 创建订单
+  leaseOrderDetail: WxApiRoot + '/Lease/orderdetail', // 订单详情
+  leaseOrderList: WxApiRoot + '/Lease/orders', // 订单列表
   
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
   experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
   experimentDetail:   WxApiRoot + '/Lease/experimentdetail', //	实验项目
-
+   
 };

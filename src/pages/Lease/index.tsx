@@ -1,7 +1,7 @@
 
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
-import { AtList, AtListItem, AtInput, AtButton } from 'taro-ui'
+import { AtList, AtListItem, AtInput, AtButton, AtInputNumber } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
 
 
@@ -10,59 +10,78 @@ import LeaseRadio from './Modules/LeaseRadio';
 import LeaseTools from './Modules/tools';
 import Residue from './Modules/residue';
 
+import { getExperimentDetailService, getEquipmentsService, getToolsService, getToolService, getEquipmentBookTimes, orderadd } from './services';
+
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 const Lease = () => {
     const router = useRouter();
-    const { experimentsDetail } = useSelector((state) => state.goodsShow);
+    // const edeposit = 500.00; // 押金
+    // const { experimentsDetail } = useSelector((state) => state.goodsShow);
+    // console.assert('experimentsDetail', experimentsDetail);
 
-    const [id, setId] = useState(0); // 项目ID
-console.assert('experimentsDetail', experimentsDetail);
-    const [title, setTitle] = useState(''); // 标题
-    const [swiperImg, setSwiperImg] = useState<any>([]); // 图片信息
-    const [explain, setExplain] = useState(''); // 说明信息
+    const [experimentsDetail, setExperimentsDetail] = useState({}); // 标题
     const [rooms, setRooms] = useState<any>([]); // 房间信息
     const [tools, setTools] = useState<any>([]); // 工具信息
+    const [timer, setTimer] = useState(1); // 预约市场，单位：小时
+    const [selectorDateStatus, setSelectorDateStatus] = useState(true); // 是否可以选日期
+    const [maxAtInputNumber, setMaxAtInputNumber] = useState(15); // 可选择最大时长
+
+    const [startTimeSel, setStartTimeSel] = useState('请选择开始时间'); // 选择开始时间
+    const [endTimeSel, setEndTimeSel] = useState('--'); // 选择结束时间
     const [dateSel, setDateSel] = useState(''); // 选择的日期
-    const [startTimeSel, setStartTimeSel] = useState(''); // 选择开始时间
-    const [endTimeSel, setEndTimeSel] = useState(''); // 选择结束时间
     const [phone, setPhone] = useState(''); // 手机号
     const [remark, setRemark] = useState(''); // 备注信息
-    const dispatch = useDispatch();
+    const [room, setRoom] = useState<any>({}); // 选择的房间
+    const [toolBox, setToolBox] = useState<any>({}); // 选择的工具箱信息
+    const [tool, setTool] = useState<any>([]); // 选择的工具信息
+
+    // const dispatch = useDispatch();
 
     const [residue, setResidue] = useState<any>([]); // 当日时间段剩余信息
 
-    const [timerDesc, setTimerDesc] = useState('总计120分钟，请选择起始时间'); // 时间说明文案
-    const getData = ({ eid, title,desc }) => {
-        setTitle(eid);
-        setSwiperImg([img, img, img]);
-        setExplain(desc);
-        setRooms([
-            { name: '水晶', money: 800, timer: 120, status: 'LeaseRadio-warp' },
-            { name: '木屋', money: 800, timer: 120, status: 'LeaseRadio-warp' },
-            { name: '大床', money: 800, timer: 120, status: 'LeaseRadio-warp' },
-            { name: '水晶', money: 800, timer: 120, status: 'LeaseRadio-warp' },
-            { name: '木屋', money: 800, timer: 120, status: 'LeaseRadio-warp' },
-            { name: '大床', money: 800, timer: 120, status: 'LeaseRadio-warp' }
-        ]);
+    const [timerDesc, setTimerDesc] = useState('时长最少一个小时'); // 时间说明文案
+    const getData = ({ eid }) => {
+        // 获取项目信息
+        getExperimentDetailService({ eid: eid }).then((res) => {
+            console.log("22222222222", res)
+            setExperimentsDetail(res);
+        });
 
-        setTools([
-            { name: '水晶', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋1', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋2', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋3', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋4', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋5', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋6', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-            { name: '木屋7', pic: "https://storage.360buyimg.com/mtd/home/111543234387022.jpg", status: 'LeaseTools-warp' },
-        ]);
+        // 获取房间列表（设备列表）
+        getEquipmentsService().then((res) => {
+            console.log("房间列表：", res)
+            for (let i = 0; i < res.equipments.length; i++) {
+                res.equipments[i]['status'] = 'LeaseRadio-warp';
+            }
+            setRooms(res.equipments);
+        });
+
+        // 获取工具箱列表
+        getToolsService().then((res) => {
+            console.log("工具箱列表：", res)
+            for (let i = 0; i < res.toolboxs.length; i++) {
+                res.toolboxs[i]['status'] = 'LeaseTools-warp';
+            }
+            setTools(res.toolboxs);
+        });
 
         setResidue([
             { num: '余1', money: 800, timer: "7:00", status: 'Residue-warp' },
-            { num: '余2', money: 800, timer: "9:00", status: 'Residue-warp' },
-            { num: '余3', money: 800, timer: "11:00", status: 'Residue-warp' },
-            { num: '余4', money: 800, timer: "13:00", status: 'Residue-warp' },
-            { num: '余5', money: 800, timer: "15:00", status: 'Residue-warp' },
-            { num: '余7', money: 800, timer: "17:00", status: 'Residue-warp' }
+            { num: '余1', money: 800, timer: "8:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "9:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "10:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "11:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "12:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "13:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "14:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "15:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "16:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "17:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "18:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "19:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "20:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "21:00", status: 'Residue-warp' },
+            { num: '余1', money: 800, timer: "22:00", status: 'Residue-warp' }
         ]);
     }
 
@@ -72,9 +91,11 @@ console.assert('experimentsDetail', experimentsDetail);
         let index = event.currentTarget.dataset.index;
         console.log(index);
         const _rooms = [] as any[];
+        let room = {};
         for (let i = 0; i < rooms.length; i++) {
             if (i == index) {
                 rooms[i].status = 'LeaseRadio-warp-selector';
+                room = rooms[i];
             } else {
                 rooms[i].status = 'LeaseRadio-warp';
             }
@@ -82,7 +103,13 @@ console.assert('experimentsDetail', experimentsDetail);
         }
 
         setRooms([..._rooms]);
+        setRoom(room);
+        setSelectorDateStatus(false);
         console.log(rooms)
+
+        if (dateSel) {
+            getEquipmentbooktimes(room.id, dateSel);
+        }
     }
 
     // 选择工具
@@ -91,9 +118,11 @@ console.assert('experimentsDetail', experimentsDetail);
         let index = event.currentTarget.dataset.index;
         console.log(index);
         const _tools = [] as any[];
+        let tool = {};
         for (let i = 0; i < tools.length; i++) {
             if (i == index) {
                 tools[i].status = 'LeaseTools-warp-selector';
+                tool = tools[i];
             } else {
                 tools[i].status = 'LeaseTools-warp';
             }
@@ -101,36 +130,75 @@ console.assert('experimentsDetail', experimentsDetail);
         }
 
         setTools([..._tools]);
+        setToolBox(tool);
+        // 获取工具箱工具信息
+        getToolService({ tbid: tool.id }).then((res) => {
+            console.log("获取工具箱工具信息:", res);
+            setTool(res.tools);
+        })
     }
 
-     // 选择工具
-     const residueClick = (event) => {
+    // 选择开始时间
+    const residueClick = (event) => {
+        if (!room.id || !dateSel) {
+            Taro.showToast({ title: "请选择房间和预约日期" })
+            return;
+        }
 
         let index = event.currentTarget.dataset.index;
-        console.log(index);
+        // console.log(index);
         const _residue = [] as any[];
+        let cur = { timer: '' };
         for (let i = 0; i < residue.length; i++) {
-            if (i == index) {
-                residue[i].status = 'Residue-warp-selector';
-            } else {
-                residue[i].status = 'Residue-warp';
+            if (residue[i].status != 'Residue-warp-disabled') {
+                if (i == index) {
+                    residue[i].status = 'Residue-warp-selector';
+                    cur = residue[i];
+                } else {
+                    residue[i].status = 'Residue-warp';
+                }
             }
             _residue.push(residue[i])
         }
 
-        setTools([..._residue]);
+        setResidue([..._residue]);
+        if (cur.timer) {
+
+            // 计算可以选择的时长
+            let _max = 1;
+            for (let i = 0; i < _residue.length; i++) {
+                if (parseInt(cur.timer) < parseInt(_residue[i].timer)) {
+                    if (_residue[i].status == 'Residue-warp-disabled') {
+
+                        break;
+                    }
+                    _max++;
+                }
+            }
+
+            setMaxAtInputNumber(_max);
+            setStartTimeSel(cur.timer); // 设置开始时间
+            if (timer > _max) {
+                setTimer(_max);
+                setEndTimeSel(parseInt(cur.timer) + _max + ":00") // 设置结束时间
+            } else {
+                setEndTimeSel(parseInt(cur.timer) + timer + ":00")
+            }
+
+
+        } else {
+            setStartTimeSel('请选择开始时间'); // 设置开始时间
+            setEndTimeSel("--")
+        }
     }
 
     // 选择预约日期
     const onDateChange = e => {
         setDateSel(e.detail.value)
-    }
-    // 选择预约时间
-    const onStartTimeChange = e => {
-        setStartTimeSel(e.detail.value)
-    }
-    const onEndTimeChange = e => {
-        setEndTimeSel(e.detail.value)
+        // 获取今日房间预约情况
+        if (room.id) {
+            getEquipmentbooktimes(room.id, e.detail.value);
+        }
     }
 
     // 预留信息
@@ -142,13 +210,81 @@ console.assert('experimentsDetail', experimentsDetail);
         setRemark(value);
         return value
     }
+    const timerChange = (value) => {
+        setTimer(value);
+        setEndTimeSel(parseInt(startTimeSel) + value + ":00") // 设置结束时间
+        return value
+    }
 
     useDidShow(() => {
         const { params } = router;
-        const {eid} = params;
-        dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
-        // getData({eid,title, desc});
+        const { eid } = params;
+
+        // dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
+        getData({ eid });
     })
+
+    // 获取房间已预约的时间
+    const getEquipmentbooktimes = async (epid, prebookdate) => {
+        console.log(epid, prebookdate)
+        await getEquipmentBookTimes({
+            epid: epid,
+            prebookdate: prebookdate
+        }).then((res) => {
+            for (let v = 0; v < res.prebooks.length; v++) {
+                let starttime = new Date(parseInt(res.prebooks[v]['starttime']) * 1000);
+                let endtime = new Date(parseInt(res.prebooks[v]['endtime']) * 1000);
+                let starttimeHour = starttime.getHours();
+                let endtimeHour = endtime.getHours();
+
+                for (let i = 0; i < residue.length; i++) {
+                    let _hour = parseFloat(residue[i]['timer']);
+                    if (_hour >= starttimeHour && _hour < endtimeHour) {
+                        residue[i]['status'] = 'Residue-warp-disabled';
+                    }
+                }
+            }
+            setResidue([...residue]);
+        });
+    }
+
+    const submitOrder = () => {
+        // TODO 获取优惠信息
+        // 统计工具金额
+        let eptotalprice = 0;
+        let toolsConfig = { tools: [] };
+        for (let i = 0; i < tool.length; i++) {
+            eptotalprice += tool[i].price;
+            toolsConfig.tools.push({ id: tool[i].id, tbid: tool[i].tbid, price: tool[i].price })
+        }
+        let countPrice = parseFloat(experimentsDetail.deposit) + parseFloat(eptotalprice) + parseFloat(room.price) * timer;
+        console.log("押金：", experimentsDetail.deposit);
+        console.log("工具：", parseFloat(eptotalprice));
+        console.log("房间价格：", room.price);
+        console.log("时长：", timer);
+        let params = {
+            eid: experimentsDetail.id,
+            edeposit: parseFloat(experimentsDetail.deposit),
+            epid: room.id,
+            eptotalprice: parseFloat(room.price) * timer,
+            starttime: dateSel + " " + startTimeSel,
+            endtime: dateSel + " " + endTimeSel,
+            uphone: phone,
+            title: experimentsDetail.title,
+            total: countPrice,
+            totalpay: countPrice,
+            tools: JSON.stringify(toolsConfig),
+        };
+        if (remark) {
+            params.remark = remark;
+        }
+
+        console.log("订单参数：", params);
+        orderadd(params).then((res) => {
+            console.log("创建订单结果：", res)
+            Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + res.oid });
+        })
+    }
 
     return (
         <View className='lease-warp'>
@@ -165,7 +301,7 @@ console.assert('experimentsDetail', experimentsDetail);
                     circular
                     indicatorDots
                     autoplay>
-                    {swiperImg.map((item, index) => (
+                    {experimentsDetail.pics.map((item, index) => (
                         <SwiperItem key={index}>
                             <View className='demo-text-1'>
                                 <Image className='lease-swiper-img' src={item.pic} mode="aspectFit" />
@@ -176,7 +312,7 @@ console.assert('experimentsDetail', experimentsDetail);
             </View>
             <View className='at-article lease-explain'>
                 <View className='at-article__info'>
-                    {explain}
+                    {experimentsDetail.des}
                 </View>
             </View>
             <View className='at-article lease-title'>
@@ -186,7 +322,7 @@ console.assert('experimentsDetail', experimentsDetail);
                 <View className='lease-rooms'>
                     {rooms.map((item, index) => (
                         <View key={index} onClick={roomClick} data-index={index}>
-                            <LeaseRadio name={item.name} money={item.money} timer={item.timer} status={item.status}></LeaseRadio>
+                            <LeaseRadio name={item.title} money={item.price} timer={item.ctime} status={item.status}></LeaseRadio>
                         </View>
                     ))}
                 </View>
@@ -199,7 +335,7 @@ console.assert('experimentsDetail', experimentsDetail);
                 <View className='lease-rooms'>
                     {tools.map((item, index) => (
                         <View key={index} onClick={toolsClick} data-index={index}>
-                            <LeaseTools name={item.name} pic={item.pic} status={item.status}></LeaseTools>
+                            <LeaseTools name={item.title} pic={item.thumbinal} status={item.status}></LeaseTools>
                         </View>
                     ))}
                 </View>
@@ -209,36 +345,51 @@ console.assert('experimentsDetail', experimentsDetail);
                     <View className='lease-h2-icon'></View>预约时间
                 </View>
                 <View className='lease-rooms'>
-                    <Picker className='lease-selector-date' mode='date' onChange={onDateChange}>
+                    <Picker disabled={selectorDateStatus} className='lease-selector-date' mode='date' onChange={onDateChange}>
                         <AtList>
                             <AtListItem title='请选择预约日期' extraText={dateSel} />
                         </AtList>
                     </Picker>
+
                 </View>
+
                 <View className='lease-rooms'>
                     {residue.map((item, index) => (
                         <View key={index} onClick={residueClick} data-index={index}>
                             <Residue num={item.num} money={item.money} timer={item.timer} status={item.status}></Residue>
                         </View>
                     ))}
+
                 </View>
-                {/* <View className='lease-selector-timer'>
-                    <View className='at-article lease-explain'>
-                        <View className='at-article__info'>
-                            {timerDesc}
+                <View className='lease-selector-timer'>
+
+                    <View className='lease-selector-timer-num'>
+                        <View>请选择时长：</View>
+                        <AtInputNumber
+                            disabledInput
+                            min={1}
+                            max={maxAtInputNumber}
+                            step={1}
+                            value={timer}
+                            onChange={timerChange}
+                        />
+                        <View>（小时）</View>
+                    </View>
+                    <View className='lease-selector-res'>
+                        <View className='start-time'>
+                            <View className='start-time-num'>{startTimeSel}</View>
+                            <View className='start-time-desc'>起始时间</View>
+                        </View>
+                        <View className='center-symbol'>~</View>
+                        <View className='end-time'>
+                            <View className='end-time-num'>{endTimeSel}</View>
+                            <View className='end-time-desc'>结束时间</View>
                         </View>
                     </View>
-                    <Picker className='lease-selector-date' mode='time' onChange={onStartTimeChange}>
-                        <AtList>
-                            <AtListItem title='请选择预约开始时间' extraText={startTimeSel} />
-                        </AtList>
-                    </Picker>
-                    <Picker mode='time' onChange={onEndTimeChange}>
-                        <AtList>
-                            <AtListItem title='请选择预约结束时间' extraText={endTimeSel} />
-                        </AtList>
-                    </Picker>
-                </View> */}
+
+                </View>
+
+
                 <View className='at-article lease-title'>
                     <View className='at-article__h2 lease-h2'>
                         <View className='lease-h2-icon'></View>预留信息
@@ -265,8 +416,8 @@ console.assert('experimentsDetail', experimentsDetail);
                 </View>
             </View>
             <View className='lease-sub-info'>
-                <View className='title'>{title}</View>
-                <AtButton className='sub-btn' type='primary'>提交</AtButton>
+                <View className='title'>{experimentsDetail.title}</View>
+                <AtButton className='sub-btn' onClick={submitOrder} type='primary'>提交</AtButton>
             </View>
         </View>
     );

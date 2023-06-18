@@ -23,10 +23,10 @@ const LeaseRadio = (props) => {
         <View className={props.status}>
             <View className='LeaseRadio-name'>{name}</View>
             <View className='LeaseRadio-money'>￥{money}</View>
-            <View className='LeaseRadio-timer'>
+            {/* <View className='LeaseRadio-timer'>
                 <AtIcon value='clock' size='15' color='#E6A23C' className='timer-at-icon'></AtIcon>
                 {timer}分钟
-            </View>
+            </View> */}
         </View>
     )
 }

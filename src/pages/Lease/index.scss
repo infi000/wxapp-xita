@@ -60,6 +60,14 @@
     width: calc(100% - 1rem);
     flex-wrap:nowrap;
     padding: 21px;
+
+    .lease-selector-timer-num {
+        display: flex;
+        flex-direction: row;
+        color: #303133;
+        // justify-content: center;
+        align-items: center;
+    }
 }
 
 .lease-sub-info {
@@ -92,4 +100,50 @@
 
 .test-h{
     height: 30vh;
+}
+
+.lease-selector-res {
+    display: flex;
+    flex-direction: row;
+    width: 99%;
+    height: 100px;
+    background-color: #F2F6FC;
+    border-radius: 8px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+
+    .center-symbol {
+        font-weight: bold;
+        font-size: 28px;
+    }
+
+    .start-time {
+        font-weight: bold;
+        font-size: 26px;
+        width: 30%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        .start-time-desc {
+            font-size: 20px;
+            font-weight: 100;
+        }
+    }
+    .end-time {
+        font-weight: bold;
+        font-size: 26px;
+        width: 30%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        .end-time-desc {
+            font-size: 20px;
+            font-weight: 100;
+        }
+    }
 }
