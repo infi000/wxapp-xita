@@ -2,7 +2,7 @@ const MOCK = 'http://easy-mock.sftcwl.com/mock/5f6a20a67266ef5678785185/wxschool
 const MOCK2 = 'http://easy-mock.sftcwl.com/mock/5f1a8bf410c3f359faddc7df/test';
 const yjw_test = 'https://dev.tangguostore.com/index.php/MiniApi';
 const yjw = 'https://dev.tangguostore.com/index.php/MiniApi';
-const community = 'http://heshenghui.zhiheworld.com';
+const community = 'https://heshenghui.zhiheworld.com';
 const WxApiRoot = yjw;
 // https://www.tangguostore.com/index.php/MiniApi/CC/myowns?openid=oKDX35X2NHYdiZdb8ukgFZmqwM8M
 export default {
