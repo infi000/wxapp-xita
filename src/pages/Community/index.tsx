@@ -24,6 +24,7 @@ const Community = () => {
   const channel= () => {
     setLoading(true);
     getChannel().then((result) => {
+      result = result.list;
       for (let index in result) {
         result[index]['title'] = result[index]['name'];
       }
