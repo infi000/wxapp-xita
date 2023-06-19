@@ -264,14 +264,14 @@ const Lease = () => {
             eptotalprice += tool[i].price;
             toolsConfig.tools.push({ id: tool[i].id, tbid: tool[i].tbid, price: tool[i].price })
         }
-        let countPrice = parseFloat(experimentsDetail.deposit) + parseFloat(eptotalprice) + parseFloat(room.price) * timer;
+        let countPrice = parseFloat(eptotalprice) + (parseFloat(room.price)+parseFloat(experimentsDetail.deposit)) * timer;
         console.log("押金：", experimentsDetail.deposit);
         console.log("工具：", parseFloat(eptotalprice));
         console.log("房间价格：", room.price);
         console.log("时长：", timer);
         let params = {
             eid: experimentsDetail.id,
-            edeposit: parseFloat(experimentsDetail.deposit),
+            edeposit: parseFloat(eptotalprice),
             epid: room.id,
             eptotalprice: parseFloat(room.price) * timer,
             starttime: dateSel + " " + startTimeSel,
