@@ -51,12 +51,13 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
-        
         'pages/Main/index',
-      'pages/LeaseList/index',
+      'pages/TaskList/index',
       'pages/LeaseOrderList/index',
-      'pages/LeaseOrder/index', 
+      'pages/LeaseOrder/index',
+      'pages/LeaseList/index',
       'pages/Lease/index',
+      
       // 'pages/PicketQr/index',
       // 'pages/Lease/index',
       'pages/Community/index',

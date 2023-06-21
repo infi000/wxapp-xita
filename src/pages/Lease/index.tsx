@@ -37,7 +37,7 @@ const Lease = () => {
     // const { experimentsDetail } = useSelector((state) => state.goodsShow);
     // console.assert('experimentsDetail', experimentsDetail);
 
-    const [experimentsDetail, setExperimentsDetail] = useState({}); // 标题
+    const [experimentsDetail, setExperimentsDetail] = useState<any>({}); // 标题
     const [rooms, setRooms] = useState<any>([]); // 房间信息
     const [tools, setTools] = useState<any>([]); // 工具信息
     const [timer, setTimer] = useState(1); // 预约市场，单位：小时
@@ -92,7 +92,7 @@ const Lease = () => {
         let index = event.currentTarget.dataset.index;
         console.log(index);
         const _rooms = [] as any[];
-        let room = {};
+        let room = {} as any;
         for (let i = 0; i < rooms.length; i++) {
             if (i == index) {
                 rooms[i].status = 'LeaseRadio-warp-selector';
@@ -119,7 +119,7 @@ const Lease = () => {
         let index = event.currentTarget.dataset.index;
         console.log(index);
         const _tools = [] as any[];
-        let tool = {};
+        let tool = {} as any;
         for (let i = 0; i < tools.length; i++) {
             if (i == index) {
                 tools[i].status = 'LeaseTools-warp-selector';
@@ -258,8 +258,8 @@ const Lease = () => {
     const submitOrder = () => {
         // TODO 获取优惠信息
         // 统计工具金额
-        let eptotalprice = 0;
-        let toolsConfig = { tools: [] };
+        let eptotalprice = 0 as any;
+        let toolsConfig = { tools: [] as any[] };
         for (let i = 0; i < tool.length; i++) {
             eptotalprice += tool[i].price;
             toolsConfig.tools.push({ id: tool[i].id, tbid: tool[i].tbid, price: tool[i].price })

@@ -69,6 +69,13 @@ export default {
   leaseOrderDetail: WxApiRoot + '/Lease/orderdetail', // 订单详情
   leaseOrderList: WxApiRoot + '/Lease/orders', // 订单列表
   
+  leasePrebookjoin: WxApiRoot + '/Lease/prebookjoin', // 申请加入预约
+  leasePrebookusers: WxApiRoot + '/Lease/prebookusers', // 申请加入预约列表
+  leasePrebookpass: WxApiRoot + '/Lease/prebookpass', // 预约申请通过
+  leasePrebookunpass: WxApiRoot + '/Lease/prebookunpass', // 预约申请未通过
+
+  leasePrebookhistory: WxApiRoot + '/Lease/prebookhistory', // 任务列表
+  
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
   experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
   experimentDetail:   WxApiRoot + '/Lease/experimentdetail', //	实验项目

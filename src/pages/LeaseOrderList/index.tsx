@@ -36,11 +36,7 @@ const LeaseOrderList = () => {
     const dumpLease = (event) => {
         console.log(event);
         let id = event.currentTarget.dataset.id;
-        // let title = event.currentTarget.dataset.title;
-        // let swiper = event.currentTarget.dataset.swiper;
-        // Taro.navigateTo({
-        //   url: "/pages/Lease/index?eid="+id//+"&title="+title+"&swiper="+JSON.stringify(swiper)
-        // });
+        Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + id + "&pageType=1" });
     }
 
     // 滑动到底部翻页
@@ -61,10 +57,11 @@ const LeaseOrderList = () => {
                         {list.map((item, index)=>(
                             <View className='LeaseOrderList-img' key={index} data-id={item.id} data-title={item.title} onClick={dumpLease}>
                                 <AtListItem
+                                data-oid={item.id}
                                 title={item.title}
                                 note={"订单金额："+item.totalpay}
-                                // extraText='预约'
-                                // arrow='right'
+                                extraText='查看'
+                                arrow='right'
                                 thumb={item.thumbinal}
                                 />
                                 

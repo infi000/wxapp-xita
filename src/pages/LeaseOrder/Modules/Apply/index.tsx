@@ -1,5 +1,5 @@
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
-import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
+import { View, Swiper, SwiperItem, Image, Button } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton, AtInputNumber } from 'taro-ui'
 
 
@@ -9,15 +9,21 @@ import "taro-ui/dist/style/components/button.scss";
 
 const Apply = (props) => {
 
+
+    const pass = (event) => {
+        console.log("child:",event)
+        props.pass()
+    }
+
     return (
         <View className='Apply-warp'>
             <View className='name'>用户：{props.name}</View>
             <View className='btn'>
                 <View className='btn-s'>
-                    <AtButton size='small' type='secondary'>拒绝</AtButton>
+                    <Button size={'mini'} type={'default'} data-jid={props.jid} onClick={props.unpass}>拒绝</Button>
                 </View>
                 <View  className='btn-s'>
-                    <AtButton size='small' type='primary'>通过</AtButton>
+                    <Button size='mini' data-jid={props.jid} onClick={props.pass} type='primary'>通过</Button>
                 </View>
             </View>
         </View>
