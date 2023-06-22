@@ -86,11 +86,14 @@ class App extends Component {
       navigationBarTextStyle: 'black',
     },
     subpackages: [
-      {
-        root: 'packages',
-        name: 'pack2',
-        pages: ['pages/demo/index'],
-      },
+      // {
+      //   root: 'src',
+      //   name: 'pack2',
+      //   pages: [
+      //     'pages/SearchRes/index',
+      //     'pages/Collect/index'
+      //   ],
+      // },
     ],
     'networkTimeout': {
       'request': 10000,
