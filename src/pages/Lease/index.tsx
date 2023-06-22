@@ -271,7 +271,7 @@ const Lease = () => {
         console.log("时长：", timer);
         let params = {
             eid: experimentsDetail.id,
-            edeposit: parseFloat(eptotalprice),
+            edeposit: parseFloat(experimentsDetail.deposit)*timer,//parseFloat(eptotalprice),
             epid: room.id,
             eptotalprice: parseFloat(room.price) * timer,
             starttime: dateSel + " " + startTimeSel,
@@ -281,6 +281,7 @@ const Lease = () => {
             total: countPrice,
             totalpay: countPrice,
             tools: JSON.stringify(toolsConfig),
+            
         };
         if (remark) {
             params.remark = remark;
