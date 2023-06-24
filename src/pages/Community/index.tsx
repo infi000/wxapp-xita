@@ -34,8 +34,9 @@ const Community = () => {
   // })
   // 发布新内容
   const dumpSendPage = () => {
+    let cid = currentChildTabData[currentChildTab].id;
     Taro.navigateTo({
-      url: "/pages/Community/Add/index?cid="+currentChildTab
+      url: "/pages/Community/Add/index?cid="+cid
     });
   }
 

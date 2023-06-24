@@ -144,7 +144,7 @@ const LeaseOrder = () => {
     const shareCommunity = async () => {
 
         let ret = {
-            comunity_id: 1,
+            community_id: 13,
             title: orderInfo.prebook.etitle,
             content: '预约邀请分享',
             image: '/pages/LeaseOrder/index?orderId=' + router.params.orderId,

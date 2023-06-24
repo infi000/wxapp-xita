@@ -21,7 +21,7 @@ const DetailAdd = () => {
     const send = async() => {
         console.log("send:", title, content, files)
         let ret = {
-            comunity_id: router.params.cid,
+            community_id: router.params.cid,
             title: title,
             content: content,
             image: '',

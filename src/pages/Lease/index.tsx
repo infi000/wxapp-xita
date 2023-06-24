@@ -195,6 +195,10 @@ const Lease = () => {
 
     // 选择预约日期
     const onDateChange = e => {
+        if (!room.id) {
+            Taro.showToast({ title: "请选择房间" })
+            return;
+        }
         setDateSel(e.detail.value)
         // 获取今日房间预约情况
         if (room.id) {

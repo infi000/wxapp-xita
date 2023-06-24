@@ -53,10 +53,12 @@ const CommunityDetail = () => {
       content: commentDetail,
       post_id: parseInt(postId),
       // father_id: fatherId
+    }).then(res=> {
+      
+      getDetailData();
     })
 
     setAtFloatLayoutStatus(false)
-    getDetailData();
   }
 
   const getDetailData = async () => {
@@ -75,6 +77,8 @@ const CommunityDetail = () => {
       if(res.images){
         res.images = res.images.split(",");
         setImages(res.images.length>0?res.images:[]);
+      }else{
+        setImages([]);
       }
       
       // setFatherId(res.father_id)
