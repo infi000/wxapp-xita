@@ -10,7 +10,7 @@ export const ROUTER_NAME_MAP = {
     goodGoods:'GoodGoods',
     photowall:'PhotoWall',
     me:'Me',
-    community: 'Community',
+    community:'Community',
     reserve:'Reserve',
 };
 

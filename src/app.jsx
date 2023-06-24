@@ -51,15 +51,19 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
+<<<<<<< HEAD
         
         'pages/Consignment/index',
+=======
+>>>>>>> uat-master
         'pages/Main/index',
-      'pages/LeaseList/index',
+      'pages/TaskList/index',
       'pages/LeaseOrderList/index',
-      'pages/LeaseOrder/index', 
+      'pages/LeaseOrder/index',
+      'pages/LeaseList/index',
       'pages/Lease/index',
+      
       // 'pages/PicketQr/index',
-      // 'pages/Lease/index',
       'pages/Community/index',
       'pages/CommunityDetail/index',
       'pages/Community/Add/index',
@@ -86,11 +90,14 @@ class App extends Component {
       navigationBarTextStyle: 'black',
     },
     subpackages: [
-      {
-        root: 'packages',
-        name: 'pack2',
-        pages: ['pages/demo/index'],
-      },
+      // {
+      //   root: 'src',
+      //   name: 'pack2',
+      //   pages: [
+      //     'pages/SearchRes/index',
+      //     'pages/Collect/index'
+      //   ],
+      // },
     ],
     'networkTimeout': {
       'request': 10000,

@@ -1,5 +1,5 @@
 import Taro, { useState, useRouter, useEffect } from '@tarojs/taro';
-import { View } from '@tarojs/components';
+import { View, Image } from '@tarojs/components';
 import { AtAvatar, AtIcon, AtFloatLayout, AtTextarea, AtButton } from 'taro-ui'
 
 
@@ -15,6 +15,7 @@ const CommunityDetail = () => {
   const [articleDate, setArticleDate] = useState("");
   const [comments, setComments] = useState<any>([]);
   const [content, setContent] = useState<any>();
+  const [images, setImages] = useState<any>([]);
 
   const [postId, setPostId] = useState<any>(0);
   const [fatherId, setFatherId] = useState<any>();
@@ -37,7 +38,14 @@ const CommunityDetail = () => {
     setAtFloatLayoutStatus(false);
   }
 
-  
+  const imgClick = (imgs, img) => {
+    Taro.previewImage({
+      // 所有图片
+      urls: imgs,
+      // 当前图片
+      current: img,
+    });
+  }
   
   const send = () => {
     console.log("send:", title, commentDetail)
@@ -63,6 +71,12 @@ const CommunityDetail = () => {
       setContent(res.content)
       setComments(res.reply);
       setPostId(res.id);
+
+      if(res.images){
+        res.images = res.images.split(",");
+        setImages(res.images.length>0?res.images:[]);
+      }
+      
       // setFatherId(res.father_id)
     });
   }
@@ -87,6 +101,29 @@ const CommunityDetail = () => {
         </View>
 
         <View className='at-article__p'>{content}</View>
+        <View className='at-article__p'>
+        {images.length > 0 && (
+          <View
+            className={`${
+              images.length == 4 ? "noWarp" : "imgs"
+            }`}
+          >
+            {images.map((items, index) => {
+              return (
+                <Image
+                  mode='aspectFill'
+                  key={index}
+                  onClick={() => imgClick(images, items)}
+                  src={items}
+                  className={`${
+                    images.length == 1 ? "oneImg" : "imgView"
+                  }`}
+                ></Image>
+              );
+            })}
+          </View>
+        )}
+        </View>
         <View className='reply'>
           <View onClick={changeAtFloatLayoutStatus}>
             <AtIcon className='message-icon' value='message' size='20' color='#999'></AtIcon>
