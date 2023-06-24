@@ -64,7 +64,6 @@ class App extends Component {
       'pages/Lease/index',
       
       // 'pages/PicketQr/index',
-      'pages/Community/index',
       'pages/CommunityDetail/index',
       'pages/Community/Add/index',
       // 'pages/Choujiang/index',
