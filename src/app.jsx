@@ -52,6 +52,7 @@ class App extends Component {
     pages: [
         //  'pages/ZcyTest/index',
         
+        'pages/Consignment/index',
         'pages/Main/index',
       'pages/LeaseList/index',
       'pages/LeaseOrderList/index',

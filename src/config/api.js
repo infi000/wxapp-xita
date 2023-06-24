@@ -72,5 +72,9 @@ export default {
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
   experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
   experimentDetail:   WxApiRoot + '/Lease/experimentdetail', //	实验项目
-   
+
+  //寄卖
+  consignmentGoods: WxApiRoot +  '/Consignment/goods', //寄卖商品列表goods
+  consignmentGoodsdetail: WxApiRoot + '/Consignment/goodsdetail', // 寄卖商品详情信息goodsdetail
+
 };
