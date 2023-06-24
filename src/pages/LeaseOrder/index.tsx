@@ -179,7 +179,7 @@ const LeaseOrder = () => {
             <View className='LeaseOrder-orderinfo'>
                 <View className='order-info'>
                     <View className='image'>
-                        <Image className='image-img' src={img} mode="aspectFit" />
+                        <Image className='image-img' src={orderInfo.prebook.thumbinal} mode="aspectFit" />
                     </View>
                     <View className='text'>
                         <View className='title'>{orderInfo.prebook.etitle}-{orderInfo.prebook.eptitle}</View>
@@ -187,9 +187,9 @@ const LeaseOrder = () => {
                     </View>
                 </View>
                 <View className='LeaseOrder-tools'>
-                    <Tools name="押金" num="1" price={orderInfo.deposit}></Tools>
+                    <Tools name="项目" num={orderInfo.prebook.duration / 60} price={orderInfo.deposit*orderInfo.prebook.duration / 60}></Tools>
                     {orderInfo.prebook.tools.map((item, index) => (
-                        <Tools key={index} name={"工具: " + item.title} num="1" price={item.price}></Tools>
+                        <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
                     ))}
                 </View>
                 <View className='LeaseOrder-countPrice'>
