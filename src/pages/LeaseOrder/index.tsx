@@ -222,7 +222,7 @@ const LeaseOrder = () => {
             ) : ''}
 
             {/* TODO ostatus=0 */}
-            {orderInfo.ostatus == 0 && pageType == 0 ? (
+            {orderInfo.ostatus == 0 ? (
                 <View className='LeaseOrder-footer'>
                     <View className='title'>订单金额：￥{orderInfo.totalpay}</View>
                     <AtButton className='sub-btn' type='primary'>立即预约</AtButton>
@@ -230,13 +230,13 @@ const LeaseOrder = () => {
 
             ) : ''}
             {/* TODO ostatus=1 */}
-            {orderInfo.ostatus == 1 && uid != orderInfo.uid && pageType == 0 ? (
+            {orderInfo.ostatus == 1 && uid != orderInfo.uid ? (
                 <View className='LeaseOrder-footer-apply'>
                     <AtButton full={true} circle={true} onClick={applyJoinFunc} type='primary'>申请加入</AtButton>
                 </View>
             ) : ''}
 
-            {orderInfo.ostatus == 1 && uid==orderInfo.uid  && pageType == 0? (
+            {orderInfo.ostatus == 1 && uid==orderInfo.uid? (
             <View className='LeaseOrder-footer'>
                 <View className='foot-btn-q'>
                     <AtBadge >
