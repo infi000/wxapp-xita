@@ -44,6 +44,7 @@ const config = {
     '@/utils': 'src/utils',
     '@/router': 'src/router',
     '@/constants': 'src/constants',
+    '@/subPackages': 'src/subPackages',
   },
   plugins: ['@tarojs/plugin-sass', '@tarojs/plugin-less', '@tarojs/plugin-terser'],
   defineConstants: {},

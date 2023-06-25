@@ -51,11 +51,9 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
-<<<<<<< HEAD
         
-        'pages/Consignment/index',
-=======
->>>>>>> uat-master
+        // 'pages/Consignment/index',
+        // 'pages/ConsignmentShow/index',
         'pages/Main/index',
       'pages/TaskList/index',
       'pages/LeaseOrderList/index',
@@ -89,14 +87,14 @@ class App extends Component {
       navigationBarTextStyle: 'black',
     },
     subpackages: [
-      // {
-      //   root: 'src',
-      //   name: 'pack2',
-      //   pages: [
-      //     'pages/SearchRes/index',
-      //     'pages/Collect/index'
-      //   ],
-      // },
+      {
+        root: 'subPackages',
+        name: 'subPackages2',
+        pages: [
+          'Consignment/index',
+          'ConsignmentShow/index',
+        ],
+      },
     ],
     'networkTimeout': {
       'request': 10000,

@@ -10,8 +10,9 @@ import myvip from '@/pages/MyVip/store';
 import photoWall from '@/pages/PhotoWall/store';
 import reserve from '@/pages/Reserve/store';
 import lease from '@/pages/Lease/store';
-import Consignment from '@/pages/Consignment/store';
+import Consignment from '@/subPackages/Consignment/store';
+import ConsignmentShow from '@/subPackages/ConsignmentShow/store';
 
 export default [
-  main,tabbar,address,goodsShow,goodGoods,order,collect,myvip,photoWall, reserve, lease, Consignment
+  main,tabbar,address,goodsShow,goodGoods,order,collect,myvip,photoWall, reserve, lease, Consignment, ConsignmentShow
 ]

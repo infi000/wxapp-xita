@@ -20,9 +20,9 @@ const List = () => {
     //   return;
     // }
     try {
-      Taro.navigateTo({ url: '/pages/GoodsShow/index?gid=' + id + '&title=' + title });
+      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?gid=' + id + '&title=' + title });
     } catch (error) {
-      Taro.navigateTo({ url: '/pages/GoodsShow/index?gid=' + id + '&title=烯铊科探' });
+      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?gid=' + id + '&title=烯铊科探' });
     }
   };
   return (
