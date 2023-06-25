@@ -15,14 +15,14 @@ export const getExperimentDetailService = (payload: { eid: string }) => request.
  * @param payload 获取房间
  * @returns 
  */
-export const getEquipmentsService = () => request.get(Api.leaseEquipments);
+export const getEquipmentsService = (data) => request.get(Api.leaseEquipments, data);
 
 /**
  * 
  * @param payload 获取工具箱
  * @returns 
  */
-export const getToolsService = () => request.get(Api.leaseToolboxs);
+export const getToolsService = (data) => request.get(Api.leaseToolboxs, data);
 
 /**
  * 

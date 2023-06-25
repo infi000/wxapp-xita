@@ -66,7 +66,7 @@ const Lease = () => {
         });
 
         // 获取房间列表（设备列表）
-        getEquipmentsService().then((res) => {
+        getEquipmentsService({eid:eid}).then((res) => {
             console.log("房间列表：", res)
             for (let i = 0; i < res.equipments.length; i++) {
                 res.equipments[i]['status'] = 'LeaseRadio-warp';
@@ -75,7 +75,7 @@ const Lease = () => {
         });
 
         // 获取工具箱列表
-        getToolsService().then((res) => {
+        getToolsService({eid:eid}).then((res) => {
             console.log("工具箱列表：", res)
             for (let i = 0; i < res.toolboxs.length; i++) {
                 res.toolboxs[i]['status'] = 'LeaseTools-warp';
@@ -195,10 +195,6 @@ const Lease = () => {
 
     // 选择预约日期
     const onDateChange = e => {
-        if (!room.id) {
-            Taro.showToast({ title: "请选择房间" })
-            return;
-        }
         setDateSel(e.detail.value)
         // 获取今日房间预约情况
         if (room.id) {
