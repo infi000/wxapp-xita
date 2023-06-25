@@ -36,7 +36,7 @@ const LeaseOrderList = () => {
     const dumpLease = (event) => {
         console.log(event);
         let id = event.currentTarget.dataset.id;
-        Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + id + "&pageType=1" });
+        Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + id + "&pageType=1"+"&identity=my" });
     }
 
     // 滑动到底部翻页

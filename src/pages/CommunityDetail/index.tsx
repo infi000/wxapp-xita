@@ -97,7 +97,7 @@ const CommunityDetail = () => {
     let url = event.currentTarget.dataset.durl;
     // 跳转详情页
     Taro.navigateTo({
-      url: url
+      url: url+"&identity=share"
     });
   }
 

@@ -162,10 +162,12 @@ const LeaseOrder = () => {
                     <View className='text'>
                         <View className='title'>{orderInfo.prebook.etitle}-{orderInfo.prebook.eptitle}</View>
                         <View className='money'>金额：￥{orderInfo.prebook.epprice}*{orderInfo.prebook.duration / 60}</View>
+                        <View className='money'>订单开始时间：{orderInfo.prebook.starttimestr}</View>
+                        <View className='money'>订单结束时间：{orderInfo.prebook.endtimestr}</View>
                     </View>
                 </View>
                 <View className='LeaseOrder-tools'>
-                    <Tools name="项目" num={orderInfo.prebook.duration / 60} price={orderInfo.deposit}></Tools>
+                    <Tools name={orderInfo.prebook.etitle} num={orderInfo.prebook.duration / 60} price={orderInfo.deposit}></Tools>
                     {orderInfo.prebook.tools.map((item, index) => (
                         <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
                     ))}
@@ -200,7 +202,7 @@ const LeaseOrder = () => {
             ) : ''}
 
             {/* TODO ostatus=0 */}
-            {orderInfo.ostatus == 0 ? (
+            {orderInfo.ostatus == 0 && router.params.identity=='my'? (
                 <View className='LeaseOrder-footer'>
                     <View className='title'>订单金额：￥{orderInfo.totalpay}</View>
                     <AtButton className='sub-btn' type='primary'>立即预约</AtButton>
@@ -208,13 +210,13 @@ const LeaseOrder = () => {
 
             ) : ''}
             {/* TODO ostatus=1 */}
-            {orderInfo.ostatus == 1 && uid != orderInfo.uid ? (
+            {orderInfo.ostatus == 1 && router.params.identity=='share' ? (
                 <View className='LeaseOrder-footer-apply'>
                     <AtButton full={true} circle={true} onClick={applyJoinFunc} type='primary'>申请加入</AtButton>
                 </View>
             ) : ''}
 
-            {orderInfo.ostatus == 1 && uid==orderInfo.uid? (
+            {orderInfo.ostatus == 1 && router.params.identity=='my'? (
             <View className='LeaseOrder-footer'>
                 <View className='foot-btn-q'>
                     <AtBadge >

@@ -293,7 +293,7 @@ const Lease = () => {
         console.log("订单参数：", params);
         orderadd(params).then((res) => {
             console.log("创建订单结果：", res)
-            Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + res.oid });
+            Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + res.oid+"&identity=my" });
         })
     }
 
