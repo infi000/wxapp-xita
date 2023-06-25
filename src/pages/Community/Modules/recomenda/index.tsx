@@ -54,7 +54,7 @@ const Recomenda = (props) => {
             let _listData = listData as any[]
             for (let index in res.list) {
                 // console.log(index);
-                res.list[index]['image'] = img2;
+                // res.list[index]['image'] = img2;
                 _listData.push(res.list[index]);
             }
             setListData([..._listData])

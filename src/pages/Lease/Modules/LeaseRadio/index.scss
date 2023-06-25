@@ -22,12 +22,17 @@
 }
 
 .LeaseRadio-name {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 10px;
+    width: 150px;
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    text-align: center;
+    padding: 10px;
     color: #606266;
-
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 20px;
 }
 
 .LeaseRadio-money {

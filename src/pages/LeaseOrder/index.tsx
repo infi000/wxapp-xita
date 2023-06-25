@@ -43,7 +43,7 @@ const LeaseOrder = () => {
 
     // 打开添加工具弹层
     const openAddTool = () => {
-        getToolsService().then((res) => {
+        getToolsService({eid:orderInfo.prebook.eid}).then((res) => {
             console.log("工具箱列表：", res)
             let _tools = [] as any
             for(let i=0; i<res.toolboxs.length; i++){
@@ -141,33 +141,11 @@ const LeaseOrder = () => {
     })
 
     // 发帖
-    const shareCommunity = async () => {
-
-        let ret = {
-            comunity_id: 1,
-            title: orderInfo.prebook.etitle,
-            content: '预约邀请分享',
-            image: '/pages/LeaseOrder/index?orderId=' + router.params.orderId,
-        };
-
-        // 获取文件地址后，提交后台
-        let sendRes = await sendContent(ret);
-        if (sendRes) {
-            Taro.showToast({
-                title: '发布成功',
-                duration: 2000,
-                icon: 'success',
-                mask: true,
-            })
-
-        } else {
-            Taro.showToast({
-                title: '发布失败',
-                duration: 2000,
-                icon: 'success',
-                mask: true,
-            })
-        }
+    const shareCommunity = async (event) => {
+        let {oid, title, type, cid} = event.currentTarget.dataset;
+        Taro.navigateTo({
+            url: "/pages/Community/Add/index?oid="+oid+"&title="+title+"&type="+type+"&cid="+cid
+        });
     }
 
     return (
@@ -179,7 +157,7 @@ const LeaseOrder = () => {
             <View className='LeaseOrder-orderinfo'>
                 <View className='order-info'>
                     <View className='image'>
-                        <Image className='image-img' src={img} mode="aspectFit" />
+                        <Image className='image-img' src={orderInfo.prebook.thumbinal} mode="aspectFit" />
                     </View>
                     <View className='text'>
                         <View className='title'>{orderInfo.prebook.etitle}-{orderInfo.prebook.eptitle}</View>
@@ -187,9 +165,9 @@ const LeaseOrder = () => {
                     </View>
                 </View>
                 <View className='LeaseOrder-tools'>
-                    <Tools name="押金" num="1" price={orderInfo.deposit}></Tools>
+                    <Tools name="项目" num={orderInfo.prebook.duration / 60} price={orderInfo.deposit}></Tools>
                     {orderInfo.prebook.tools.map((item, index) => (
-                        <Tools key={index} name={"工具: " + item.title} num="1" price={item.price}></Tools>
+                        <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
                     ))}
                 </View>
                 <View className='LeaseOrder-countPrice'>
@@ -222,7 +200,7 @@ const LeaseOrder = () => {
             ) : ''}
 
             {/* TODO ostatus=0 */}
-            {orderInfo.ostatus == 0 && pageType == 0 ? (
+            {orderInfo.ostatus == 0 ? (
                 <View className='LeaseOrder-footer'>
                     <View className='title'>订单金额：￥{orderInfo.totalpay}</View>
                     <AtButton className='sub-btn' type='primary'>立即预约</AtButton>
@@ -230,13 +208,13 @@ const LeaseOrder = () => {
 
             ) : ''}
             {/* TODO ostatus=1 */}
-            {orderInfo.ostatus == 1 && uid != orderInfo.uid && pageType == 0 ? (
+            {orderInfo.ostatus == 1 && uid != orderInfo.uid ? (
                 <View className='LeaseOrder-footer-apply'>
                     <AtButton full={true} circle={true} onClick={applyJoinFunc} type='primary'>申请加入</AtButton>
                 </View>
             ) : ''}
 
-            {orderInfo.ostatus == 1 && uid==orderInfo.uid  && pageType == 0? (
+            {orderInfo.ostatus == 1 && uid==orderInfo.uid? (
             <View className='LeaseOrder-footer'>
                 <View className='foot-btn-q'>
                     <AtBadge >
@@ -301,7 +279,7 @@ const LeaseOrder = () => {
                     <Button type='primary' size='mini' openType={"share"}>分享微信好友</Button>
                 </View>
                 <View className='share'>
-                    <Button type='default' size='mini' onClick={shareCommunity}>分享我的社区</Button>
+                    <Button type='default' size='mini' data-oid={router.params.orderId} data-cid={13} data-type={"share"} data-title={orderInfo.prebook.etitle} onClick={shareCommunity}>分享我的社区</Button>
                 </View>
                 {/* </AtActionSheetItem> */}
             </AtActionSheet>
