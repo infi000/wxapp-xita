@@ -69,9 +69,12 @@ const Lease = () => {
         getEquipmentsService({eid:eid}).then((res) => {
             console.log("房间列表：", res)
             for (let i = 0; i < res.equipments.length; i++) {
-                res.equipments[i]['status'] = 'LeaseRadio-warp';
+                res.equipments[i]['status'] = i==0?'LeaseRadio-warp-selector':'LeaseRadio-warp';
             }
+
             setRooms(res.equipments);
+            setRoom(res.equipments[0]);
+            setSelectorDateStatus(false);
         });
 
         // 获取工具箱列表

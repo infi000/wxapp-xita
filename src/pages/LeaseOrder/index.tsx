@@ -43,7 +43,7 @@ const LeaseOrder = () => {
 
     // 打开添加工具弹层
     const openAddTool = () => {
-        getToolsService().then((res) => {
+        getToolsService({eid:orderInfo.prebook.eid}).then((res) => {
             console.log("工具箱列表：", res)
             let _tools = [] as any
             for(let i=0; i<res.toolboxs.length; i++){
@@ -141,33 +141,11 @@ const LeaseOrder = () => {
     })
 
     // 发帖
-    const shareCommunity = async () => {
-
-        let ret = {
-            community_id: 13,
-            title: orderInfo.prebook.etitle,
-            content: '预约邀请分享',
-            image: '/pages/LeaseOrder/index?orderId=' + router.params.orderId,
-        };
-
-        // 获取文件地址后，提交后台
-        let sendRes = await sendContent(ret);
-        if (sendRes) {
-            Taro.showToast({
-                title: '发布成功',
-                duration: 2000,
-                icon: 'success',
-                mask: true,
-            })
-
-        } else {
-            Taro.showToast({
-                title: '发布失败',
-                duration: 2000,
-                icon: 'success',
-                mask: true,
-            })
-        }
+    const shareCommunity = async (event) => {
+        let {oid, title, type, cid} = event.currentTarget.dataset;
+        Taro.navigateTo({
+            url: "/pages/Community/Add/index?oid="+oid+"&title="+title+"&type="+type+"&cid="+cid
+        });
     }
 
     return (
@@ -187,7 +165,7 @@ const LeaseOrder = () => {
                     </View>
                 </View>
                 <View className='LeaseOrder-tools'>
-                    <Tools name="项目" num={orderInfo.prebook.duration / 60} price={orderInfo.deposit*orderInfo.prebook.duration / 60}></Tools>
+                    <Tools name="项目" num={orderInfo.prebook.duration / 60} price={orderInfo.deposit}></Tools>
                     {orderInfo.prebook.tools.map((item, index) => (
                         <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
                     ))}
@@ -301,7 +279,7 @@ const LeaseOrder = () => {
                     <Button type='primary' size='mini' openType={"share"}>分享微信好友</Button>
                 </View>
                 <View className='share'>
-                    <Button type='default' size='mini' onClick={shareCommunity}>分享我的社区</Button>
+                    <Button type='default' size='mini' data-oid={router.params.orderId} data-cid={13} data-type={"share"} data-title={orderInfo.prebook.etitle} onClick={shareCommunity}>分享我的社区</Button>
                 </View>
                 {/* </AtActionSheetItem> */}
             </AtActionSheet>

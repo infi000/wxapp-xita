@@ -1,5 +1,5 @@
 import Taro, { useState, useRouter, useEffect } from '@tarojs/taro';
-import { View, Image } from '@tarojs/components';
+import { View, Image, Text } from '@tarojs/components';
 import { AtAvatar, AtIcon, AtFloatLayout, AtTextarea, AtButton } from 'taro-ui'
 
 
@@ -16,6 +16,8 @@ const CommunityDetail = () => {
   const [comments, setComments] = useState<any>([]);
   const [content, setContent] = useState<any>();
   const [images, setImages] = useState<any>([]);
+  const [image, setImage] = useState<any>([]);
+  const [dumpUrl, setDumpUrl] = useState<any>([]);
 
   const [postId, setPostId] = useState<any>(0);
   const [fatherId, setFatherId] = useState<any>();
@@ -73,6 +75,8 @@ const CommunityDetail = () => {
       setContent(res.content)
       setComments(res.reply);
       setPostId(res.id);
+      setImage(res.image);
+      setDumpUrl(res.thumb_image)
 
       if(res.images){
         res.images = res.images.split(",");
@@ -89,6 +93,15 @@ const CommunityDetail = () => {
     getDetailData();
   }, [])
 
+  const dumpLeaseOrder = (event) => {
+    let url = event.currentTarget.dataset.durl;
+    // 跳转详情页
+    Taro.navigateTo({
+      url: url
+    });
+  }
+
+let c = "<Text className='dump-text' data-durl={image} onClick={dumpLeaseOrder}>点击跳转</Text>"
   return (
     <View className='index'>
       <View className='at-article article'>
@@ -104,7 +117,12 @@ const CommunityDetail = () => {
           </View>
         </View>
 
-        <View className='at-article__p'>{content}</View>
+        <View className='at-article__p'>
+          {content}
+          {dumpUrl!= ''?(
+            <Text className='dump-text' data-durl={dumpUrl} onClick={dumpLeaseOrder}>点击跳转</Text>
+          ):''}
+        </View>
         <View className='at-article__p'>
         {images.length > 0 && (
           <View
