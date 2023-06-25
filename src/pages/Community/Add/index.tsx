@@ -1,4 +1,4 @@
-import Taro, { useState, useRouter } from '@tarojs/taro';
+import Taro, { useState, useRouter, useDidShow } from '@tarojs/taro';
 import { View } from '@tarojs/components';
 import { AtInput, AtTextarea, AtButton,AtImagePicker } from 'taro-ui'
 
@@ -18,15 +18,23 @@ const DetailAdd = () => {
         setContent(content=>value);
     }
 
+    const [oid, setOid] = useState<any>();
+
     const send = async() => {
         console.log("send:", title, content, files)
         let ret = {
-            comunity_id: router.params.cid,
+            community_id: router.params.cid,
             title: title,
             content: content,
             image: '',
-            images: [] as any []
+            images: [] as any [],
+            
         };
+
+        if(oid){
+            ret['thumb_image'] = "/pages/LeaseOrder/index?orderId="+oid
+        }
+
         // 先上传文件
         let images = [] as any []
         if(files.length > 0){
@@ -80,6 +88,13 @@ const DetailAdd = () => {
     const imagePickerImageClick = (event) => {
         console.log("imagePickerImageClick", event)
     }
+
+    useDidShow(()=>{
+        if(router.params.type != 'undefined' && router.params.type=='share'){
+            setTitle(router.params.title);
+            setOid(router.params.oid)
+        }
+    })
 
     return (
         <View className='container'>
