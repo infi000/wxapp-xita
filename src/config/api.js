@@ -83,5 +83,16 @@ export default {
   //寄卖
   consignmentGoods: WxApiRoot +  '/Consignment/goods', //寄卖商品列表goods
   consignmentGoodsdetail: WxApiRoot + '/Consignment/goodsdetail', // 寄卖商品详情信息goodsdetail
+  consignmentBuy: WxApiRoot + '/Consignment/buy', // 3.1 购买寄卖商品buy
+  consignmenBuypay: WxApiRoot + '/Consignment/buypay', //3.2 购买寄卖商品支付信息buypay
+  consignmenMybuy: WxApiRoot + '/Consignment/mybuys', //3.5 我的购买寄卖商品列表mybuys
+  consignmenBuydetail: WxApiRoot + '/Consignment/buydetail', //3.4 购买寄卖商品详情buydetail
+  consignmenMygoods: WxApiRoot + '/Consignment/mygoods', //2.5 我的寄卖商品列表mygoods
+  consignmenGoodsadd: WxApiRoot + '/Consignment/goodsadd', //2.1 寄卖商品添加goodsadd
+  consignmenCategorys: WxApiRoot + '/Consignment/获取分类列表categorys', //4.1 获取分类列表categorys
 
+
+
+
+  
 };

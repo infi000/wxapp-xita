@@ -1,0 +1,128 @@
+import Taro, { scope, Component, useState, useDidShow, useEffect } from '@tarojs/taro';
+import { View, Block, ScrollView } from '@tarojs/components';
+import { AtButton, AtInput, AtInputNumber } from 'taro-ui';
+import Uploader from '@/components/Uploader';
+
+import { useSelector, useDispatch } from '@tarojs/redux';
+import { createGoods, getClassifySearch } from './services';
+import { isArray } from 'lodash';
+
+import './index.scss';
+import { showSuccessToast } from '@/utils/util';
+
+
+
+const defaultForm: { [key: string]: any } = {};
+
+const ConsignmentCreate = () => {
+  const dispatch = useDispatch();
+  const { categorys } = useSelector((state) => state.ConsignmentCreate);
+  // title:商品名称
+  // thumbinal:商品预览图,文件域
+  // des:商品描述
+  // price:商品价格
+  // chargefee:手续费
+  // uphone:联系手机号
+  // gcid:商品分类id 
+  // pics[]:寄卖商品详情图，文件域
+  const [form, setForm] = useState(defaultForm);
+  const handleUpdateForm = (opt: any) => {
+    setForm((params) => {
+      return { ...params, ...opt };
+    });
+  };
+  const handleSubmit = () => {
+    console.log(form);
+    return
+    createGoods({ ...form}).then((d) => {
+      showSuccessToast("提交成功")
+      Taro.navigateBack({
+        delta: 1 , success: function (res) {
+          Taro.showToast({
+            title: '购买成功',
+            icon: 'success',
+            duration: 2000
+          })
+        }
+      });
+      return;
+    });
+  };
+  const handleCancel = () => {
+    Taro.navigateBack({
+      delta: 1 , success: function (res) {
+        
+      }
+    });
+    return;
+  };
+  useEffect(() => {
+    dispatch({ type: 'ConsignmentCreate/getConsignmenCategorys' });
+  },[])
+
+  console.log('categorys', categorys);
+  return (
+    <View className='goodgoods-wrap'>
+      <View className='myvip-wrap'>
+        <AtInput
+          className='goods-input'
+          required
+          name='title'
+          title='商品名称'
+          onChange={(e) => handleUpdateForm({ title: e })}
+        />
+        <AtInput
+          className='goods-input'
+          required
+          name='des'
+          title='商品描述'
+          onChange={(e) => handleUpdateForm({ des: e })}
+        />
+        <AtInput
+          className='goods-input'
+          required
+          name='price'
+          title='商品价格'
+          type='number'
+          onChange={(e) => handleUpdateForm({ price: e })}
+        />
+        <AtInput
+          className='goods-input'
+          required
+          name='chargefee'
+          title='手续费'
+          type='number'
+          onChange={(e) => handleUpdateForm({ chargefee: e })}
+        />
+        <AtInput
+          className='goods-input'
+          required
+          name='uphone'
+          title='手机号'
+          type='number'
+          onChange={(e) => handleUpdateForm({ uphone: e })}
+        />
+         <View>
+          预览图
+          <Uploader length={1} uploadSucc={(e) => handleUpdateForm({thumbinal:e})} />
+        </View>
+         <View>
+         详情图
+          <Uploader length={5} uploadSucc={(e) => handleUpdateForm({pics:e})} />
+        </View>
+        <View className='edit-btn-wrap'>
+          <View className='btn-submit'>
+            <AtButton type='primary' size='small' onClick={handleSubmit}>
+              提交
+            </AtButton>
+          </View>
+
+          <AtButton size='small' onClick={handleCancel}>
+            取消
+          </AtButton>
+        </View>
+      </View>
+    </View>
+  );
+};
+export default ConsignmentCreate;

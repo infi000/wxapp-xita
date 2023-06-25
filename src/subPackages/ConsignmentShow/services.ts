@@ -14,11 +14,34 @@ export const getDetail = (payload: { jgid: string }) => request.get(Api.consignm
  */
 export const getRelatedGoods = (payload: { gid: string }) => request.get(Api.relatedGoods, payload);
 /**
+ * 购买寄卖商品buy
+必需参数：
+jgid:寄卖商品id
+uphone:联系手机号
+total:总金额
+非必需参数：
+remark:备注信息 
+
+ */
+ export const getConsignmentBuy = (payload: any) => request.get(Api.consignmentBuy, payload);
+/**
+ * 购买寄卖商品支付信息buypay
+必需参数：
+oid:订单id
+
+ */
+ export const getConsignmentBuypay = (payload: any) => request.get(Api.consignmenBuypay, payload);
+
+
+
+
+
+/**
  * 检测是否已收藏商品
  * @param payload
  * @param payload.gid string 商品id
  */
-export const getBuysRecord = (payload: { gid: string; offset: number; count: number }) => request.get(Api.buysRecord, payload);
+ export const getBuysRecord = (payload: { gid: string; offset: number; count: number }) => request.get(Api.buysRecord, payload);
 
 
 export const getIsfav = (payload: { gid: string }) => request.get(Api.isfav, payload);

@@ -44,7 +44,7 @@ const List = () => {
                   </View>
                   <View className='at-row at-row__justify--between goods-con-top'>
                     <View className='at-col at-col-5 goods-price'>¥{price}</View>
-                    <View className='at-col at-col-5 goods-saler'>{sale}购买</View>
+                    <View className='at-col at-col-5 goods-saler'>{sale}详情</View>
                   </View>
                   <View className='goods-con-buttom text2line' onClick={() => handleChooseGoods({ id: id, issale: issale })}>
                     {title}

@@ -93,6 +93,9 @@ class App extends Component {
         pages: [
           'Consignment/index',
           'ConsignmentShow/index',
+          'ConsignmentBuyList/index',
+          'ConsignmentSaleList/index',
+          'ConsignmentCreate/index',
         ],
       },
     ],

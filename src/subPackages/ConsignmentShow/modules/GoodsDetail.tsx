@@ -9,16 +9,17 @@ import { logIn } from '@/utils/auth';
 
 import '../index.scss';
 import SelecotModall from './SelecotModall';
+import { AtInput, AtModal, AtModalAction, AtModalContent, AtModalHeader, AtTextarea } from 'taro-ui';
+import { getConsignmentBuy, getConsignmentBuypay } from '../services';
+import { showErrorToast, showSuccessToast } from '@/utils/util';
 
 const { useState, useEffect, useMemo } = Taro;
 const defaultChooseModal = {
   show: false,
   data: {
-    price: '',
-    pickets: [],
   },
 };
-interface IProps {}
+interface IProps { }
 /**
  * 商品展示
  */
@@ -26,7 +27,8 @@ const GoodsDetail = (props: IProps) => {
   const { detail, relatedGoods, buysRecordList, isfav, gid } = useSelector((state) => state.ConsignmentShow);
   const { isLogIn } = useSelector((state) => state.main);
   const [chooseModal, setChooseModal] = useState(defaultChooseModal);
-
+  const [buyModal, setBuyModal] = useState({ show: false });
+  const [phone, setPhone] = useState<any>('');
   // const { gid } = props;
   const dispatch = useDispatch();
   const buysList = useMemo(() => {
@@ -42,8 +44,8 @@ const GoodsDetail = (props: IProps) => {
   };
 
   const handleToChoose = () => {
-    const {price, ispicket, dates } = detail || {};
-    if(ispicket !== '1'){
+    const { price, ispicket, dates } = detail || {};
+    if (ispicket !== '1') {
       handleSaveBuy();
       return;
     }
@@ -51,15 +53,15 @@ const GoodsDetail = (props: IProps) => {
       show: true,
       data: {
         price,
-        pickets:dates.pickets
+        pickets: dates.pickets
       },
     };
     setChooseModal(params);
   };
-  const handleSelecotModalSubmit = (params: {price: string;times: string;dates: string;num: number}) =>{
+  const handleSelecotModalSubmit = (params: { price: string; times: string; dates: string; num: number }) => {
     setChooseModal(defaultChooseModal);
-    console.log("params",params);
-    dispatch({ type: 'ConsignmentShow/createPicketOrder',params });
+    console.log("params", params);
+    dispatch({ type: 'ConsignmentShow/createPicketOrder', params });
   }
   // useEffect(() => {
   //   // dispatch({ type: 'ConsignmentShow/updateGid', payload: gid });
@@ -68,12 +70,36 @@ const GoodsDetail = (props: IProps) => {
   //   dispatch({ type: 'ConsignmentShow/getRelatedGoods' });
   //   dispatch({ type: 'ConsignmentShow/getIsfav' });
   // }, [gid]);
+
+  const handleBuy = async () => {
+    const params = {
+      jgid: detail.id, // 寄卖商品id
+      uphone: phone, // 联系手机号
+      total: detail.price, // 总金额
+    }
+    try {
+      const { oid } = await getConsignmentBuy(params);
+      await getConsignmentBuypay({ oid });
+      showSuccessToast("购买成功");
+      Taro.navigateTo({ url: '/subPackages/Consignment/index' });
+    } catch (error) {
+      showErrorToast(error)
+    }
+  }
+
+  const handleConfirm = () => {
+    if(phone){
+      setBuyModal({ show: true });
+      return;
+    }
+    showErrorToast('请填写手机号')
+  }
   return (
     <View className='goodsshow-wrap'>
       {/* 商品图片价格描述 */}
       <Swiper className='swiper-con' indicatorColor='#999' indicatorActiveColor='#ddd' circular indicatorDots autoplay>
         {detail.pics &&
-          Array.isArray(detail.pics)&&
+          Array.isArray(detail.pics) &&
           detail.pics.map((item) => {
             const { clothcolor, id, pic } = item;
             return (
@@ -99,12 +125,12 @@ const GoodsDetail = (props: IProps) => {
 
       {/* 购买出售 */}
       <View className='footer-con at-row'>
-        <View className='at-col at-col-4 '>
+        <View className='at-col at-col-8 '>
+          <AtInput title='手机号' value={phone} onChange={setPhone} name='phone' />
         </View>
-        <View className='at-col at-col-4 '>{/* <View className='sale-btn' >出售</View> */}</View>
         <View className='at-col at-col-4'>
           {isLogIn ? (
-            <View className='buy-btn' onClick={handleToChoose}>
+            <View className='buy-btn' onClick={handleConfirm}>
               购买
             </View>
           ) : (
@@ -117,6 +143,15 @@ const GoodsDetail = (props: IProps) => {
           )}
         </View>
       </View>
+      <AtModal isOpened={buyModal.show}>
+        <AtModalHeader>确认购买？</AtModalHeader>
+        <AtModalContent>
+          <View> 商品名称：{detail.title}</View>
+          <View> 商品价格：{detail.price}</View>
+          <View> 联系电话：{phone}</View>
+        </AtModalContent>
+        <AtModalAction> <Button onClick={() => setBuyModal({ show: false })}>取消</Button> <Button onClick={handleBuy}>确定</Button> </AtModalAction>
+      </AtModal>
     </View>
   );
 };
