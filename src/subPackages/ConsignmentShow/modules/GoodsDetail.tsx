@@ -36,28 +36,11 @@ const GoodsDetail = (props: IProps) => {
     }
     return [];
   }, [buysRecordList]);
-  const handleShowBuysPage = () => {
-    dispatch({ type: 'ConsignmentShow/updateIsShowBuysPaget', payload: true });
-  };
-  const handleGetUnfav = () => {
-    dispatch({ type: 'ConsignmentShow/getUnfav' });
-  };
-  const handleGetFav = () => {
-    dispatch({ type: 'ConsignmentShow/getFav' });
-  };
+
   const handleSaveBuy = () => {
     dispatch({ type: 'ConsignmentShow/createOrder' });
   };
-  const handleLogIn = () => {
-    // eslint-disable-next-line no-undef
-    wx.getUserProfile({
-      desc: '用于完善会员资料', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-      success: (res) => {
-        console.log(res);
-        logIn({dispatch,userInfo: res.userInfo});
-      }
-    })
-  };
+
   const handleToChoose = () => {
     const {price, ispicket, dates } = detail || {};
     if(ispicket !== '1'){
