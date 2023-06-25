@@ -135,7 +135,7 @@ const LeaseOrder = () => {
         }
         return {
             title: orderInfo.prebook.etitle,
-            path: '/pages/LeaseOrder/index?orderId=' + router.params.orderId,
+            path: '/pages/LeaseOrder/index?orderId=' + router.params.orderId+"&identity=share",
             imageUrl: img
         }
     })
