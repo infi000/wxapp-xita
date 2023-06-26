@@ -89,7 +89,8 @@ export default {
   consignmenBuydetail: WxApiRoot + '/Consignment/buydetail', //3.4 购买寄卖商品详情buydetail
   consignmenMygoods: WxApiRoot + '/Consignment/mygoods', //2.5 我的寄卖商品列表mygoods
   consignmenGoodsadd: WxApiRoot + '/Consignment/goodsadd', //2.1 寄卖商品添加goodsadd
-  consignmenCategorys: WxApiRoot + '/Consignment/获取分类列表categorys', //4.1 获取分类列表categorys
+  consignmenCategorys: WxApiRoot + '/Consignment/categorys', //4.1 获取分类列表categorys
+  goodsUpload:  WxApiRoot + '/Consignment/goodsupload', //		10.	商品传承信息接口
 
 
 

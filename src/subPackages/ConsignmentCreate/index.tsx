@@ -1,6 +1,6 @@
 import Taro, { scope, Component, useState, useDidShow, useEffect } from '@tarojs/taro';
-import { View, Block, ScrollView } from '@tarojs/components';
-import { AtButton, AtInput, AtInputNumber } from 'taro-ui';
+import { View, Block, ScrollView, Picker } from '@tarojs/components';
+import { AtButton, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
 import Uploader from '@/components/Uploader';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
@@ -27,17 +27,18 @@ const ConsignmentCreate = () => {
   // pics[]:寄卖商品详情图，文件域
   const [form, setForm] = useState(defaultForm);
   const handleUpdateForm = (opt: any) => {
+    console.log(opt);
     setForm((params) => {
       return { ...params, ...opt };
     });
   };
   const handleSubmit = () => {
-    console.log(form);
-    return
-    createGoods({ ...form}).then((d) => {
+    // console.log(form);
+    // return
+    createGoods({ ...form }).then((d) => {
       showSuccessToast("提交成功")
       Taro.navigateBack({
-        delta: 1 , success: function (res) {
+        delta: 1, success: function (res) {
           Taro.showToast({
             title: '购买成功',
             icon: 'success',
@@ -50,17 +51,20 @@ const ConsignmentCreate = () => {
   };
   const handleCancel = () => {
     Taro.navigateBack({
-      delta: 1 , success: function (res) {
-        
+      delta: 1, success: function (res) {
+
       }
     });
     return;
   };
   useEffect(() => {
     dispatch({ type: 'ConsignmentCreate/getConsignmenCategorys' });
-  },[])
+  }, [])
+  const handleUpdateForm2 = (e) => {
+    console.log(e)
+  }
 
-  console.log('categorys', categorys);
+  console.log('form', form);
   return (
     <View className='goodgoods-wrap'>
       <View className='myvip-wrap'>
@@ -102,13 +106,28 @@ const ConsignmentCreate = () => {
           type='number'
           onChange={(e) => handleUpdateForm({ uphone: e })}
         />
-         <View>
-          预览图
-          <Uploader length={1} uploadSucc={(e) => handleUpdateForm({thumbinal:e})} />
+        {/* <View>分类:<AtRadio
+          options={categorys.map(item => ({ value: item.id, label: item.cname }))}
+          value={form.gcid}
+          onClick={(e) => handleUpdateForm({ gcid: e })}
+        /></View> */}
+        <View className='at-row  at-row__align--center'>
+          <View className='at-col at-col-1 at-col--auto'>
+            分类:
+  </View>
+          <View className='at-col'><AtRadio
+            options={categorys.map(item => ({ value: item.id, label: item.cname }))}
+            value={form.gcid}
+            onClick={(e) => handleUpdateForm({ gcid: e })}
+          /></View>
         </View>
-         <View>
-         详情图
-          <Uploader length={5} uploadSucc={(e) => handleUpdateForm({pics:e})} />
+        <View>
+          预览图
+          <Uploader length={1} uploadSucc={(e) => handleUpdateForm({ thumbinal: e })} imgtype='thum' />
+        </View>
+        <View>
+          详情图
+          <Uploader length={5} uploadSucc={(e) => handleUpdateForm({ pics: e })} imgtype='bigimg' />
         </View>
         <View className='edit-btn-wrap'>
           <View className='btn-submit'>

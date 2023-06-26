@@ -51,8 +51,9 @@ export default {
     },
     *getConsignmenCategorys({}, { call, put, select }) {
       const res = yield call(getConsignmenCategorys);
-      if (res.categorys && isArray(res.categorys) && res.goods.length > 0) {
+      if (res.categorys && isArray(res.categorys) && res.categorys.length > 0) {
         const { categorys } = res;
+        console.log('getConsignmenCategorys', categorys);
      
         yield put({ type: 'updateCategorys', payload:  [...categorys] });
       }
