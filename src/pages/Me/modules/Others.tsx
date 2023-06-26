@@ -12,6 +12,11 @@ const LIST_URL_MAP = [
   { name: '收藏', url: '/pages/Collect/index' },
   // { name: '我的藏品', url: '/pages/MyVip/index' },
   { name: '地址管理', url: '/pages/Address/index' },
+  { name: '寄卖列表', url: '/subPackages/Consignment/index' },
+  { name: '寄卖售出列表', url: '/subPackages/ConsignmentSaleList/index' },
+  { name: '寄卖购买列表', url: '/subPackages/ConsignmentBuyList/index' },
+  { name: '发布寄卖', url: '/subPackages/ConsignmentCreate/index' },
+  // { name: '', url: '/subPackages/Consignment/index' },
   // { name: '客服', url: '/pages/Kefu/index' },
 ];
 

@@ -12,17 +12,19 @@ export default class Index extends Taro.Component {
   onChange(files) {
     const value = Taro.getStorageSync('wxUserInfo');
     const {ids} = this.state;
+    const { imgtype } = this.props;
     const { length } = this.props;
     let openid = '';
     if (value) {
       openid = value.openid;
     }
     const uploadTask = Taro.uploadFile({
-      url: api.ccUpload,
+      url: api.goodsUpload,
       filePath: files[0].url,
       name: 'upimg',
       formData: {
         'openid': openid,
+        imgtype
       },
       success: (res)=>{
         const data = JSON.parse(res.data);
