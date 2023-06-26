@@ -79,9 +79,9 @@ const Recomenda = (props) => {
                                 <Image className='at-col-12 recomenda-img' src={item.image} mode='aspectFill' />
                                 <View className='recomenda-block-title'>{item.title}</View>
                                 <View className='recomenda-block-info'>
-                                    <Image className='recomenda-avatar' src={item.user.avatar} mode='aspectFill' />
+                                    <Image className='recomenda-avatar' src={item.user.avatarUrl} mode='aspectFill' />
                                     <View className='recomenda-user'>
-                                        <View>{item.user.nickname}</View>
+                                        <View>{item.user.nickName}</View>
                                         <View className='recomenda-date'>{item.created_at}</View>
                                     </View>
                                     

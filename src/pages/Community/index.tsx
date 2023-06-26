@@ -3,7 +3,8 @@ import { View, Text } from '@tarojs/components';
 import { AtTabs, AtTabsPane, AtFab } from 'taro-ui'
 
 import './index.scss';
-
+import "taro-ui/dist/style/components/fab.scss";
+import "taro-ui/dist/style/components/icon.scss";
 import { getChannel } from './services';
 import Recomend from './Modules/recomenda';
 
