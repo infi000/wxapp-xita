@@ -56,8 +56,8 @@ const Comment = (props) => {
                 <View key={index} className='at-article comment'>
                     <View className='comment-header'>
                         <View className='user'>
-                            <AtAvatar circle image={item.user.avatar} size='small'></AtAvatar>
-                            <Text className='at-article__info nickname'>{item.user.nickname}</Text>
+                            <AtAvatar circle image={item.user.avatarUrl} size='small'></AtAvatar>
+                            <Text className='at-article__info nickname'>{item.user.nickName}</Text>
                         </View>
                         <Text className='at-article__info comment-date'>{item.created_at}</Text>
                     </View>

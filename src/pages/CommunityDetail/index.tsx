@@ -69,8 +69,8 @@ const CommunityDetail = () => {
     await getDetail(articleId).then((res) => {
       console.log("帖子详情：", res);
       setTitle(res.title)
-      setNickname(res.user.nickname)
-      setAvatar(res.user.avatar)
+      setNickname(res.user.nickName)
+      setAvatar(res.user.avatarUrl)
       setArticleDate(res.created_at)
       setContent(res.content)
       setComments(res.reply);
