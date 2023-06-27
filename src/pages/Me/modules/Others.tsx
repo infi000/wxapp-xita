@@ -9,13 +9,15 @@ import { useSelector } from '@tarojs/redux';
 const LIST_URL_MAP = [
   // { name: '抽奖', url: '/pages/Choujiang/index' },
   // { name: '照片墙', url: '/pages/PhotoWall/index' },
+  { name: '寄卖', url: '/subPackages/ConsignmentMenu/index' },
   { name: '收藏', url: '/pages/Collect/index' },
   // { name: '我的藏品', url: '/pages/MyVip/index' },
   { name: '地址管理', url: '/pages/Address/index' },
-  { name: '寄卖列表', url: '/subPackages/Consignment/index' },
-  { name: '寄卖售出列表', url: '/subPackages/ConsignmentSaleList/index' },
-  { name: '寄卖购买列表', url: '/subPackages/ConsignmentBuyList/index' },
-  { name: '发布寄卖', url: '/subPackages/ConsignmentCreate/index' },
+  // { name: '寄卖列表', url: '/subPackages/Consignment/index' },
+  // { name: '寄卖售出列表', url: '/subPackages/ConsignmentSaleList/index' },
+  // { name: '寄卖购买列表', url: '/subPackages/ConsignmentBuyList/index' },
+  // { name: '发布寄卖', url: '/subPackages/ConsignmentCreate/index' },
+ 
   // { name: '', url: '/subPackages/Consignment/index' },
   // { name: '客服', url: '/pages/Kefu/index' },
 ];

@@ -19,8 +19,11 @@ const ConsignmentShow = () => {
 
     dispatch({ type: 'ConsignmentShow/init' });
     const { params } = router;
-    const {gid,title} = params;
+    const {gid,title, orderid, isSelf } = params;
+    console.log(params);
     dispatch({ type: 'ConsignmentShow/updateGid', payload: gid });
+    dispatch({ type: 'ConsignmentShow/updateOrderid', payload: orderid });
+    dispatch({ type: 'ConsignmentShow/updateIsSelf', payload: isSelf === '1' ? true : false });
     dispatch({ type: 'ConsignmentShow/getDetail' });
     // dispatch({ type: 'ConsignmentShow/getPageBuysRecord', payload: { refresh: true } });
     // dispatch({ type: 'ConsignmentShow/getRelatedGoods' });

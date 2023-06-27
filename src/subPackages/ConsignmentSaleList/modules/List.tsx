@@ -15,14 +15,14 @@ const List = () => {
     return goods;
   }, [goodsData.goods]);
   const handleChooseGoods = (opt) => {
-    const { id, issale, title } = opt;
+    const { id, title } = opt;
     // if (issale === '-1') {
     //   return;
     // }
     try {
-      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?gid=' + id + '&title=' + title });
+      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?isSelf=1&gid=' + id + '&title=' + title });
     } catch (error) {
-      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?gid=' + id + '&title=烯铊科探' });
+      Taro.navigateTo({ url: '/subPackages/ConsignmentShow/index?isSelf=1&gid=' + id + '&title=烯铊科探' });
     }
   };
   return (
@@ -31,7 +31,7 @@ const List = () => {
         <View className='at-row at-row--wrap goods-list-con'>
           {formatList &&
             formatList.map((item, index) => {
-              const { id, title, sale, thumbinal, price, issale } = item;
+              const { id, title, sale, thumbinal, price, issale, ispay } = item;
               return (
                 <View className='at-col at-col-6 goods-con' key={id + index}>
                   <View className='goods-con-mid' onClick={() => handleChooseGoods({ id: id, issale: issale, title })}>
@@ -44,10 +44,7 @@ const List = () => {
                   </View>
                   <View className='at-row at-row__justify--between goods-con-top'>
                     <View className='at-col at-col-5 goods-price'>¥{price}</View>
-                    <View className='at-col at-col-5 goods-saler'>{sale}详情</View>
-                  </View>
-                  <View className='goods-con-buttom text2line' onClick={() => handleChooseGoods({ id: id, issale: issale })}>
-                    {title}
+                    <View className='at-col at-col-5 goods-saler'>{ispay === '0' ?'未售出':'已售出'}</View>
                   </View>
                 </View>
               );
