@@ -1,4 +1,5 @@
 import { getWindowHeight } from '../utils/app';
+import { getUserInfo } from './services';
 
 export default {
   namespace: 'main',
@@ -6,7 +7,8 @@ export default {
     windowHeight:getWindowHeight(),
     isLogIn:false,
     wxUserInfo:{},
-    openid:''
+    openid:'',
+    userInfo: {}
   },
   reducers: {
     updateIsLogIn: (state, {payload}) =>{
@@ -18,8 +20,14 @@ export default {
     updateOpenid: (state, { payload }) => {
       state.openid = payload;
     },
+    updateUserInfo: (state, { payload }) => {
+      state.userInfo = payload;
+    },
   },
   effects: {
-   
+    *getUserInfo({}, { call, put, select }) {
+      const res = yield call(getUserInfo);
+      console.log(res);
+    },
   }
 };

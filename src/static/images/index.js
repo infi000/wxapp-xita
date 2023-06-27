@@ -44,6 +44,11 @@ export { default as jyps} from './jyps.png';
 export { default as sdfh} from './sdfh.png';
 export { default as shwy} from './shwy.png';
 export { default as zpbz} from './zpbz.png';
+export { default as shequ} from './shequ.png';
+export { default as wode} from './wode.png';
+export { default as yuyue} from './yuyue.png';
+export { default as haowu} from './haowu.png';
+
 
 
 
@@ -62,6 +67,5 @@ export { default as zpbz} from './zpbz.png';
 export { default as liwu} from './liwu.png';
 export {default as liwu_s} from './liwu_s.png';
 
-export { default as wode} from './wode.png';
 export {default as wode_s} from './wode_s.png';
 

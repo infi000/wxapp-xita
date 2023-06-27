@@ -8,6 +8,8 @@ const PAGE_LEN = 100;
 
 interface IState {
   jgid?: string
+  orderid?: string
+  isSelf?: boolean
   detail: TObj<any>
   buysRecordList: { buys: Array<TObj<any>>; total: string; offset: number }
   relatedGoods: Array<TObj<any>>
@@ -17,6 +19,8 @@ interface IState {
 
 const defaultState: IState = {
   jgid: '',
+  orderid: '',
+  isSelf: false,
   detail: {},
   buysRecordList: { buys: [], total: '0', offset: 0 },
   relatedGoods: [],
@@ -37,8 +41,14 @@ export default {
     updateGid: (state, { payload }) => {
       state.jgid = payload;
     },
+    updateOrderid: (state, { payload }) => {
+      state.orderid = payload;
+    },
     updateDetail: (state, { payload }) => {
       state.detail = payload;
+    },
+    updateIsSelf: (state, { payload }) => {
+      state.isSelf = payload;
     },
     updateRelatedGoods: (state, { payload }) => {
       state.relatedGoods = payload;

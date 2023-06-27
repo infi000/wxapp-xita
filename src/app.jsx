@@ -36,6 +36,7 @@ class App extends Component {
             dispatch({ type: 'main/updateIsLogIn', payload: true });
             dispatch({ type: 'main/updateWxUserInfo', payload: wxUserInfo });
             dispatch({ type: 'main/updateOpenid', payload: wxUserInfo.openid });
+            dispatch({ type: 'main/getUserInfo', payload:{}});
           },
         });
       },
@@ -96,6 +97,7 @@ class App extends Component {
           'ConsignmentBuyList/index',
           'ConsignmentSaleList/index',
           'ConsignmentCreate/index',
+          'ConsignmentMenu/index',
         ],
       },
     ],

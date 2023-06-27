@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/camelcase */
 // import Taro from '@tarojs/taro';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Button } from '@tarojs/components';
 import { useSelector, useDispatch } from '@tarojs/redux';
 import GoodsList from '@/components/GoodsList';
@@ -24,10 +24,11 @@ interface IProps { }
  * 商品展示
  */
 const GoodsDetail = (props: IProps) => {
-  const { detail, relatedGoods, buysRecordList, isfav, gid } = useSelector((state) => state.ConsignmentShow);
+  const { detail, relatedGoods, buysRecordList, isfav, gid, orderid, isSelf } = useSelector((state) => state.ConsignmentShow);
   const { isLogIn } = useSelector((state) => state.main);
   const [chooseModal, setChooseModal] = useState(defaultChooseModal);
   const [buyModal, setBuyModal] = useState({ show: false });
+
   const [phone, setPhone] = useState<any>('');
   // const { gid } = props;
   const dispatch = useDispatch();
@@ -87,13 +88,25 @@ const GoodsDetail = (props: IProps) => {
     }
   }
 
-  const handleConfirm = () => {
-    if(phone){
+  const handleConfirm = async () => {
+    if (orderid) {
+      // 已下订单的直接支付
+      try {
+        await getConsignmentBuypay({ oid: orderid });
+        showSuccessToast("购买成功");
+        Taro.navigateTo({ url: '/subPackages/Consignment/index' });
+      } catch (error) {
+        showErrorToast(error)
+      }
+      return;
+    }
+    if (phone) {
       setBuyModal({ show: true });
       return;
     }
     showErrorToast('请填写手机号')
   }
+  console.log('isSelf', isSelf);
   return (
     <View className='goodsshow-wrap'>
       {/* 商品图片价格描述 */}
@@ -124,14 +137,14 @@ const GoodsDetail = (props: IProps) => {
       </View>
 
       {/* 购买出售 */}
-      <View className='footer-con at-row'>
+      {!isSelf && <View className='footer-con at-row'>
         <View className='at-col at-col-8 '>
           <AtInput title='手机号' value={phone} onChange={setPhone} name='phone' />
         </View>
         <View className='at-col at-col-4'>
           {isLogIn ? (
             <View className='buy-btn' onClick={handleConfirm}>
-              购买
+              {orderid ? '支付' : '购买'}
             </View>
           ) : (
             <Button
@@ -142,7 +155,9 @@ const GoodsDetail = (props: IProps) => {
             </Button>
           )}
         </View>
+
       </View>
+      }
       <AtModal isOpened={buyModal.show}>
         <AtModalHeader>确认购买？</AtModalHeader>
         <AtModalContent>
