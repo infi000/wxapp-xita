@@ -92,9 +92,6 @@ export default {
   consignmenGoodsadd: WxApiRoot + '/Consignment/goodsadd', //2.1 寄卖商品添加goodsadd
   consignmenCategorys: WxApiRoot + '/Consignment/categorys', //4.1 获取分类列表categorys
   goodsUpload:  WxApiRoot + '/Consignment/goodsupload', //		10.	商品传承信息接口
+  chargepay:  WxApiRoot + '/Consignment/chargepay', //	手续费支付信息（寄售未支付）chargepay
 
-
-
-
-  
 };

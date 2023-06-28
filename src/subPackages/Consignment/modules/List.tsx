@@ -36,7 +36,7 @@ const List = () => {
             formatList.map((item, index) => {
               const { id, title, sale, thumbinal, price, issale, gstatus } = item;
               console.log({ gstatus, g: G_STATUS_MAP.get('审核成功')});
-              return gstatus !== G_STATUS_MAP.get('审核成功') ? (
+              return(
                 <View className='at-col at-col-6 goods-con' key={id + index}>
                   <View className='goods-con-mid' onClick={() => handleChooseGoods({ id: id, issale: issale, title })}>
                     {issale === '-1' && (
@@ -54,7 +54,7 @@ const List = () => {
                     {title}
                   </View>
                 </View>
-              ) : null;
+              ) 
             })}
         </View>
         {formatList && formatList.length === 0 && <AtDivider fontColor='#c0c0c0' lineColor='#c0c0c0' fontSize='26' content='暂无更多' />}
