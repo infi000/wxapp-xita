@@ -1,10 +1,10 @@
-import Taro, { scope, Component, useState, useDidShow, useEffect } from '@tarojs/taro';
+import Taro, { scope, Component, useState, useDidShow, useEffect, showToast } from '@tarojs/taro';
 import { View, Block, ScrollView, Picker } from '@tarojs/components';
 import { AtButton, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
 import Uploader from '@/components/Uploader';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
-import { createGoods, getClassifySearch } from './services';
+import { createGoods, getClassifySearch, postPay } from './services';
 import { isArray } from 'lodash';
 
 import './index.scss';
@@ -31,21 +31,43 @@ const ConsignmentCreate = () => {
     setForm((params) => {
       return { ...params, ...opt };
     });
+    if(opt['price']){
+      handleUpdateForm({ chargefee: (Number(opt['price'])*0.05).toFixed(2)})
+    }
   };
   const handleSubmit = () => {
     // console.log(form);
     // return
     createGoods({ ...form }).then((d) => {
       showSuccessToast("提交成功")
-      Taro.navigateBack({
-        delta: 1, success: function (res) {
-          Taro.showToast({
-            title: '购买成功',
-            icon: 'success',
-            duration: 2000
-          })
-        }
-      });
+      const {jgid  } = d;
+      postPay({ jgid  }).then(d => {
+        const { arraydata } = d || {};
+        const { nonceStr, timeStamp, signType, paySign } = arraydata || {};
+        const pak = arraydata.package;
+        Taro.requestPayment({
+          timeStamp: timeStamp + "",
+          nonceStr: nonceStr,
+          package: pak,
+          signType,
+          paySign,
+          success: function (res) {
+            Taro.showToast({
+              title: '购买成功',
+              icon: 'success',
+              duration: 2000
+            })
+            // 返回上一级页面。
+            setTimeout(() => {
+              Taro.navigateBack({ delta: 1 });
+            }, 2000);
+          },
+          fail: function (res) {
+            showToast("购买失败");
+            console.log(res)
+          }
+        })
+      })
       return;
     });
   };
@@ -96,7 +118,9 @@ const ConsignmentCreate = () => {
           name='chargefee'
           title='手续费'
           type='number'
-          onChange={(e) => handleUpdateForm({ chargefee: e })}
+          disabled
+          onChange={(e) => {}}
+          value={form.chargefee || 0}
         />
         <AtInput
           className='goods-input'
