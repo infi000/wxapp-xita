@@ -31,7 +31,8 @@
       "@/static/*":["./src/static/*"],
       "@/utils/*":["./src/utils/*"],
       "@/constants/*":["./src/constants/*"],
-      "@/subPackages/*":["./src/subPackages/*"]
+      "@/subPackages/*":["./src/subPackages/*"],
+      "@/subPackagesMe/*":["./src/subPackagesMe/*"]
     }
   },
   "exclude": [
