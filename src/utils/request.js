@@ -160,14 +160,15 @@ request.uploadFile = (url, data) => {
       openid = value.openid;
     }
   } catch (e) {}
+console.log("upload-opid", openid)
 
   return new Promise(function(resolve, reject) {
     Taro.uploadFile({
-      url:url,
+      url:url+"?openid="+openid,
       filePath:data,
       name: 'file',
       formData: {
-        'openid': openid,
+        openid,
         ...data
       },
       header:{

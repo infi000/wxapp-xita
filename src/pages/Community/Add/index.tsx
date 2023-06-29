@@ -60,9 +60,12 @@ const DetailAdd = () => {
                 icon:'success',  
                 mask:true,
             })
-            Taro.navigateTo({
-                url: "/pages/Community/index"
-            });
+            // Taro.navigateTo({
+            //     url: "/pages/Community/index"
+            // });
+            Taro.navigateBack({
+                delta: 1//表示回到上一页面
+            })
         }else{
             setTitle('');
             setContent('');

@@ -10,6 +10,7 @@ import { orderDetail, applyJoin, applyJoinList, applyCheckPass, applyCheckUnPass
 import { sendContent } from '../Community/Add/services';
 import { getToolsService, getToolService } from '../Lease/services';
 import { showToast, showSuccessToast } from '@/utils/util';
+import QRCode from '../../utils/weapp-qrcode.js';
 
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 
@@ -136,7 +137,7 @@ const LeaseOrder = () => {
         orderDetail({ oid: router.params.orderId }).then((res) => {
             setOrderInfo(res);
             // if(res.ostatus == 0){
-            //     getQRCode()
+                getQRCode()
             // }
         });
 
@@ -146,6 +147,28 @@ const LeaseOrder = () => {
         let oid = router.params.orderId;
         leaseOrderWxcode({oid:oid}).then((res) => {
             console.log("收款二维码：", res)
+            setWxCode(res.codeurl);
+
+            const W = wx.getSystemInfoSync().windowWidth;
+            const rate = 750.0 / W;
+            const qrcode_w = 300 / rate;
+
+            const q = new QRCode('canvas', {
+                // usingIn: this,
+                text: res.codeurl,
+                width: qrcode_w,
+                height: qrcode_w,
+                padding: 12,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H,
+                callback: (res) => {
+                    // 生成二维码的临时文件
+                    console.log(res.path)
+                    console.log(qrcode_w)
+                }
+            });
+            console.log("q", q);
         })
     }
 
@@ -291,6 +314,9 @@ const LeaseOrder = () => {
                                 ) : ''
                             ))}
                         </View>
+                    </View>
+                    <View >
+                        <canvas class='canvas' canvas-id='canvas' bindlongtap='save'></canvas>
                     </View>
                 </View>
             ) : ''}
