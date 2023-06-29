@@ -6,6 +6,7 @@ const community = 'https://heshenghui.zhiheworld.com';
 const WxApiRoot = yjw;
 // https://www.tangguostore.com/index.php/MiniApi/CC/myowns?openid=oKDX35X2NHYdiZdb8ukgFZmqwM8M
 export default {
+  userInfo: WxApiRoot + '/user/info', // 1.	商品搜索（推荐、最热、最新、关键词、分类、页码）
   searchGoods: WxApiRoot + '/Shop/searchgoods', // 1.	商品搜索（推荐、最热、最新、关键词、分类、页码）
   goodsAllCtype: WxApiRoot + '/Shop/allctype', // 3.	获取商品类型
   goodsDetail: WxApiRoot + '/Shop/detail', // 4.	商品详情
@@ -83,5 +84,18 @@ export default {
   choujiangId:   WxApiRoot + '/Category/cj', //	获取需要跳转抽奖页面的id
   experiments:   WxApiRoot + '/Lease/experiments', //	实验项目列表experiments
   experimentDetail:   WxApiRoot + '/Lease/experimentdetail', //	实验项目
-   
+
+  //寄卖
+  consignmentGoods: WxApiRoot +  '/Consignment/goods', //寄卖商品列表goods
+  consignmentGoodsdetail: WxApiRoot + '/Consignment/goodsdetail', // 寄卖商品详情信息goodsdetail
+  consignmentBuy: WxApiRoot + '/Consignment/buy', // 3.1 购买寄卖商品buy
+  consignmenBuypay: WxApiRoot + '/Consignment/buypay', //3.2 购买寄卖商品支付信息buypay
+  consignmenMybuy: WxApiRoot + '/Consignment/mybuys', //3.5 我的购买寄卖商品列表mybuys
+  consignmenBuydetail: WxApiRoot + '/Consignment/buydetail', //3.4 购买寄卖商品详情buydetail
+  consignmenMygoods: WxApiRoot + '/Consignment/mygoods', //2.5 我的寄卖商品列表mygoods
+  consignmenGoodsadd: WxApiRoot + '/Consignment/goodsadd', //2.1 寄卖商品添加goodsadd
+  consignmenCategorys: WxApiRoot + '/Consignment/categorys', //4.1 获取分类列表categorys
+  goodsUpload:  WxApiRoot + '/Consignment/goodsupload', //		10.	商品传承信息接口
+  chargepay:  WxApiRoot + '/Consignment/chargepay', //	手续费支付信息（寄售未支付）chargepay
+
 };

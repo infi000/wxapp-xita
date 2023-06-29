@@ -36,6 +36,7 @@ class App extends Component {
             dispatch({ type: 'main/updateIsLogIn', payload: true });
             dispatch({ type: 'main/updateWxUserInfo', payload: wxUserInfo });
             dispatch({ type: 'main/updateOpenid', payload: wxUserInfo.openid });
+            dispatch({ type: 'main/getUserInfo', payload:{}});
           },
         });
       },
@@ -51,6 +52,9 @@ class App extends Component {
   config = {
     pages: [
         //  'pages/ZcyTest/index',
+        
+        // 'pages/Consignment/index',
+        // 'pages/ConsignmentShow/index',
         'pages/Main/index',
       'pages/TaskList/index',
       'pages/LeaseOrderList/index',
@@ -84,14 +88,18 @@ class App extends Component {
       navigationBarTextStyle: 'black',
     },
     subpackages: [
-      // {
-      //   root: 'src',
-      //   name: 'pack2',
-      //   pages: [
-      //     'pages/SearchRes/index',
-      //     'pages/Collect/index'
-      //   ],
-      // },
+      {
+        root: 'subPackages',
+        name: 'subPackages2',
+        pages: [
+          'Consignment/index',
+          'ConsignmentShow/index',
+          'ConsignmentBuyList/index',
+          'ConsignmentSaleList/index',
+          'ConsignmentCreate/index',
+          'ConsignmentMenu/index',
+        ],
+      },
     ],
     'networkTimeout': {
       'request': 10000,
