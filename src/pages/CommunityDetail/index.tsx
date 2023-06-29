@@ -17,7 +17,7 @@ const CommunityDetail = () => {
   const [content, setContent] = useState<any>();
   const [images, setImages] = useState<any>([]);
   const [image, setImage] = useState<any>([]);
-  const [dumpUrl, setDumpUrl] = useState<any>([]);
+  const [dumpUrl, setDumpUrl] = useState<any>('');
 
   const [postId, setPostId] = useState<any>(0);
   const [fatherId, setFatherId] = useState<any>();
@@ -76,7 +76,11 @@ const CommunityDetail = () => {
       setComments(res.reply);
       setPostId(res.id);
       setImage(res.image);
-      setDumpUrl(res.thumb_image)
+      
+      if(res.thumb_image){
+        setDumpUrl(res.thumb_image)
+      }
+      
 
       if(res.images){
         res.images = res.images.split(",");

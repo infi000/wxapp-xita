@@ -31,3 +31,24 @@ export const applyCheckPass = (data) => request.post(Api.leasePrebookpass, data)
  * @returns 
  */
 export const applyCheckUnPass = (data) => request.post(Api.leasePrebookunpass, data);
+
+/**
+ * 
+ * @param data 获取支付信息
+ * @returns 
+ */
+export const leasePayInfo = (data) => request.get(Api.leasePayInfo, data);
+
+/**
+ * 
+ * @param data 获取订单收款二维码
+ * @returns 
+ */
+export const leaseOrderWxcode = (data) => request.get(Api.leaseOrderWxcode, data);
+
+/**
+ * 添加工具
+ * @param data 
+ * @returns 
+ */
+export const leasePrebookToolAdd = (data) => request.post(Api.leasePrebookToolAdd, data);

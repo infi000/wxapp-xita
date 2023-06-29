@@ -73,6 +73,10 @@ export default {
   leasePrebookusers: WxApiRoot + '/Lease/prebookusers', // 申请加入预约列表
   leasePrebookpass: WxApiRoot + '/Lease/prebookpass', // 预约申请通过
   leasePrebookunpass: WxApiRoot + '/Lease/prebookunpass', // 预约申请未通过
+  
+  leasePayInfo: WxApiRoot + '/Lease/orderpay', // 支付信息
+  leaseOrderWxcode: WxApiRoot + '/Lease/orderwxcode', // 订单收款二维码
+  leasePrebookToolAdd: WxApiRoot + '/Lease/prebooktooladd', // 预约增加工具
 
   leasePrebookhistory: WxApiRoot + '/Lease/prebookhistory', // 任务列表
   

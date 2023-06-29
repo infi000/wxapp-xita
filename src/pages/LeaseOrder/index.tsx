@@ -6,9 +6,10 @@ import { AtRadio, AtList, AtListItem, AtTag, AtButton, AtIcon, AtBadge, AtAction
 import './index.scss';
 import Tools from './Modules/OrderTools';
 import Apply from './Modules/Apply';
-import { orderDetail, applyJoin, applyJoinList, applyCheckPass, applyCheckUnPass } from './services'
+import { orderDetail, applyJoin, applyJoinList, applyCheckPass, applyCheckUnPass, leasePayInfo, leaseOrderWxcode, leasePrebookToolAdd } from './services'
 import { sendContent } from '../Community/Add/services';
-import { getToolsService } from '../Lease/services';
+import { getToolsService, getToolService } from '../Lease/services';
+import { showToast, showSuccessToast } from '@/utils/util';
 
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
 
@@ -26,6 +27,7 @@ const LeaseOrder = () => {
     const [orderInfo, setOrderInfo] = useState<any>({});
     const [applyList, setApplyList] = useState<any>([]);
     const [tools, setTools] = useState<any>([]);
+    const [wxCode, setWxCode] = useState<any>([]);
 
     // 打开申请列表弹层
     const openApplyList = () => {
@@ -43,11 +45,11 @@ const LeaseOrder = () => {
 
     // 打开添加工具弹层
     const openAddTool = () => {
-        getToolsService({eid:orderInfo.prebook.eid}).then((res) => {
+        getToolsService({ eid: orderInfo.prebook.eid }).then((res) => {
             console.log("工具箱列表：", res)
             let _tools = [] as any
-            for(let i=0; i<res.toolboxs.length; i++){
-                _tools.push({value: res.toolboxs[i].id, label: res.toolboxs[i].title, desc:res.toolboxs[i].des})
+            for (let i = 0; i < res.toolboxs.length; i++) {
+                _tools.push({ value: res.toolboxs[i].id, label: res.toolboxs[i].title, desc: res.toolboxs[i].des })
             }
             setTools(_tools);
         });
@@ -58,14 +60,61 @@ const LeaseOrder = () => {
     }
     // 选择工具
     const selectToolFunc = (value) => {
-        console.log("选择的工具：", value);
+        console.log("选择的工具1：", value);
         setSelectTool(value);
     }
     // TODO 支付新加工具钱
-    const payToolMyPrice = () =>{
-        console.log("选择的工具：", selectTool);
-        
-        console.log("支付")
+    const payToolMyPrice = async () => {
+        if(!selectTool){
+            return ;
+        }
+        console.log("选择的工具2：", selectTool);
+        let tool = await getToolService({ tbid: selectTool })
+        let toolsConfig = { tools: [] as any[] };
+        for (let i = 0; i < tool.tools.length; i++) {
+            // eptotalprice += tool.tools[i].price;
+            toolsConfig.tools.push({ id: tool.tools[i].id, tbid: tool.tools[i].tbid, price: tool.tools[i].price })
+        }
+        // 下单
+        let addToolOrder = await leasePrebookToolAdd({bid: orderInfo.bid, tools:JSON.stringify(toolsConfig)});
+        if(!addToolOrder.oid){
+            showToast("下单失败");
+            return ;
+        }
+        // 获取支付信息
+        let payInfo = await leasePayInfo({ oid: addToolOrder.oid });
+        if (!payInfo.arraydata) {
+            showToast("支付信息不存在");
+            return;
+        }
+        console.log("新加工具支付信息", payInfo)
+        let { timeStamp, nonceStr, signType, paySign } = payInfo.arraydata;
+        const pak = payInfo.arraydata.package;
+        // 支付
+        Taro.requestPayment({
+            timeStamp: timeStamp + "",
+            nonceStr: nonceStr,
+            package: pak,
+            signType,
+            paySign,
+            success: function (res) {
+                Taro.showToast({
+                    title: '购买成功',
+                    icon: 'success',
+                    duration: 2000,
+                })
+                // 获取订单信息
+                orderDetail({ oid: router.params.orderId }).then((res) => {
+                    setOrderInfo(res);
+                });
+            },
+            fail: function (res) {
+                showToast("购买失败");
+                console.log(res)
+            }
+        })
+  
+        console.log("支付",addToolOrder)
     }
 
     // 打开分享弹层
@@ -78,18 +127,27 @@ const LeaseOrder = () => {
 
     useDidShow(() => {
         // url参数
-        setPageType(router.params.pageType?router.params.pageType:0);
+        setPageType(router.params.pageType ? router.params.pageType : 0);
         // 获取用户信息
         var value = Taro.getStorageSync('wxUserInfo');
-        console.log("222222222", value);
         setUid(value.id)
 
         // 获取订单信息 router.params.orderId
         orderDetail({ oid: router.params.orderId }).then((res) => {
             setOrderInfo(res);
+            // if(res.ostatus == 0){
+            //     getQRCode()
+            // }
         });
 
     })
+
+    const getQRCode = () => {
+        let oid = router.params.orderId;
+        leaseOrderWxcode({oid:oid}).then((res) => {
+            console.log("收款二维码：", res)
+        })
+    }
 
     // 申请加入
     const applyJoinFunc = () => {
@@ -103,7 +161,6 @@ const LeaseOrder = () => {
     }
 
     const pass = (event) => {
-        console.log(event)
         let jid = event.currentTarget.dataset.jid;
         applyCheckPass({ jid: jid }).then((res) => {
             Taro.showToast({
@@ -116,7 +173,6 @@ const LeaseOrder = () => {
     }
 
     const unpass = (event) => {
-        console.log(event)
         let jid = event.currentTarget.dataset.jid;
         applyCheckUnPass({ jid: jid }).then((res) => {
             Taro.showToast({
@@ -128,31 +184,69 @@ const LeaseOrder = () => {
         closeApplyList();
     }
     useShareAppMessage((res) => {
-        console.log('拦截转发', res)
         if (res.from === 'button') {
             // 来自页面内转发按钮
             console.log(res.target)
         }
         return {
             title: orderInfo.prebook.etitle,
-            path: '/pages/LeaseOrder/index?orderId=' + router.params.orderId+"&identity=share",
+            path: '/pages/LeaseOrder/index?orderId=' + router.params.orderId + "&identity=share",
             imageUrl: img
         }
     })
 
     // 发帖
     const shareCommunity = async (event) => {
-        let {oid, title, type, cid} = event.currentTarget.dataset;
+        let { oid, title, type, cid } = event.currentTarget.dataset;
         Taro.navigateTo({
-            url: "/pages/Community/Add/index?oid="+oid+"&title="+title+"&type="+type+"&cid="+cid
+            url: "/pages/Community/Add/index?oid=" + oid + "&title=" + title + "&type=" + type + "&cid=" + cid
         });
     }
+
+    // 订单支付
+    const orderPay = async () => {
+        let oid = router.params.orderId;
+        // 获取支付信息
+        let payInfo = await leasePayInfo({ oid: oid });
+        if (!payInfo.arraydata) {
+            showToast("支付信息不存在");
+            return;
+        }
+        console.log("支付信息", payInfo)
+        let { timeStamp, nonceStr, signType, paySign } = payInfo.arraydata;
+        const pak = payInfo.arraydata.package;
+        // 支付
+        Taro.requestPayment({
+            timeStamp: timeStamp + "",
+            nonceStr: nonceStr,
+            package: pak,
+            signType,
+            paySign,
+            success: function (res) {
+                Taro.showToast({
+                    title: '购买成功',
+                    icon: 'success',
+                    duration: 2000,
+                })
+                // 获取订单信息
+                orderDetail({ oid: router.params.orderId }).then((res) => {
+                    setOrderInfo(res);
+                });
+            },
+            fail: function (res) {
+                showToast("购买失败");
+                console.log(res)
+            }
+        })
+    }
+
+
 
     return (
         <View className='LeaseOrder-warp'>
             <View className='LeaseOrder-title'>
                 <View className='lease-before-icon'></View>
-                {pageType == 0?'确认订单':'订单信息'}
+                {pageType == 0 ? '确认订单' : '订单信息'}
             </View>
             <View className='LeaseOrder-orderinfo'>
                 <View className='order-info'>
@@ -161,13 +255,13 @@ const LeaseOrder = () => {
                     </View>
                     <View className='text'>
                         <View className='title'>{orderInfo.prebook.etitle}-{orderInfo.prebook.eptitle}</View>
-                        <View className='money'>金额：￥{orderInfo.prebook.epprice}*{orderInfo.prebook.duration / 60}</View>
+                        <View className='money'>金额：￥{orderInfo.prebook.epprice}*{parseInt(orderInfo.prebook.duration) / 60}</View>
                         <View className='money'>订单开始时间：{orderInfo.prebook.starttimestr}</View>
                         <View className='money'>订单结束时间：{orderInfo.prebook.endtimestr}</View>
                     </View>
                 </View>
                 <View className='LeaseOrder-tools'>
-                    <Tools name={orderInfo.prebook.etitle} num={orderInfo.prebook.duration / 60} price={orderInfo.deposit}></Tools>
+                    <Tools name={orderInfo.prebook.etitle} num={parseInt(orderInfo.prebook.duration) / 60} price={orderInfo.deposit}></Tools>
                     {orderInfo.prebook.tools.map((item, index) => (
                         <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
                     ))}
@@ -202,38 +296,38 @@ const LeaseOrder = () => {
             ) : ''}
 
             {/* TODO ostatus=0 */}
-            {orderInfo.ostatus == 0 && router.params.identity=='my'? (
+            {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
                 <View className='LeaseOrder-footer'>
                     <View className='title'>订单金额：￥{orderInfo.totalpay}</View>
-                    <AtButton className='sub-btn' type='primary'>立即预约</AtButton>
+                    <AtButton className='sub-btn' type='primary' onClick={orderPay}>立即预约</AtButton>
                 </View>
 
             ) : ''}
             {/* TODO ostatus=1 */}
-            {orderInfo.ostatus == 1 && router.params.identity=='share' ? (
+            {orderInfo.ostatus == 1 && router.params.identity == 'share' ? (
                 <View className='LeaseOrder-footer-apply'>
                     <AtButton full={true} circle={true} onClick={applyJoinFunc} type='primary'>申请加入</AtButton>
                 </View>
             ) : ''}
 
-            {orderInfo.ostatus == 1 && router.params.identity=='my'? (
-            <View className='LeaseOrder-footer'>
-                <View className='foot-btn-q'>
-                    <AtBadge >
-                        {/* dot */}
-                        <AtButton size='small' full={true} circle={true} type='primary' onClick={openApplyList}>申请列表</AtButton>
-                    </AtBadge>
+            {orderInfo.ostatus == 1 && router.params.identity == 'my' ? (
+                <View className='LeaseOrder-footer'>
+                    <View className='foot-btn-q'>
+                        <AtBadge >
+                            {/* dot */}
+                            <AtButton size='small' full={true} circle={true} type='primary' onClick={openApplyList}>申请列表</AtButton>
+                        </AtBadge>
+                    </View>
+                    <View className='foot-btn'>
+                        <AtButton size='small' full={true} circle={true} type='primary' onClick={openAddTool}>增加工具箱</AtButton>
+                    </View>
+                    <View className='foot-btn-q'>
+                        <AtButton size='small' full={true} circle={true} type='primary' onClick={openShare}>
+                            <AtIcon value='share' size='20'></AtIcon>分享
+                        </AtButton>
+                    </View>
                 </View>
-                <View className='foot-btn'>
-                    <AtButton size='small' full={true} circle={true} type='primary' onClick={openAddTool}>增加工具箱</AtButton>
-                </View>
-                <View className='foot-btn-q'>
-                    <AtButton size='small' full={true} circle={true} type='primary' onClick={openShare}>
-                        <AtIcon value='share' size='20'></AtIcon>分享
-                    </AtButton>
-                </View>
-            </View>
-            ):''} 
+            ) : ''}
 
 
 
@@ -259,16 +353,14 @@ const LeaseOrder = () => {
                 <AtModalHeader>添加工具</AtModalHeader>
                 <AtModalContent>
                     <AtList>
-                    {tools.map((item, index) => (
-                        <AtRadio
-                            options={tools}
-                            value={selectTool}
-                            onClick={selectToolFunc}
-                        />
-                    ))}
-                        
-                        
-
+                        {/* {tools.map((item, index) => ( */}
+                            <AtRadio
+                                
+                                options={tools}
+                                value={selectTool}
+                                onClick={selectToolFunc}
+                            />
+                        {/* ))} */}
                     </AtList>
                 </AtModalContent>
                 <AtModalAction> <Button onClick={closeAddTool}>取消</Button> <Button onClick={payToolMyPrice}>确定</Button></AtModalAction>
