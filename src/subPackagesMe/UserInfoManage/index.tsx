@@ -4,13 +4,12 @@ import { AtButton, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, At
 import Uploader from '@/components/Uploader';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
-import { createGoods, getClassifySearch, postPay } from './services';
+import { createUserInfo, getClassifySearch, getMeInfo, postPay } from './services';
 import { isArray } from 'lodash';
 
 import './index.scss';
 import { showSuccessToast } from '@/utils/util';
-
-
+import UploadHead from './modules/UploadHead';
 
 const defaultForm: { [key: string]: any } = {};
 
@@ -23,7 +22,7 @@ const ConsignmentCreate = () => {
   // price:商品价格
   // chargefee:手续费
   // uphone:联系手机号
-  // gcid:商品分类id 
+  // gcid:商品分类id
   // pics[]:寄卖商品详情图，文件域
   const [form, setForm] = useState(defaultForm);
   const handleUpdateForm = (opt: any) => {
@@ -31,60 +30,50 @@ const ConsignmentCreate = () => {
     setForm((params) => {
       return { ...params, ...opt };
     });
-    if(opt['price']){
-      handleUpdateForm({ chargefee: (Number(opt['price'])*0.05).toFixed(2)})
+    if (opt['price']) {
+      handleUpdateForm({ chargefee: (Number(opt['price']) * 0.05).toFixed(2) });
     }
   };
   const handleSubmit = () => {
     // console.log(form);
     // return
-    createGoods({ ...form }).then((d) => {
-      showSuccessToast("提交成功")
-      const {jgid  } = d;
-      postPay({ jgid  }).then(d => {
-        const { arraydata } = d || {};
-        const { nonceStr, timeStamp, signType, paySign } = arraydata || {};
-        const pak = arraydata.package;
-        Taro.requestPayment({
-          timeStamp: timeStamp + "",
-          nonceStr: nonceStr,
-          package: pak,
-          signType,
-          paySign,
-          success: function (res) {
-            Taro.showToast({
-              title: '购买成功',
-              icon: 'success',
-              duration: 2000
-            })
-            // 返回上一级页面。
-            setTimeout(() => {
-              Taro.navigateBack({ delta: 1 });
-            }, 2000);
-          },
-          fail: function (res) {
-            showToast("购买失败");
-            console.log(res)
-          }
-        })
-      })
-      return;
+    createUserInfo({ ...form }).then((d) => {
+      dispatch({ type: 'main/getUserInfo', payload:{}});
+      Taro.showToast({
+        title: '提交成功',
+        icon: 'success',
+        duration: 2000,
+      });
+      // 返回上一级页面。
+      setTimeout(() => {
+        Taro.navigateBack({ delta: 1 });
+      }, 2000);
     });
   };
   const handleCancel = () => {
     Taro.navigateBack({
-      delta: 1, success: function (res) {
-
-      }
+      delta: 1,
+      success: function (res) { },
     });
     return;
   };
   useEffect(() => {
-    dispatch({ type: 'ConsignmentCreate/getConsignmenCategorys' });
-  }, [])
-  const handleUpdateForm2 = (e) => {
-    console.log(e)
-  }
+    getMeInfo().then((d) => {
+      console.log(d);
+      setForm({
+        nickname: d.nickname,
+        mobile: d.mobile,
+        sex: d.sex,
+        birthday: d.birthday,
+      })
+    })
+  }, []);
+  // 必需参数：
+  // openid:用户唯一标识
+  // 非必需参数：
+  //        sex:性别，1男，2女
+  //        birthday:生日，格式yyyy-mm-dd;例如：2020-01-01
+  //        mobile:手机号
 
   console.log('form', form);
   return (
@@ -92,67 +81,44 @@ const ConsignmentCreate = () => {
       <View className='myvip-wrap'>
         <AtInput
           className='goods-input'
-          required
-          name='title'
-          title='商品名称'
-          onChange={(e) => handleUpdateForm({ title: e })}
+          name='nickname'
+          title='昵称'
+          value={ form.nickname }
+          onChange={(e) => handleUpdateForm({ nickname: e })} 
         />
         <AtInput
           className='goods-input'
-          required
-          name='des'
-          title='商品描述'
-          onChange={(e) => handleUpdateForm({ des: e })}
-        />
-        <AtInput
-          className='goods-input'
-          required
-          name='price'
-          title='商品价格'
-          type='number'
-          onChange={(e) => handleUpdateForm({ price: e })}
-        />
-        <AtInput
-          className='goods-input'
-          required
-          name='chargefee'
-          title='手续费'
-          type='number'
-          disabled
-          onChange={(e) => {}}
-          value={form.chargefee || 0}
-        />
-        <AtInput
-          className='goods-input'
-          required
-          name='uphone'
+          name='mobile'
           title='手机号'
           type='number'
-          onChange={(e) => handleUpdateForm({ uphone: e })}
+          value={ form.mobile }
+          onChange={(e) => handleUpdateForm({ mobile: e })}
         />
-        {/* <View>分类:<AtRadio
-          options={categorys.map(item => ({ value: item.id, label: item.cname }))}
-          value={form.gcid}
-          onClick={(e) => handleUpdateForm({ gcid: e })}
-        /></View> */}
         <View className='at-row  at-row__align--center'>
-          <View className='at-col at-col-1 at-col--auto'>
-            分类:
-  </View>
-          <View className='at-col'><AtRadio
-            options={categorys.map(item => ({ value: item.id, label: item.cname }))}
-            value={form.gcid}
-            onClick={(e) => handleUpdateForm({ gcid: e })}
-          /></View>
+          <View className='at-col at-col-1 at-col--auto'>生日:</View>
+          <View className='at-col'>
+            <Picker mode='date' onChange={(e: any) => handleUpdateForm({ birthday: e.target.value })} value={form.birthday}>
+              <AtList>
+                  <AtListItem title='请选择时间' extraText={form.birthday} />
+                </AtList>
+            </Picker>
+          </View>
+        </View>
+        <View className='at-row  at-row__align--center'>
+          <View className='at-col at-col-1 at-col--auto'>性别:</View>
+          <View className='at-col'>
+            <AtRadio
+              options={[{ label: '男', value: '1' }, { label: '女', value: '2' }]}
+              value={form.sex}
+              onClick={(e) => handleUpdateForm({ sex: e })}
+            />
+          </View>
         </View>
         <View>
-          预览图
-          <Uploader length={1} uploadSucc={(e) => handleUpdateForm({ thumbinal: e })} imgtype='thum' />
+          头像
+          <UploadHead length={1} />
         </View>
-        <View>
-          详情图
-          <Uploader length={5} uploadSucc={(e) => handleUpdateForm({ pics: e })} imgtype='bigimg' />
-        </View>
+
         <View className='edit-btn-wrap'>
           <View className='btn-submit'>
             <AtButton type='primary' size='small' onClick={handleSubmit}>
@@ -164,6 +130,7 @@ const ConsignmentCreate = () => {
             取消
           </AtButton>
         </View>
+
       </View>
     </View>
   );
