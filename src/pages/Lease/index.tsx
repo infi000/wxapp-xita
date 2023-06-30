@@ -1,9 +1,9 @@
 
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
-import { AtList, AtListItem, AtInput, AtButton, AtInputNumber } from 'taro-ui'
+import { AtList, AtListItem, AtInput, AtButton, AtInputNumber, AtCalendar, AtFloatLayout } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
-
+import { currentDate, showToast } from '@/utils/util';
 
 import './index.scss';
 import LeaseRadio from './Modules/LeaseRadio';
@@ -16,22 +16,19 @@ const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/1431
 const Lease = () => {
     const router = useRouter();
     const roomDefault = [
-        { num: '余1', money: 800, timer: "7:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "8:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "9:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "10:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "11:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "12:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "13:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "14:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "15:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "16:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "17:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "18:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "19:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "20:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "21:00", status: 'Residue-warp' },
-        { num: '余1', money: 800, timer: "22:00", status: 'Residue-warp' }
+        { num: '可约', money: 800, timer: "10:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "11:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "12:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "13:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "14:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "15:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "16:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "17:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "18:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "19:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "20:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "21:00", status: 'Residue-warp' },
+        { num: '可约', money: 800, timer: "22:00", status: 'Residue-warp' }
     ];
     // const edeposit = 500.00; // 押金
     // const { experimentsDetail } = useSelector((state) => state.goodsShow);
@@ -43,6 +40,7 @@ const Lease = () => {
     const [timer, setTimer] = useState(1); // 预约市场，单位：小时
     const [selectorDateStatus, setSelectorDateStatus] = useState(true); // 是否可以选日期
     const [maxAtInputNumber, setMaxAtInputNumber] = useState(15); // 可选择最大时长
+    const [curDate, setCurDate] = useState(''); // 今日日期
 
     const [startTimeSel, setStartTimeSel] = useState('请选择开始时间'); // 选择开始时间
     const [endTimeSel, setEndTimeSel] = useState('--'); // 选择结束时间
@@ -53,12 +51,23 @@ const Lease = () => {
     const [toolBox, setToolBox] = useState<any>({}); // 选择的工具箱信息
     const [tool, setTool] = useState<any>([]); // 选择的工具信息
 
+    // 开始时间弹窗控制
+    const [startTimeLayout, setStartTimeLayout] = useState<any>(false)
+    const startTimeLayoutCloseFunc = () => {
+        setStartTimeLayout(false);
+    }
+    // 选择时长弹窗控制
+    const [timerLayout, setTimerLayout] = useState<any>(false)
+    const timerLayoutCloseFunc = () => {
+        setTimerLayout(false);
+    }
+
     // const dispatch = useDispatch();
 
     const [residue, setResidue] = useState<any>([]); // 当日时间段剩余信息
 
     const [timerDesc, setTimerDesc] = useState('时长最少一个小时'); // 时间说明文案
-    const getData = ({ eid }) => {
+    const getData = async ({ eid }) => {
         // 获取项目信息
         getExperimentDetailService({ eid: eid }).then((res) => {
             console.log("22222222222", res)
@@ -66,7 +75,7 @@ const Lease = () => {
         });
 
         // 获取房间列表（设备列表）
-        getEquipmentsService({eid:eid}).then((res) => {
+        await getEquipmentsService({eid:eid}).then((res) => {
             console.log("房间列表：", res)
             for (let i = 0; i < res.equipments.length; i++) {
                 res.equipments[i]['status'] = i==0?'LeaseRadio-warp-selector':'LeaseRadio-warp';
@@ -75,6 +84,7 @@ const Lease = () => {
             setRooms(res.equipments);
             setRoom(res.equipments[0]);
             setSelectorDateStatus(false);
+            
         });
 
         // 获取工具箱列表
@@ -145,7 +155,7 @@ const Lease = () => {
     // 选择开始时间
     const residueClick = (event) => {
         if (!room.id || !dateSel) {
-            Taro.showToast({ title: "请选择房间和预约日期" })
+            showToast("请选择房间和预约日期")
             return;
         }
 
@@ -194,15 +204,22 @@ const Lease = () => {
             setStartTimeSel('请选择开始时间'); // 设置开始时间
             setEndTimeSel("--")
         }
+        // 关闭选择开始时间弹窗
+        startTimeLayoutCloseFunc();
+        // 开启选择时长弹层
+        setTimerLayout(true);
     }
 
     // 选择预约日期
     const onDateChange = e => {
-        setDateSel(e.detail.value)
+        console.log("选择预约日期", e)
+        setDateSel(e.value)
         // 获取今日房间预约情况
+        console.log("当前房间：", room.id)
         if (room.id) {
-            getEquipmentbooktimes(room.id, e.detail.value);
+            getEquipmentbooktimes(room.id, e.value);
         }
+        setStartTimeLayout(true);
     }
 
     // 预留信息
@@ -223,9 +240,16 @@ const Lease = () => {
     useDidShow(() => {
         const { params } = router;
         const { eid } = params;
-
-        // dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
         getData({ eid });
+        // 获取当前日期
+        let curdate = currentDate();
+        console.log("获取当前日期",curdate);
+        // 设置当前日期可选择范围
+        setCurDate(curdate); 
+        // 设置当前选中日期
+        // onDateChange({value: curdate})
+        // dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
+        
     })
 
     // 获取房间已预约的时间
@@ -250,6 +274,7 @@ const Lease = () => {
                         let _hour = parseFloat(residue[i]['timer']);
                         if (_hour >= starttimeHour && _hour < endtimeHour) {
                             residue[i]['status'] = 'Residue-warp-disabled';
+                            residue[i]['num'] = '不可约';
                         }
                     }
                 }
@@ -264,7 +289,7 @@ const Lease = () => {
         let eptotalprice = 0 as any;
         let toolsConfig = { tools: [] as any[] };
         for (let i = 0; i < tool.length; i++) {
-            eptotalprice += tool[i].price;
+            eptotalprice += parseFloat(tool[i].price);
             toolsConfig.tools.push({ id: tool[i].id, tbid: tool[i].tbid, price: tool[i].price })
         }
         let countPrice = parseFloat(eptotalprice) + (parseFloat(room.price)+parseFloat(experimentsDetail.deposit)) * timer;
@@ -288,6 +313,31 @@ const Lease = () => {
         };
         if (remark) {
             params.remark = remark;
+        }
+
+        if(!params.epid){
+            showToast("请选择房间");
+            return ;
+        }
+        if(params.starttime==' 请选择开始时间'){
+            showToast("请选择开始时间");
+            return ;
+        }
+        if(params.endtime==' --'){
+            showToast("请选择时长");
+            return ;
+        }
+        if(!params.uphone){
+            showToast("请填写手机号");
+            return ;
+        }
+        if(!(/^1[3456789]\d{9}$/.test(params.uphone))){ 
+            showToast("手机号码有误，请重填");  
+            return ; 
+        } 
+        if(!tool){
+            showToast("请选择工具箱");
+            return ;
         }
 
         console.log("订单参数：", params);
@@ -355,13 +405,17 @@ const Lease = () => {
                 <View className='at-article__h2 lease-h2'>
                     <View className='lease-h2-icon'></View>预约时间
                 </View>
-                <View className='lease-rooms'>
-                    <Picker disabled={selectorDateStatus} className='lease-selector-date' mode='date' onChange={onDateChange}>
+                <View className='lease-calendar'>
+                    {/* <Picker disabled={selectorDateStatus} className='lease-selector-date' mode='date' onChange={onDateChange}>
                         <AtList>
                             <AtListItem title='请选择预约日期' extraText={dateSel} />
                         </AtList>
-                    </Picker>
-
+                    </Picker> */}
+                    <AtCalendar 
+                        isSwiper 
+                        minDate={curDate} 
+                        onDayClick={onDateChange}  
+                    />
                 </View>
 
                 <View className='lease-rooms'>
@@ -370,7 +424,6 @@ const Lease = () => {
                             <Residue num={item.num} money={item.money} timer={item.timer} status={item.status}></Residue>
                         </View>
                     ))}
-
                 </View>
                 <View className='lease-selector-timer'>
 
@@ -429,6 +482,36 @@ const Lease = () => {
             <View className='lease-sub-info'>
                 <View className='title'>{experimentsDetail.title}</View>
                 <AtButton className='sub-btn' onClick={submitOrder} type='primary'>提交</AtButton>
+            </View>
+            {/* 选择开始时间弹层 */}
+            <View>
+                <AtFloatLayout isOpened={startTimeLayout} title="请选择开始时间" onClose={startTimeLayoutCloseFunc}>
+                    <View className='lease-rooms'>
+                            {residue.map((item, index) => (
+                                <View key={index} onClick={residueClick} data-index={index}>
+                                    <Residue num={item.num} money={item.money} timer={item.timer} status={item.status}></Residue>
+                                </View>
+                            ))}
+                    </View>
+                </AtFloatLayout>
+            </View>
+            {/* 选择时长弹层 */}
+            <View>
+                <AtFloatLayout isOpened={timerLayout} title="请选择时长" onClose={timerLayoutCloseFunc}>
+                <View className='lease-selector-timer'>
+                    <View className='lease-selector-timer-num'>
+                        <AtInputNumber
+                            disabledInput
+                            min={1}
+                            max={maxAtInputNumber}
+                            step={1}
+                            value={timer}
+                            onChange={timerChange}
+                        />
+                        <View>（小时）</View>
+                    </View>
+                    </View>
+                </AtFloatLayout>
             </View>
         </View>
     );

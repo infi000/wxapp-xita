@@ -51,3 +51,16 @@ export function isEmpty(params) {
   }
   return false;
 }
+
+/**
+ * 获取当前日期
+ * @returns 
+ */
+export function currentDate() {
+    var now = new Date();
+    var year = now.getFullYear();     //获取完整的年份(4位,1970-????)
+    var month = now.getMonth() + 1;     //获取当前月份(0-11,0代表1月)
+    var day = now.getDate(); 
+
+    return year+"-"+month+"-"+day;
+}
