@@ -8,7 +8,7 @@ import { logIn } from '@/utils/auth';
 import '../index.scss';
 
 const MyAvatar = () => {
-  const { isLogIn, wxUserInfo } = useSelector((state) => state.main);
+  const { isLogIn, wxUserInfo, userInfo } = useSelector((state) => state.main);
   const dispatch = useDispatch();
 
   const handleLogIn = () => {
@@ -21,15 +21,17 @@ const MyAvatar = () => {
       }
     })
   };
+
+  console.log('userInfo', userInfo);
   return (
     <View className='my-avatar-con'>
       <View className='at-row at-row__align--center  my-avatar-top'>
         {isLogIn ? (
-          <Block>
+          <Block key={JSON.stringify(userInfo)}>
             <View className='at-col  at-col-3'>
-              <AtAvatar circle image={wxUserInfo.avatarUrl}></AtAvatar>
+              <AtAvatar circle image={userInfo.face}></AtAvatar>
             </View>
-            <View className='at-col'>{wxUserInfo.nickName}</View>
+            <View className='at-col'>{userInfo.nickname}</View>
           </Block>
         ) : (
             <Button onClick={handleLogIn}>
