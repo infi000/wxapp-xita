@@ -286,6 +286,11 @@ const Lease = () => {
     const submitOrder = () => {
         // TODO 获取优惠信息
         // 统计工具金额
+        console.log("选择工具",tool);
+        if(tool.length <= 0){
+            showToast("请选择工具箱");
+            return ;
+        }
         let eptotalprice = 0 as any;
         let toolsConfig = { tools: [] as any[] };
         for (let i = 0; i < tool.length; i++) {
@@ -335,10 +340,6 @@ const Lease = () => {
             showToast("手机号码有误，请重填");  
             return ; 
         } 
-        if(!tool){
-            showToast("请选择工具箱");
-            return ;
-        }
 
         console.log("订单参数：", params);
         orderadd(params).then((res) => {
