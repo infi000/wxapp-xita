@@ -487,7 +487,7 @@ const Lease = () => {
             {/* 选择开始时间弹层 */}
             <View>
                 <AtFloatLayout isOpened={startTimeLayout} title="请选择开始时间" onClose={startTimeLayoutCloseFunc}>
-                    <View className='lease-rooms'>
+                    <View className='lease-rooms-layout'>
                             {residue.map((item, index) => (
                                 <View key={index} onClick={residueClick} data-index={index}>
                                     <Residue num={item.num} money={item.money} timer={item.timer} status={item.status}></Residue>
