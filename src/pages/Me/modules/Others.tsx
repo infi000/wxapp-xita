@@ -9,6 +9,9 @@ import { useSelector } from '@tarojs/redux';
 const LIST_URL_MAP = [
   // { name: '抽奖', url: '/pages/Choujiang/index' },
   // { name: '照片墙', url: '/pages/PhotoWall/index' },
+  { name: '个人中心', url: '/subPackagesMe/UserInfoManage/index' },
+  { name: '购买会员', url: '/subPackagesMe/BuyVip/index' },
+  { name: '购买铊币', url: '/subPackagesMe/BuyTabi/index' },
   { name: '寄卖', url: '/subPackages/ConsignmentMenu/index' },
   { name: '收藏', url: '/pages/Collect/index' },
   // { name: '我的藏品', url: '/pages/MyVip/index' },
@@ -20,6 +23,7 @@ const LIST_URL_MAP = [
  
   // { name: '', url: '/subPackages/Consignment/index' },
   // { name: '客服', url: '/pages/Kefu/index' },
+ 
 ];
 
 const tmplIds = ['vqWshHTalxdFaNqhdSWJ8Mkb7HsysV39m1h9Yk-94hY','05mTNKODj3164t8tEgu60oLUyqddSUHtjAOS6i1S0Zs'];

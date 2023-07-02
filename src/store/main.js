@@ -1,5 +1,5 @@
 import { getWindowHeight } from '../utils/app';
-import { getUserInfo } from './services';
+import { getUserInfo, getMeInfo } from './services';
 
 export default {
   namespace: 'main',
@@ -27,7 +27,8 @@ export default {
   effects: {
     *getUserInfo({}, { call, put, select }) {
       const res = yield call(getUserInfo);
-      console.log(res);
+      // const res2 = yield call(getMeInfo);
+      yield put({ type: 'updateUserInfo', payload: {...res} });
     },
   }
 };

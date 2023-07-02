@@ -103,6 +103,15 @@ class App extends Component {
           'ConsignmentMenu/index',
         ],
       },
+      {
+        root: 'subPackagesMe',
+        name: 'subPackagesMe',
+        pages: [
+          'UserInfoManage/index',
+          'BuyVip/index',
+          'BuyTabi/index',
+        ],
+      },
     ],
     'networkTimeout': {
       'request': 10000,

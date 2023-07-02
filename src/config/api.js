@@ -98,4 +98,15 @@ export default {
   goodsUpload:  WxApiRoot + '/Consignment/goodsupload', //		10.	商品传承信息接口
   chargepay:  WxApiRoot + '/Consignment/chargepay', //	手续费支付信息（寄售未支付）chargepay
 
+  // user
+  userSavehead:  WxApiRoot + '/User/savehead', //	 上传头像savehead
+  meInfo:  WxApiRoot + '/User/baseinfo', //	 我的信息baseinfo
+  userInfoModify:  WxApiRoot + '/User/baseinfomodify', //	 修改我的信息baseinfomodify
+  buyyear:  WxApiRoot + '/User/buyyear', //	 购买年会会员buyyear
+  buyta:  WxApiRoot + '/User/buyta', //	 铊币充值buyta
+
+
+
+  
+
 };
