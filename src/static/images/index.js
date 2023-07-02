@@ -69,3 +69,5 @@ export {default as liwu_s} from './liwu_s.png';
 
 export {default as wode_s} from './wode_s.png';
 
+export {default as IndexMore} from './more.gif';
+

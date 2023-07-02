@@ -136,9 +136,9 @@ const LeaseOrder = () => {
         // 获取订单信息 router.params.orderId
         orderDetail({ oid: router.params.orderId }).then((res) => {
             setOrderInfo(res);
-            // if(res.ostatus == 0){
+            if(res.ostatus == 0){
                 getQRCode()
-            // }
+            }
         });
 
     })

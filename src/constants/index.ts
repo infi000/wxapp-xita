@@ -12,6 +12,7 @@ export const ROUTER_NAME_MAP = {
     me:'Me',
     community:'Community',
     reserve:'Reserve',
+    index:'Index',
 };
 
 export const ORDER_OTYPE_MAP = new Map([

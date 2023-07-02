@@ -9,7 +9,8 @@ export default {
     nav: [
       {
         title: '好物',
-        type: ROUTER_NAME_MAP.goodGoods,
+        // type: ROUTER_NAME_MAP.goodGoods,
+        type: ROUTER_NAME_MAP.index,
         image: haowu,
         selectedImage: haowu,
       },

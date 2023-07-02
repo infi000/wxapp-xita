@@ -13,7 +13,7 @@ export default () => {
   const onClick = useCallback((tab) => {
     if (nav && nav.length >= tab) {
       const currTab = nav[tab];
-      console.log(currTab)
+      console.log(tab, currTab)
       dispatch({type: 'tabbar/updateCurrentNavIndex', payload: tab})
     }
   }, [nav]);
