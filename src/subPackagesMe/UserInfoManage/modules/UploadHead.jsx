@@ -19,13 +19,14 @@ export default class Index extends Taro.Component {
     if (value) {
       openid = value.openid;
     }
+    const ftype = this.props.ftype;
     const uploadTask = Taro.uploadFile({
       url: api.userSavehead,
       filePath: files[0].url,
       name: 'upimg',
       formData: {
         'openid': openid,
-        'ftype': '1' // ftype:1头像；2自拍照
+        'ftype': ftype // ftype:1头像；2自拍照
       },
       success: (res)=>{
         const data = JSON.parse(res.data);

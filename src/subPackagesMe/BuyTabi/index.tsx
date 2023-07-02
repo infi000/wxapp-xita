@@ -1,6 +1,6 @@
 import Taro, { scope, Component, useState, useDidShow, useEffect, showToast } from '@tarojs/taro';
 import { View, Block, ScrollView, Picker } from '@tarojs/components';
-import { AtButton, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
+import { AtButton, AtGrid, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
 import Uploader from '@/components/Uploader';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
@@ -46,7 +46,7 @@ const ConsignmentCreate = () => {
         signType,
         paySign,
         success: function (res) {
-          dispatch({ type: 'main/getUserInfo', payload:{}});
+          dispatch({ type: 'main/getUserInfo', payload: {} });
           Taro.showToast({
             title: '购买成功',
             icon: 'success',
@@ -73,7 +73,7 @@ const ConsignmentCreate = () => {
     return;
   };
 
-  const handleUpdateForm2 = (e) => {
+  const handleClick = (e) => {
     console.log(e)
   }
 
@@ -81,11 +81,24 @@ const ConsignmentCreate = () => {
   return (
     <View className='goodgoods-wrap'>
       <View className='myvip-wrap'>
-      <AtInput
+        <AtGrid
+          onClick={(e) => handleUpdateForm({ total: e.key})}
+          data={
+            [
+              { value: '100元', key: '100', },
+              { value: '200元', key: '200', },
+              { value: '300元', key: '300', },
+              { value: '500元', key: '500', },
+              { value: '800元', key: '800', },
+              { value: '1000元', key: '1000', },
+            ]
+          } />
+        <AtInput
           className='goods-input'
           required
           name='total'
-          title='充值金额'
+          title='自定义金额'
+          value={form.total}
           onChange={(e) => handleUpdateForm({ total: e })}
         />
         <View className='edit-btn-wrap'>

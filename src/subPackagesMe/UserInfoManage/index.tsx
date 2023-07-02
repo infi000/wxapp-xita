@@ -116,7 +116,11 @@ const ConsignmentCreate = () => {
         </View>
         <View>
           头像
-          <UploadHead length={1} />
+          <UploadHead length={1} ftype='1' />
+        </View>
+        <View>
+          自拍头像
+          <UploadHead length={1} ftype='2' />
         </View>
 
         <View className='edit-btn-wrap'>
