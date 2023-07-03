@@ -63,6 +63,7 @@ class App extends Component {
       'pages/LeaseOrder/index',
       'pages/LeaseList/index',
       'pages/Lease/index',
+      'pages/LeaseDetail/index',
       'pages/GoodGoods/index',
       
       // 'pages/PicketQr/index',

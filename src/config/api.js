@@ -78,6 +78,7 @@ export default {
   leasePayInfo: WxApiRoot + '/Lease/orderpay', // 支付信息
   leaseOrderWxcode: WxApiRoot + '/Lease/orderwxcode', // 订单收款二维码
   leasePrebookToolAdd: WxApiRoot + '/Lease/prebooktooladd', // 预约增加工具
+  leaseExperimentcondetail: WxApiRoot + '/Lease/experimentcondetail', // 设备详情页面
 
   leasePrebookhistory: WxApiRoot + '/Lease/prebookhistory', // 任务列表
   
@@ -105,7 +106,8 @@ export default {
   buyyear:  WxApiRoot + '/User/buyyear', //	 购买年会会员buyyear
   buyta:  WxApiRoot + '/User/buyta', //	 铊币充值buyta
 
-
+  // 首页
+  classifySearch: WxApiRoot + '/classify/search', //获取首页数据
 
   
 

@@ -38,7 +38,7 @@ const GoodGoods = () => {
   };
 
   const handleGoto = (item) => {
-    Taro.navigateTo({ url: '/pages/Lease/index?eid='+ item.id });
+    Taro.navigateTo({ url: '/pages/LeaseDetail/index?eid='+ item.id });
   }
   const onScrollToLower = (e) => {
     console.log("onScrollToLoweronScrollToLoweronScrollToLower");
