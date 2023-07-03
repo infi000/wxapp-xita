@@ -25,6 +25,9 @@ export const logIn = (params: { dispatch: any; SuccessCb?: Function; errorCb?: F
             dispatch({ type: 'main/updateWxUserInfo', payload: { nickName, avatarUrl, gender, province, country, city, openid, ut } });
             dispatch({ type: 'main/updateOpenid', payload: openid });
           });
+          setTimeout(() => {
+            dispatch({ type: 'main/getUserInfo', payload:{}});
+          }, 500);
         });
       } else {
         console.log('登录失败！' + res.errMsg);
