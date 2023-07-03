@@ -1,41 +1,43 @@
-import Taro, { useState, useEffect } from '@tarojs/taro';
-import { View, Block, Image } from '@tarojs/components';
+import Taro from '@tarojs/taro';
+import { View, Image } from '@tarojs/components';
 import '../index.scss';
+import { dumpByType } from '../services';
 
-const Goods = () => {
+
+const Goods = (props) => {
     const img = "https://heshenghui.zhiheworld.com/images_tmp/goods.png";
+    const dump = (e) => {
+        let gotype = e.currentTarget.dataset.gotype;
+        let title = e.currentTarget.dataset.title;
+        let eid = e.currentTarget.dataset.eid;
+        let cid = e.currentTarget.dataset.cid;
+        let gid = e.currentTarget.dataset.gid;
+        dumpByType(gotype, {
+            title: title,
+            gid: gid,
+            cid: cid,
+            eid: eid,
+        })
+    }
     return (
         <View className='index-goods-warp'>
-            <View className='goods'>
-                <Image className='image' src={img}></Image>
-                <View className='title'>3125c</View>
-                <View className='desc'>3 EYED TIGER CAM MICKEY LSVECS</View>
-                <View className='money'>￥650.00</View>
-            </View>
-            <View className='goods'>
-                <Image className='image' src={img}></Image>
-                <View className='title'>3125c</View>
-                <View className='desc'>3 EYED TIGER CAM MICKEY LSVECS LSVECSLSVECS</View>
-                <View className='money'>￥650.00</View>
-            </View>
-            <View className='goods'>
-                <Image className='image' src={img}></Image>
-                <View className='title'>3125c</View>
-                <View className='desc'>3 EYED TIGER CAM MICKEY LSVECS LSVECSLSVECS</View>
-                <View className='money'>￥650.00</View>
-            </View>
-            <View className='goods'>
-                <Image className='image' src={img}></Image>
-                <View className='title'>3125c</View>
-                <View className='desc'>3 EYED TIGER CAM MICKEY LSVECS LSVECSLSVECS</View>
-                <View className='money'>￥650.00</View>
-            </View>
-            <View className='goods'>
-                <Image className='image' src={img}></Image>
-                <View className='title'>3125c</View>
-                <View className='desc'>3 EYED TIGER CAM MICKEY LSVECS LSVECSLSVECS</View>
-                <View className='money'>￥650.00</View>
-            </View>
+            {props.data.length > 0?(
+                props.data.map((item, index) => (
+                    <View key={index} className='goods' 
+                        data-title={item.title} 
+                        data-gotype={item.gtype} 
+                        data-eid={props.data.id}
+                        data-cid={props.data.ctype}
+                        data-gid={props.data.id}
+                        onClick={dump}
+                    >
+                        <Image className='image' src={item.thumbinal}></Image>
+                        <View className='title'>{item.title}</View>
+                        <View className='desc'>{item.des}</View>
+                        <View className='money'>￥{item.deposit}</View>
+                    </View>
+                ))
+            ):''}
         </View>
     );
 }

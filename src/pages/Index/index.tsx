@@ -1,33 +1,21 @@
-import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
-import { View, Swiper, SwiperItem, Image, Text, Video } from '@tarojs/components';
-import { AtSearchBar } from 'taro-ui'
-import { currentDate, showToast } from '@/utils/util';
-import { useSelector, useDispatch } from '@tarojs/redux';
+import Taro, { useState, useEffect, useDidShow, use } from '@tarojs/taro';
+import { View } from '@tarojs/components';
 
 import './index.scss';
-// const more = "@/static/images/more.gif";
-import {IndexMore} from '../../static/images';
 import Goods from './Modules/Goods'
+import SwiperImg from './Modules/SwiperImg'
+import Poster from './Modules/Poster';
+import VideoPoster from './Modules/VideoPoster';
+import Club from './Modules/Club';
 
-
+import {getClassifySearchByType} from './services';
 
 const Index = () => {
-    const dispatch = useDispatch();
-    // 俱乐部海报1
-    const [posterOne, setPosterOne] = useState<any>('https://heshenghui.zhiheworld.com/images_tmp/haibao_top.gif')
-    const [posterTwo, setPosterTwo] = useState<any>('https://heshenghui.zhiheworld.com/images_tmp/haibao.gif')
-    const [clubOne, setClubOne] = useState<any>('https://heshenghui.zhiheworld.com/images_tmp/zulin.gif')
-    const [clubTwo, setClubTwo] = useState<any>('https://heshenghui.zhiheworld.com/images_tmp/julebu.gif')
-
-    // 计算swiper高度
-    const [swiperHeight, setSwiperHeight] = useState<any>(0)
-    const computeImgHeight = (e) => {
-        var winWid = wx.getSystemInfoSync().windowWidth;      //获取当前屏幕的宽度
-        var imgh=e.detail.height; //图片高度
-        var imgw=e.detail.width;
-        var swiperH = winWid * imgh / imgw + "px"           //等比设置swiper的高度。  
-        setSwiperHeight(swiperH);
-    }
+  
+    // 顶部轮播图数据
+    const [swiperData, setSwiperData] = useState<any>([]);
+    const [middleData, setMiddleData] = useState<any>([]);
+    const [footerData, setFooterData] = useState<any>([]);
 
     // 搜索框开始
     const [searchVal, setSearchVal] = useState<any>('');
@@ -44,81 +32,78 @@ const Index = () => {
         }, 2000)
     }
     // 搜索框结束
-    // 轮播图开始
-    const [swiperImages, setSwiperImages] = useState<any>([
-        {pic:'https://heshenghui.zhiheworld.com/images_tmp/swiper.gif', desc:'这里是介绍内容这里是介绍内容', btn:'立即查看'},
-        {pic:'https://heshenghui.zhiheworld.com/images_tmp/swiper.gif', desc:'这里是介绍内容', btn:'立即查看'},
-    ])
-    // 轮播图结束
-    // 跳转商城
-    const dumpShop = () => {
-        Taro.navigateTo({
-            url: "/pages/GoodGoods/index"
-        })
-    }
-    // 跳转预约列表
-    const dumpLease = () => {
-        dispatch({type: 'tabbar/updateCurrentNavIndex', payload: 2})
-    }
+
+    useEffect(()=> {
+       
+        // 获取头部轮播图
+        getClassifySearchByType({ctype: 1}).then((res) => {
+            console.log("首页数据1", res)
+            res.sort((a,b)=>{
+                return parseInt(a.sort)-parseInt(b.sort);
+            })
+            setSwiperData(res);
+        });
+        getClassifySearchByType({ctype: 2}).then((res) => {
+            console.log("首页数据2", res)
+            // 获取显示类型，img or video
+            for(let i=0; i<res.length; i++){
+                let item = res[i];
+                let path = item.fpath;
+                let suffix = path.substring(path.lastIndexOf(".")+1);
+                if(suffix == 'mp4'){
+                    res[i].type = 'video'
+                }else{
+                    res[i].type = 'image'
+                }
+            }
+            // 排序
+            res.sort((a,b)=>{
+                return parseInt(a.sort)-parseInt(b.sort);
+            })
+            console.log("首页数据2-1", res);
+            setMiddleData(res);
+        });
+        getClassifySearchByType({ctype: 3}).then((res) => {
+            console.log("首页数据3", res)
+            setFooterData(res);
+        });
+    }, [])
 
     return (
         <View className='index-warp'>
-            <AtSearchBar
+            {/* <AtSearchBar
                 actionName='搜一下'
                 value={searchVal}
                 onChange={searchChange}
                 onActionClick={searchClick}
-            />
-            <View>
-                <Swiper
-                    style={`height:${swiperHeight}`}
-                    indicatorColor='#999'
-                    indicatorActiveColor='#333'
-                    circular
-                    indicatorDots
-                    autoplay>
-                    {swiperImages.map((item, index) => (
-                        <SwiperItem key={index}>
-                            <View>
-                                <Image className='index-swiper-img' src={item.pic} mode="widthFix" onLoad={computeImgHeight} />
-                                <Text className='index-swiper-desc'>{item.desc}</Text>
-                                <Text className='index-swiper-btn'>{item.btn}</Text>
-                            </View>
-                        </SwiperItem>
-                    ))}
-                </Swiper>
-            </View>
-            <View className='index-poster-one'>
-                <Image className='index-poster-one-img' src={posterOne} mode="widthFix" />
-            </View>
-            <View>
-                <Video
-                    className='index-video'
-                    src='https://wxsnsdy.tc.qq.com/105/20210/snsdyvideodownload?filekey=30280201010421301f0201690402534804102ca905ce620b1241b726bc41dcff44e00204012882540400&bizid=1023&hy=SH&fileparam=302c020101042530230204136ffd93020457e3c4ff02024ef202031e8d7f02030f42400204045a320a0201000400'
-                    controls={true}
-                    autoplay={false}
-                    // poster='https://misc.aotu.io/booxood/mobile-video/cover_900x500.jpg'
-                    initialTime={0}
-                    id='video'
-                    loop={false}
-                    muted={true}
-                />
-            </View>
-            <View className='index-club-one'>
-                <Image className='index-club-one-img' src={clubOne} mode="widthFix" />
-                <View className='more' onClick={dumpLease}>
-                    <Text>更多</Text>
-                    <View className='at-icon at-icon-search'></View>
-                </View>
-            </View>
-            <View className='index-club-two'>
-                <Image className='index-club-one-img' src={clubTwo} mode="widthFix" />
-            </View>
-            <View className='index-poster-one'>
-                <Image className='index-poster-one-img' src={posterTwo} mode="widthFix" onClick={dumpShop} />
-            </View>
+            /> */}
+            {/* // 轮播图 */}
+           {swiperData.length > 0?(
+                <SwiperImg datas={swiperData}></SwiperImg>
+           ):''}
+           
+            {middleData.length > 0 ? (
+                middleData.map((item, index)=>(
+                    item.type == 'image'?(
+                        <Club key={index} data={item}></Club>
+                    ):(
+                        <VideoPoster key={index} data={item}></VideoPoster>
+                    )
+                    
+                ))
+            ):''}
+
+            {footerData.length > 0?(
+                footerData.map((item, index) => (
+                    <View>
+                        <Poster key={index} data={item}></Poster>
+                        <Goods key={index} data={item.goods}></Goods> 
+                    </View>
+                ))
+            ):''}
+            
+
             <View className='index-goods'>
-                <Goods></Goods>
             </View>
         </View>
     );
