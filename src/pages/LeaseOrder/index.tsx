@@ -30,6 +30,8 @@ const LeaseOrder = () => {
     const [tools, setTools] = useState<any>([]);
     const [wxCode, setWxCode] = useState<any>([]);
 
+    const [qrcodeShow, setQrcodeShow] = useState<any>(true)
+
     // 打开申请列表弹层
     const openApplyList = () => {
         // 审核通过订单获取申请列表数据
@@ -66,8 +68,8 @@ const LeaseOrder = () => {
     }
     // TODO 支付新加工具钱
     const payToolMyPrice = async () => {
-        if(!selectTool){
-            return ;
+        if (!selectTool) {
+            return;
         }
         console.log("选择的工具2：", selectTool);
         let tool = await getToolService({ tbid: selectTool })
@@ -77,10 +79,10 @@ const LeaseOrder = () => {
             toolsConfig.tools.push({ id: tool.tools[i].id, tbid: tool.tools[i].tbid, price: tool.tools[i].price })
         }
         // 下单
-        let addToolOrder = await leasePrebookToolAdd({bid: orderInfo.bid, tools:JSON.stringify(toolsConfig)});
-        if(!addToolOrder.oid){
+        let addToolOrder = await leasePrebookToolAdd({ bid: orderInfo.bid, tools: JSON.stringify(toolsConfig) });
+        if (!addToolOrder.oid) {
             showToast("下单失败");
-            return ;
+            return;
         }
         // 获取支付信息
         let payInfo = await leasePayInfo({ oid: addToolOrder.oid });
@@ -114,8 +116,8 @@ const LeaseOrder = () => {
                 console.log(res)
             }
         })
-  
-        console.log("支付",addToolOrder)
+
+        console.log("支付", addToolOrder)
     }
 
     // 打开分享弹层
@@ -136,40 +138,70 @@ const LeaseOrder = () => {
         // 获取订单信息 router.params.orderId
         orderDetail({ oid: router.params.orderId }).then((res) => {
             setOrderInfo(res);
-            if(res.ostatus == 0){
-                getQRCode()
+            if (res.ostatus == 0) {
+                getQRCode('')
+            } else {
+                getQRCode(res.ordercode);
             }
         });
 
     })
 
-    const getQRCode = () => {
-        let oid = router.params.orderId;
-        leaseOrderWxcode({oid:oid}).then((res) => {
-            console.log("收款二维码：", res)
-            setWxCode(res.codeurl);
+    const getQRCode = (code) => {
+        if (code == '') {
+            let oid = router.params.orderId;
+            leaseOrderWxcode({ oid: oid }).then((res) => {
+                console.log("收款二维码：", res)
+                setWxCode(res.codeurl);
 
-            const W = wx.getSystemInfoSync().windowWidth;
-            const rate = 750.0 / W;
-            const qrcode_w = 300 / rate;
+                const W = wx.getSystemInfoSync().windowWidth;
+                const rate = 750.0 / W;
+                const qrcode_w = 300 / rate;
 
-            const q = new QRCode('canvas', {
-                // usingIn: this,
-                text: res.codeurl,
-                width: qrcode_w,
-                height: qrcode_w,
-                padding: 12,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H,
-                callback: (res) => {
-                    // 生成二维码的临时文件
-                    console.log(res.path)
-                    console.log(qrcode_w)
-                }
-            });
-            console.log("q", q);
-        })
+                const q = new QRCode('canvas', {
+                    // usingIn: this,
+                    text: res.codeurl,
+                    width: qrcode_w,
+                    height: qrcode_w,
+                    padding: 12,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H,
+                    callback: (res) => {
+                        // 生成二维码的临时文件
+                        console.log(res.path)
+                        // setQrcode(res.path)
+                        console.log(qrcode_w)
+                    }
+                });
+                console.log("q", q);
+            })
+        } else {
+            getQRCodeByCode(code);
+        }
+    }
+
+    const getQRCodeByCode = (code) => {
+        const W = wx.getSystemInfoSync().windowWidth;
+        const rate = 750.0 / W;
+        const qrcode_w = 300 / rate;
+        let url = "http://www.baidu.com?code=" + code
+        const q = new QRCode('canvas', {
+            // usingIn: this,
+            text: url,
+            width: qrcode_w,
+            height: qrcode_w,
+            padding: 12,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+            callback: (res) => {
+                // 生成二维码的临时文件
+                console.log(res.path)
+                console.log(qrcode_w)
+            }
+        });
+        console.log("q", q);
     }
 
     // 申请加入
@@ -214,7 +246,7 @@ const LeaseOrder = () => {
         return {
             title: orderInfo.prebook.etitle,
             path: '/pages/LeaseOrder/index?orderId=' + router.params.orderId + "&identity=share",
-            imageUrl: img
+            imageUrl: orderInfo.prebook.thumbinal
         }
     })
 
@@ -263,7 +295,13 @@ const LeaseOrder = () => {
         })
     }
 
+    useEffect(() => {
+        if (!shareStatus && !applyListStatus && !addToolStatus) {
+            let code = orderInfo.ostatus == "0" ? '' : orderInfo.ordercode;
+            getQRCode(code);
+        }
 
+    }, [shareStatus, applyListStatus, addToolStatus])
 
     return (
         <View className='LeaseOrder-warp'>
@@ -278,30 +316,29 @@ const LeaseOrder = () => {
                     </View>
                     <View className='text'>
                         <View className='title'>{orderInfo.prebook.etitle}-{orderInfo.prebook.eptitle}</View>
-                        <View className='money'>金额：￥{orderInfo.prebook.epprice}*{parseInt(orderInfo.prebook.duration) / 60}</View>
-                        <View className='money'>订单开始时间：{orderInfo.prebook.starttimestr}</View>
-                        <View className='money'>订单结束时间：{orderInfo.prebook.endtimestr}</View>
+                        {/* <View className='money'>金额：￥{orderInfo.prebook.epprice}*{parseInt(orderInfo.prebook.duration) / 60}</View> */}
+                        <View className='money'>订单号：{orderInfo.orderid}</View>
+                        <View className='money'>预约日期：{orderInfo.prebook.starttimestr.substring(0, 10)}</View>
+                        <View className='money' style={"margin-left:55px"}>{orderInfo.prebook.starttimestr.substring(11)} ~ {orderInfo.prebook.endtimestr.substring(11)}</View>
                     </View>
                 </View>
-                <View className='LeaseOrder-tools'>
-                    <Tools name={orderInfo.prebook.etitle} num={parseInt(orderInfo.prebook.duration) / 60} price={orderInfo.deposit}></Tools>
-                    {orderInfo.prebook.tools.map((item, index) => (
-                        <Tools key={index} name={"工具押金: " + item.title} num="1" price={item.price}></Tools>
-                    ))}
-                </View>
-                <View className='LeaseOrder-countPrice'>
-                    <Text>商品小计：<Text className='price'>￥{orderInfo.total}</Text></Text>
-                </View>
+            </View>
+            <View className='LeaseOrder-tools'>
+                <Tools title={"项目名称："} name={orderInfo.prebook.eptitle + " " + orderInfo.prebook.epprice + "*"} num={parseInt(orderInfo.prebook.duration) / 60} price={orderInfo.prebook.eptotalprice}></Tools>
+                <Tools title={"门  票："} name={orderInfo.prebook.etitle + "*"} num={parseInt(orderInfo.prebook.duration) / 60} price={orderInfo.deposit}></Tools>
+                {orderInfo.prebook.tools.map((item, index) => (
+                    <Tools title={"工具佣金："} key={index} name={item.title} num="" price={item.price}></Tools>
+                ))}
             </View>
             <View className='LeaseOrder-sale'>
-                <AtList hasBorder={false}>
-                    <AtListItem hasBorder={false} title='会员优惠' extraText='暂无可用' arrow='right' />
-                    {/* <AtListItem hasBorder={false} title='积分购买' extraText='暂无可用' arrow='right' /> */}
-                </AtList>
+                <View className='title'>年卡会员</View>
+                <Tools title={""} key={101} name={"门票减免"} num="" price={0}></Tools>
+                <Tools title={""} key={101} name={"项目减免"} num="" price={0}></Tools>
             </View>
             {/*  TODO ostatus >= 1  */}
             {orderInfo.ostatus >= 0 ? (
                 <View className='LeaseOrder-people'>
+                    <View className='title'>项目合作</View>
                     <View className='start-people'>
                         <Text className='title'>发起人：</Text>{orderInfo.uname}
                     </View>
@@ -315,42 +352,54 @@ const LeaseOrder = () => {
                             ))}
                         </View>
                     </View>
-                    <View >
-                        <canvas class='canvas' canvas-id='canvas' bindlongtap='save'></canvas>
-                    </View>
+
                 </View>
             ) : ''}
+            <View className='LeaseOrder-code'>
+                {orderInfo.ostatus == 0 ? (
+                    <View className='title'>扫码即可完成支付</View>
+                ) : (
+                    <View className='title'>扫码查看订单信息</View>
+                )}
+
+                {!shareStatus && !applyListStatus && !addToolStatus ? (
+                    <View className='qrcode'>
+                        <canvas class='canvas' canvas-id='canvas' bindlongtap='save'></canvas>
+                    </View>
+                ) : ''}
+
+            </View>
 
             {/* TODO ostatus=0 */}
             {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
                 <View className='LeaseOrder-footer'>
                     <View className='title'>订单金额：￥{orderInfo.totalpay}</View>
-                    <AtButton className='sub-btn' type='primary' onClick={orderPay}>立即预约</AtButton>
+                    <Button className='sub-btn' type='primary' onClick={orderPay}>立即预约</Button>
                 </View>
 
             ) : ''}
             {/* TODO ostatus=1 */}
             {orderInfo.ostatus == 1 && router.params.identity == 'share' ? (
                 <View className='LeaseOrder-footer-apply'>
-                    <AtButton full={true} circle={true} onClick={applyJoinFunc} type='primary'>申请加入</AtButton>
+                    <Button onClick={applyJoinFunc} type='primary'>申请加入</Button>
                 </View>
             ) : ''}
 
             {orderInfo.ostatus == 1 && router.params.identity == 'my' ? (
-                <View className='LeaseOrder-footer'>
+                <View className='LeaseOrder-footer-manage'>
                     <View className='foot-btn-q'>
                         <AtBadge >
                             {/* dot */}
-                            <AtButton size='small' full={true} circle={true} type='primary' onClick={openApplyList}>申请列表</AtButton>
+                            <Button className='manage-btn' type='default' onClick={openApplyList}>申请列表</Button>
                         </AtBadge>
                     </View>
                     <View className='foot-btn'>
-                        <AtButton size='small' full={true} circle={true} type='primary' onClick={openAddTool}>增加工具箱</AtButton>
+                        <Button className='manage-btn' type='default' onClick={openAddTool}>增加工具箱</Button>
                     </View>
                     <View className='foot-btn-q'>
-                        <AtButton size='small' full={true} circle={true} type='primary' onClick={openShare}>
-                            <AtIcon value='share' size='20'></AtIcon>分享
-                        </AtButton>
+                        <Button className='manage-btn' type='default' onClick={openShare}>
+                            分享
+                        </Button>
                     </View>
                 </View>
             ) : ''}
@@ -363,6 +412,7 @@ const LeaseOrder = () => {
                 <AtModalHeader>申请列表</AtModalHeader>
                 <AtModalContent>
                     <View className='apply-list'>
+                        {/* <Apply key={1} jid={1} pass={pass} unpass={unpass} name={"aaa"}></Apply> */}
                         {applyList.map((item, index) => (
                             item.vstatus == 0 ? (
                                 <Apply key={index} jid={item.id} pass={pass} unpass={unpass} name={item.uname}></Apply>
@@ -380,12 +430,12 @@ const LeaseOrder = () => {
                 <AtModalContent>
                     <AtList>
                         {/* {tools.map((item, index) => ( */}
-                            <AtRadio
-                                
-                                options={tools}
-                                value={selectTool}
-                                onClick={selectToolFunc}
-                            />
+                        <AtRadio
+
+                            options={tools}
+                            value={selectTool}
+                            onClick={selectToolFunc}
+                        />
                         {/* ))} */}
                     </AtList>
                 </AtModalContent>
@@ -395,11 +445,13 @@ const LeaseOrder = () => {
             {/* 分享弹窗 */}
             <AtActionSheet isOpened={shareStatus} cancelText='取消' title='分享' onClose={closeShare}>
                 {/* <AtActionSheetItem> */}
-                <View className='share'>
-                    <Button type='primary' size='mini' openType={"share"}>分享微信好友</Button>
-                </View>
-                <View className='share'>
-                    <Button type='default' size='mini' data-oid={router.params.orderId} data-cid={13} data-type={"share"} data-title={orderInfo.prebook.etitle} onClick={shareCommunity}>分享我的社区</Button>
+                <View className='LeaseOrder-share'>
+                    <View className='share'>
+                        <Button type='primary' size='mini' openType={"share"}>微信好友</Button>
+                    </View>
+                    <View className='share'>
+                        <Button type='default' size='mini' data-oid={router.params.orderId} data-cid={13} data-type={"share"} data-title={orderInfo.prebook.etitle} onClick={shareCommunity}>我的社区</Button>
+                    </View>
                 </View>
                 {/* </AtActionSheetItem> */}
             </AtActionSheet>

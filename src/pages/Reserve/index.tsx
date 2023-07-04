@@ -50,15 +50,17 @@ const GoodGoods = () => {
   console.log('experimentsData' , experimentsData.experiments);
   return (
     <View className='reserve-wrap'>
-      <ScrollView scrollY scrollWithAnimation style={{ height: '100%' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
+      <ScrollView scrollY scrollWithAnimation style={{ height: '100%', marginBottom: '500px' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
        {
-         experimentsData.experiments.map(item => <View className='reserve-box' onClick={() => handleGoto(item)}>
-           <View className='reserve-box-title'>实验项目名称:{ item.title}  </View>
+         experimentsData.experiments.map(item => <View onClick={() => handleGoto(item)}>
+           
            <Image
-             style='width: 100%;height: 100%;background: #fff;'
+             style='width: 100%;background: #fff;'
              src={item.thumbinal}
-             mode='aspectFit'
-           /></View>
+            //  mode='aspectFit'
+           />
+           <View className='reserve-list-title'>实验项目名称:{ item.title}  </View>
+           </View>
            )
        }
       </ScrollView>

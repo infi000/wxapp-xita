@@ -2,8 +2,9 @@
 @import '../../static/style/common';
 .comunity-warp {
 background-color: $bg-grey-color;
-  // height: calc(100vh + 680px);
-  height:100vh;
+  height: calc(100vh - 160px);
+  overflow: hidden;
+//   height:100vh;
 }
 .header {
     position: sticky;
@@ -26,6 +27,7 @@ background-color: $bg-grey-color;
 
 .content {
     background-color: #f8fafe;
+    margin-top: 500px;
 }
 
 .fab-btn {
@@ -34,4 +36,10 @@ background-color: $bg-grey-color;
     left: 80%;
     z-index: 11;
     color: #fff;
+
+    view{
+        background: rgba($color: #000000, $alpha: 0.6);
+    }
+    
 }
+

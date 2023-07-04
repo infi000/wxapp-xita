@@ -55,17 +55,18 @@ class App extends Component {
         
         // 'pages/Consignment/index',
         // 'pages/ConsignmentShow/index',
-        // 'pages/SearchLease/index',
+        
         'pages/Main/index',
         // 'pages/Index/index',
       'pages/TaskList/index',
       'pages/LeaseOrderList/index',
-      'pages/LeaseOrder/index',
+      
       'pages/LeaseList/index',
       'pages/Lease/index',
       'pages/LeaseDetail/index',
+      'pages/SearchLease/index',
       'pages/GoodGoods/index',
-      
+      'pages/LeaseOrder/index',
       // 'pages/PicketQr/index',
       'pages/CommunityDetail/index',
       'pages/Community/Add/index',

@@ -7,7 +7,7 @@
 }
 .reserve-wrap {
   background-color: $bg-grey-color;
-  height: calc(100vh + 120px);
+  height: calc(100vh - 200px);
   // height: 100vh;
   overflow: hidden;
 }
@@ -15,7 +15,7 @@
   @include con;
   @include base-con;
 
-  height: 300px;
+  // height: 300px;
   position: relative;
   .reserve-box-title {
     position: absolute;
@@ -24,3 +24,12 @@
     color: #000;
   }
 }
+
+.reserve-list-title {
+  padding: 20px 30px;
+  background-color: #fff;
+  color: #303133;
+  font-weight: 350;
+}
+
+

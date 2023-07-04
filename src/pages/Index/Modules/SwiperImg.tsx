@@ -50,7 +50,7 @@ const SwiperImg = (props) => {
                                 data-gotype={item.gotype} 
                                 data-title={item.title}
                                 data-eid={item.id}
-                                data-cid={item.ctype}
+                                data-cid={item.id}
                                 data-gid={item.id}
                                 onClick={dump}
                             >

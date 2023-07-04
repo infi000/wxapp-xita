@@ -32,11 +32,26 @@ export const dumpByType = (gotype, data) => {
             })
             break;
         case 3:  
+            if(!data.cid){
+                break;
+            }
+            if(!data.title){
+                break;
+            }
             Taro.navigateTo({ 
                 url: '/pages/SearchRes/index?from=sortpage&cid=' + data.cid + '&key=' + data.title + '&title=' + data.title 
             });
             break;
-        case 4:  
+        case 4: 
+            if(!data.eid){
+                break;
+            }
+            if(!data.title){
+                break;
+            } 
+            Taro.navigateTo({ 
+                url: '/pages/SearchLease/index?eid=' + data.eid + '&key=' + data.title + '&title=' + data.title 
+            });
             break;
         case 5:  
             Taro.navigateTo({

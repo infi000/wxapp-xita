@@ -27,7 +27,7 @@ const Goods = (props) => {
                         data-title={item.title} 
                         data-gotype={item.gtype} 
                         data-eid={item.id}
-                        data-cid={item.ctype}
+                        data-cid={item.id}
                         data-gid={item.id}
                         onClick={dump}
                     >

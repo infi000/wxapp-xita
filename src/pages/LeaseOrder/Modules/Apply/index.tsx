@@ -17,14 +17,10 @@ const Apply = (props) => {
 
     return (
         <View className='Apply-warp'>
-            <View className='name'>用户：{props.name}</View>
+            <View className='name'>用户{props.name}申请加入实验，是否通过？</View>
             <View className='btn'>
-                <View className='btn-s'>
-                    <Button size={'mini'} type={'default'} data-jid={props.jid} onClick={props.unpass}>拒绝</Button>
-                </View>
-                <View  className='btn-s'>
-                    <Button size='mini' data-jid={props.jid} onClick={props.pass} type='primary'>通过</Button>
-                </View>
+                <Button className='btn-s' data-jid={props.jid} onClick={props.pass} type='primary'>通过</Button>
+                <Button className='btn-s' type={'default'} data-jid={props.jid} onClick={props.unpass}>拒绝</Button>
             </View>
         </View>
     )

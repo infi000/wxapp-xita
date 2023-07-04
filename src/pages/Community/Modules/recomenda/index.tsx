@@ -71,7 +71,7 @@ const Recomenda = (props) => {
 
     return (
         <View className='recomenda-warp'>
-            <ScrollView scrollY={true} scrollWithAnimation style={{ height: '100vh' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
+            <ScrollView scrollY={true} scrollWithAnimation style={{ height: '80vh' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
                 <View className='at-row at-row--wrap'>
                     {listData.map((item, index) => (
                         <View key={index} className='at-col at-col-6 recomenda-block' data-id={item.id} onClick={dumpDetailPage}>

@@ -34,7 +34,7 @@ const Club = (props) => {
             <Image 
                 data-title={props.data.title} 
                 data-eid={props.data.id}
-                data-cid={props.data.ctype}
+                data-cid={props.data.id}
                 data-gid={props.data.id}
                 data-gotype={props.data.gotype} 
                 onClick={imgDump} 

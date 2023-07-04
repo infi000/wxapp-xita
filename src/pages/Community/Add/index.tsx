@@ -7,6 +7,7 @@ import './index.scss';
 import { upload, sendContent } from './services';
 
 const DetailAdd = () => {
+    
     const router = useRouter();
     const [title, setTitle] = useState<any>();
     const titleChange = (value, event) => {
@@ -21,6 +22,9 @@ const DetailAdd = () => {
     const [oid, setOid] = useState<any>();
 
     const send = async() => {
+        Taro.showLoading({
+            title: '发布中...',
+        })
         console.log("send:", title, content, files)
         let ret = {
             community_id: router.params.cid,
@@ -77,6 +81,7 @@ const DetailAdd = () => {
                 mask:true,
             })
         }
+        Taro.hideLoading()
     }
 
 
@@ -103,10 +108,10 @@ const DetailAdd = () => {
         <View className='container'>
             <View>
                 <AtInput
-                    className='title'
+                    className='community-add-title'
                     name='title'
                     type='text'
-                    placeholder='请输入标题'
+                    placeholder='填写标题'
                     value={title}
                     onChange={titleChange}
                 />
@@ -118,10 +123,11 @@ const DetailAdd = () => {
                     value={content}
                     onChange={contentChange}
                     maxLength={400}
-                    placeholder='请输入文章内容'
+                    placeholder='添加正文'
                 />
             </View>
             <AtImagePicker
+                className='community-add-img-picker'
                 length={3}
                 count={9}
                 files={files}
@@ -130,7 +136,7 @@ const DetailAdd = () => {
                 onImageClick={imagePickerImageClick}
             />
             <View className='send-btn'>
-                <AtButton type='primary' onClick={send}>发布</AtButton>
+                <AtButton className='send-button' type='primary' onClick={send}>发布笔记</AtButton>
             </View>
         </View>
     );

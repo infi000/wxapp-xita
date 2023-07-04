@@ -26,7 +26,7 @@ const Poster = (props) => {
                 data-gotype={props.data.gotype} 
                 data-title={props.data.title}
                 data-eid={props.data.id}
-                data-cid={props.data.ctype}
+                data-cid={props.data.id}
                 data-gid={props.data.id}
                 className='index-poster-one-img' 
                 src={props.data.fpath} 

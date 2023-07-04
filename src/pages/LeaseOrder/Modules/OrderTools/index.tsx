@@ -10,7 +10,13 @@ const OrderTools = (props) => {
 
     return (
         <View className='tools-warp'>
-            <View className='name'>{props.name}*{props.num}</View>
+            <View className='name'>
+                {props.title != ""?(
+                    <View className='title'>{props.title}</View>
+                ):''}
+                
+                {props.name}{props.num}
+            </View>
             <View className='price'>￥{props.price}</View>
         </View>
     )
