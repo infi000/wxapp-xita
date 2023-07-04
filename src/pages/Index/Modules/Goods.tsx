@@ -26,15 +26,15 @@ const Goods = (props) => {
                     <View key={index} className='goods' 
                         data-title={item.title} 
                         data-gotype={item.gtype} 
-                        data-eid={props.data.id}
-                        data-cid={props.data.ctype}
-                        data-gid={props.data.id}
+                        data-eid={item.id}
+                        data-cid={item.ctype}
+                        data-gid={item.id}
                         onClick={dump}
                     >
-                        <Image className='image' src={item.thumbinal}></Image>
+                        <Image className='image' src={item.fpath}  mode="scaleToFill"></Image>
                         <View className='title'>{item.title}</View>
                         <View className='desc'>{item.des}</View>
-                        <View className='money'>￥{item.deposit}</View>
+                        <View className='money'>￥{item.price}</View>
                     </View>
                 ))
             ):''}

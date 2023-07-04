@@ -55,7 +55,7 @@ class App extends Component {
         
         // 'pages/Consignment/index',
         // 'pages/ConsignmentShow/index',
-       
+        // 'pages/SearchLease/index',
         'pages/Main/index',
         // 'pages/Index/index',
       'pages/TaskList/index',

@@ -22,7 +22,7 @@ const LeaseDetail = () => {
                 console.log("设备详情：",res);
                 for(let i=0; i<res.conpics.length; i++){
                     let item = res.conpics[i];
-                    let path = item.fpath;
+                    let path = item.pic;
                     let suffix = path.substring(path.lastIndexOf(".")+1);
                     if(suffix == 'mp4'){
                         res.conpics[i].type = 'video'

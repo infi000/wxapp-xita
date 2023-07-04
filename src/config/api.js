@@ -108,7 +108,7 @@ export default {
 
   // 首页
   classifySearch: WxApiRoot + '/classify/search', //获取首页数据
-
+  classifyGetexperiments: WxApiRoot + '/classify/getexperiments', //搜索预约设备
   
 
 };

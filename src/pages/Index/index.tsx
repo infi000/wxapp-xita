@@ -1,4 +1,4 @@
-import Taro, { useState, useEffect, useDidShow, use } from '@tarojs/taro';
+import Taro, { useState, useEffect, useDidShow } from '@tarojs/taro';
 import { View } from '@tarojs/components';
 
 import './index.scss';
@@ -101,7 +101,6 @@ const Index = () => {
                     </View>
                 ))
             ):''}
-            
 
             <View className='index-goods'>
             </View>
