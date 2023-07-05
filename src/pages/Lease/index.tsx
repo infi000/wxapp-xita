@@ -3,7 +3,7 @@ import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
 import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton, AtInputNumber, AtCalendar, AtFloatLayout } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
-import { currentDate, showToast } from '@/utils/util';
+import { currentDate,currentHour, showToast } from '@/utils/util';
 
 import './index.scss';
 import LeaseRadio from './Modules/LeaseRadio';
@@ -30,9 +30,6 @@ const Lease = () => {
         { num: '可约', money: 800, timer: "21:00", status: 'Residue-warp' },
         { num: '可约', money: 800, timer: "22:00", status: 'Residue-warp' }
     ];
-    // const edeposit = 500.00; // 押金
-    // const { experimentsDetail } = useSelector((state) => state.goodsShow);
-    // console.assert('experimentsDetail', experimentsDetail);
 
     const [experimentsDetail, setExperimentsDetail] = useState<any>({}); // 标题
     const [rooms, setRooms] = useState<any>([]); // 房间信息
@@ -70,13 +67,11 @@ const Lease = () => {
     const getData = async ({ eid }) => {
         // 获取项目信息
         getExperimentDetailService({ eid: eid }).then((res) => {
-            console.log("22222222222", res)
             setExperimentsDetail(res);
         });
 
         // 获取房间列表（设备列表）
         await getEquipmentsService({eid:eid}).then((res) => {
-            console.log("房间列表：", res)
             for (let i = 0; i < res.equipments.length; i++) {
                 res.equipments[i]['status'] = i==0?'LeaseRadio-warp-selector':'LeaseRadio-warp';
             }
@@ -89,7 +84,6 @@ const Lease = () => {
 
         // 获取工具箱列表
         getToolsService({eid:eid}).then((res) => {
-            console.log("工具箱列表：", res)
             for (let i = 0; i < res.toolboxs.length; i++) {
                 res.toolboxs[i]['status'] = 'LeaseTools-warp';
             }
@@ -103,7 +97,6 @@ const Lease = () => {
     const roomClick = (event) => {
 
         let index = event.currentTarget.dataset.index;
-        console.log(index);
         const _rooms = [] as any[];
         let room = {} as any;
         for (let i = 0; i < rooms.length; i++) {
@@ -119,7 +112,6 @@ const Lease = () => {
         setRooms([..._rooms]);
         setRoom(room);
         setSelectorDateStatus(false);
-        console.log(rooms)
 
         if (dateSel) {
             getEquipmentbooktimes(room.id, dateSel);
@@ -130,7 +122,6 @@ const Lease = () => {
     const toolsClick = (event) => {
 
         let index = event.currentTarget.dataset.index;
-        console.log(index);
         const _tools = [] as any[];
         let tool = {} as any;
         for (let i = 0; i < tools.length; i++) {
@@ -147,7 +138,6 @@ const Lease = () => {
         setToolBox(tool);
         // 获取工具箱工具信息
         getToolService({ tbid: tool.id }).then((res) => {
-            console.log("获取工具箱工具信息:", res);
             setTool(res.tools);
         })
     }
@@ -160,7 +150,6 @@ const Lease = () => {
         }
 
         let index = event.currentTarget.dataset.index;
-        // console.log(index);
         const _residue = [] as any[];
         let cur = { timer: '' };
         for (let i = 0; i < residue.length; i++) {
@@ -212,10 +201,8 @@ const Lease = () => {
 
     // 选择预约日期
     const onDateChange = e => {
-        console.log("选择预约日期", e)
         setDateSel(e.value)
         // 获取今日房间预约情况
-        console.log("当前房间：", room.id)
         if (room.id) {
             getEquipmentbooktimes(room.id, e.value);
         }
@@ -254,12 +241,11 @@ const Lease = () => {
 
     // 获取房间已预约的时间
     const getEquipmentbooktimes = async (epid, prebookdate) => {
-        console.log(epid, prebookdate)
+        let curHour = currentHour();
         await getEquipmentBookTimes({
             epid: epid,
             prebookdate: prebookdate
         }).then((res) => {
-            console.log("res.prebooks.length:", res.prebooks.length)
             if(res.prebooks.length == 0){
                
                 setResidue(roomDefault);
@@ -272,7 +258,7 @@ const Lease = () => {
 
                     for (let i = 0; i < residue.length; i++) {
                         let _hour = parseFloat(residue[i]['timer']);
-                        if (_hour >= starttimeHour && _hour < endtimeHour) {
+                        if ((_hour >= starttimeHour && _hour < endtimeHour) || (_hour < curHour)) {
                             residue[i]['status'] = 'Residue-warp-disabled';
                             residue[i]['num'] = '不可约';
                         }
@@ -286,7 +272,6 @@ const Lease = () => {
     const submitOrder = () => {
         // TODO 获取优惠信息
         // 统计工具金额
-        console.log("选择工具",tool);
         if(tool.length <= 0){
             showToast("请选择工具箱");
             return ;
@@ -298,10 +283,6 @@ const Lease = () => {
             toolsConfig.tools.push({ id: tool[i].id, tbid: tool[i].tbid, price: tool[i].price })
         }
         let countPrice = parseFloat(eptotalprice) + (parseFloat(room.price)+parseFloat(experimentsDetail.deposit)) * timer;
-        console.log("押金：", experimentsDetail.deposit);
-        console.log("工具：", parseFloat(eptotalprice));
-        console.log("房间价格：", room.price);
-        console.log("时长：", timer);
         let params = {
             eid: experimentsDetail.id,
             edeposit: parseFloat(experimentsDetail.deposit)*timer,//parseFloat(eptotalprice),
@@ -341,9 +322,7 @@ const Lease = () => {
             return ; 
         } 
 
-        console.log("订单参数：", params);
         orderadd(params).then((res) => {
-            console.log("创建订单结果：", res)
             Taro.navigateTo({ url: '/pages/LeaseOrder/index?orderId=' + res.oid+"&identity=my" });
         })
     }

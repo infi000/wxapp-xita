@@ -5,16 +5,17 @@ import { AtInput, AtTextarea, AtButton,AtImagePicker } from 'taro-ui'
 
 import './index.scss';
 import { upload, sendContent } from './services';
+import { showToast } from '@/utils/util';
 
 const DetailAdd = () => {
     
     const router = useRouter();
-    const [title, setTitle] = useState<any>();
+    const [title, setTitle] = useState<any>('');
     const titleChange = (value, event) => {
         setTitle(title=>value);
     }
 
-    const [content, setContent] = useState<any>();
+    const [content, setContent] = useState<any>('');
     const contentChange = (value, event) => {
         setContent(content=>value);
     }
@@ -22,6 +23,14 @@ const DetailAdd = () => {
     const [oid, setOid] = useState<any>();
 
     const send = async() => {
+        if(title == ''){
+            showToast('请填写标题');
+            return ;
+        }
+        if(content == ''){
+            showToast('请填写帖子内容');
+            return ;
+        }
         Taro.showLoading({
             title: '发布中...',
         })

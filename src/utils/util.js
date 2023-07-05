@@ -64,3 +64,13 @@ export function currentDate() {
 
     return year+"-"+month+"-"+day;
 }
+/**
+ * 获取当前小时
+ * @returns 
+ */
+export function currentHour() {
+  var now = new Date();
+  var hour = now.getHours();
+
+  return hour;
+}
