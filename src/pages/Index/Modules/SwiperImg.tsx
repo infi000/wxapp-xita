@@ -48,7 +48,7 @@ const SwiperImg = (props) => {
                         <SwiperItem key={index}>
                             <View 
                                 data-gotype={item.gotype} 
-                                data-title={item.title}
+                                data-title={item.goods[0].title?item.goods[0].title:''}
                                 data-eid={item.goods[0].id?item.goods[0].id:''}
                                 data-cid={item.goods[0].id?item.goods[0].id:''}
                                 data-gid={item.goods[0].id?item.goods[0].id:''}

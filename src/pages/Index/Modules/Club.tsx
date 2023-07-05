@@ -32,7 +32,7 @@ const Club = (props) => {
     return (
         <View className='index-club-one'>
             <Image 
-                data-title={props.data.title} 
+                data-title={props.data.goods[0].title?props.data.goods[0].title:''} 
                 data-eid={props.data.goods[0].id?props.data.goods[0].id:''}
                 data-cid={props.data.goods[0].id?props.data.goods[0].id:''}
                 data-gid={props.data.goods[0].id?props.data.goods[0].id:''}

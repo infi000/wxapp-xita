@@ -24,7 +24,7 @@ const Poster = (props) => {
         <View className='index-poster-one'>
             <Image 
                 data-gotype={props.data.gotype} 
-                data-title={props.data.title}
+                data-title={props.data.goods[0].title?props.data.goods[0].title:''}
                 data-eid={props.data.goods[0].id?props.data.goods[0].id:''}
                 data-cid={props.data.goods[0].id?props.data.goods[0].id:''}
                 data-gid={props.data.goods[0].id?props.data.goods[0].id:''}
