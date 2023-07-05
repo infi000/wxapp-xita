@@ -59,8 +59,8 @@ export function isEmpty(params) {
 export function currentDate() {
     var now = new Date();
     var year = now.getFullYear();     //获取完整的年份(4位,1970-????)
-    var month = now.getMonth() + 1;     //获取当前月份(0-11,0代表1月)
-    var day = now.getDate(); 
+    var month = now.getMonth() + 1 < 10 ? '0' + (now.getMonth() + 1) : now.getMonth() + 1 ;     //获取当前月份(0-11,0代表1月)
+    var day = now.getDate() < 10 ? '0' + now.getDate() : now.getDate();
 
     return year+"-"+month+"-"+day;
 }
@@ -70,7 +70,7 @@ export function currentDate() {
  */
 export function currentHour() {
   var now = new Date();
-  var hour = now.getHours();
+  var hour = now.getHours()
 
   return hour;
 }

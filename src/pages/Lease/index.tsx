@@ -65,13 +65,15 @@ const Lease = () => {
 
     const [timerDesc, setTimerDesc] = useState('时长最少一个小时'); // 时间说明文案
     const getData = async ({ eid }) => {
+        
+        
         // 获取项目信息
         getExperimentDetailService({ eid: eid }).then((res) => {
             setExperimentsDetail(res);
         });
 
         // 获取房间列表（设备列表）
-        await getEquipmentsService({eid:eid}).then((res) => {
+        getEquipmentsService({eid:eid}).then((res) => {
             for (let i = 0; i < res.equipments.length; i++) {
                 res.equipments[i]['status'] = i==0?'LeaseRadio-warp-selector':'LeaseRadio-warp';
             }
@@ -79,6 +81,9 @@ const Lease = () => {
             setRooms(res.equipments);
             setRoom(res.equipments[0]);
             setSelectorDateStatus(false);
+            let curDate = currentDate();
+            console.log("房间ID-当前日期",res.equipments[0].id, curDate)
+            getEquipmentbooktimes(res.equipments[0].id, curDate);
             
         });
 
@@ -89,8 +94,7 @@ const Lease = () => {
             }
             setTools(res.toolboxs);
         });
-
-        setResidue(roomDefault);
+        
     }
 
     // 选择房间
@@ -152,16 +156,16 @@ const Lease = () => {
         let index = event.currentTarget.dataset.index;
         const _residue = [] as any[];
         let cur = { timer: '' };
-        for (let i = 0; i < residue.length; i++) {
-            if (residue[i].status != 'Residue-warp-disabled') {
+        for (let i = 0; i < roomDefault.length; i++) {
+            if (roomDefault[i].status != 'Residue-warp-disabled') {
                 if (i == index) {
-                    residue[i].status = 'Residue-warp-selector';
-                    cur = residue[i];
+                    roomDefault[i].status = 'Residue-warp-selector';
+                    cur = roomDefault[i];
                 } else {
-                    residue[i].status = 'Residue-warp';
+                    roomDefault[i].status = 'Residue-warp';
                 }
             }
-            _residue.push(residue[i])
+            _residue.push(roomDefault[i])
         }
 
         setResidue([..._residue]);
@@ -225,6 +229,7 @@ const Lease = () => {
     }
 
     useDidShow(() => {
+        // setResidue(roomDefault);
         const { params } = router;
         const { eid } = params;
         getData({ eid });
@@ -233,6 +238,7 @@ const Lease = () => {
         console.log("获取当前日期",curdate);
         // 设置当前日期可选择范围
         setCurDate(curdate); 
+        setDateSel(curdate);
         // 设置当前选中日期
         // onDateChange({value: curdate})
         // dispatch({ type: 'lease/getExperimentDetail', payload: { eid } });
@@ -242,13 +248,33 @@ const Lease = () => {
     // 获取房间已预约的时间
     const getEquipmentbooktimes = async (epid, prebookdate) => {
         let curHour = currentHour();
+        let todaydate = currentDate();
         await getEquipmentBookTimes({
             epid: epid,
             prebookdate: prebookdate
         }).then((res) => {
             if(res.prebooks.length == 0){
-               
-                setResidue(roomDefault);
+               console.log("------------",roomDefault, residue);
+                // setResidue(roomDefault);
+                for (let i = 0; i < roomDefault.length; i++) {
+                    let _hour = parseFloat(roomDefault[i]['timer']);
+                    console.log("------------",_hour, curHour, todaydate, prebookdate);
+                    if (_hour <= curHour && (todaydate == prebookdate || prebookdate=='')) {
+                        if(residue.length > 0 && residue[i]['status'] == 'Residue-warp-selector'){
+                            setStartTimeSel('请选择开始时间'); // 设置开始时间
+                            setEndTimeSel("--")
+                        }
+                        roomDefault[i]['status'] = 'Residue-warp-disabled';
+                        roomDefault[i]['num'] = '不可约';
+                    }else if(residue.length > 0 && residue[i]['status'] == 'Residue-warp-selector'){
+                        roomDefault[i]['status'] = 'Residue-warp-selector';
+                        roomDefault[i]['num'] = '可约';
+                    }else{
+                        roomDefault[i]['status'] = 'Residue-warp';
+                        roomDefault[i]['num'] = '可约';
+                    }
+                }
+                setResidue([...roomDefault]);
             }else{
                 for (let v = 0; v < res.prebooks.length; v++) {
                     let starttime = new Date(parseInt(res.prebooks[v]['starttime']) * 1000);
@@ -256,15 +282,29 @@ const Lease = () => {
                     let starttimeHour = starttime.getHours();
                     let endtimeHour = endtime.getHours();
 
-                    for (let i = 0; i < residue.length; i++) {
-                        let _hour = parseFloat(residue[i]['timer']);
-                        if ((_hour >= starttimeHour && _hour < endtimeHour) || (_hour < curHour)) {
-                            residue[i]['status'] = 'Residue-warp-disabled';
-                            residue[i]['num'] = '不可约';
+                    for (let i = 0; i < roomDefault.length; i++) {
+                        if(roomDefault[i]['status'] == 'Residue-warp-disabled'){
+                            continue;
+                        }
+                        let _hour = parseFloat(roomDefault[i]['timer']);
+                        console.log("------------",_hour, curHour, todaydate, prebookdate);
+                        if ((_hour >= starttimeHour && _hour < endtimeHour) || (_hour <= curHour && (todaydate == prebookdate || prebookdate==''))) {
+                            if(residue.length > 0 && residue[i]['status'] == 'Residue-warp-selector'){
+                                setStartTimeSel('请选择开始时间'); // 设置开始时间
+                                setEndTimeSel("--")
+                            }
+                            roomDefault[i]['status'] = 'Residue-warp-disabled';
+                            roomDefault[i]['num'] = '不可约';
+                        }else if(residue.length > 0 && residue[i]['status'] == 'Residue-warp-selector'){
+                            roomDefault[i]['status'] = 'Residue-warp-selector';
+                            roomDefault[i]['num'] = '可约';
+                        }else{
+                            roomDefault[i]['status'] = 'Residue-warp';
+                            roomDefault[i]['num'] = '可约';
                         }
                     }
                 }
-                setResidue([...residue]);
+                setResidue([...roomDefault]);
             }
         });
     }
@@ -274,6 +314,14 @@ const Lease = () => {
         // 统计工具金额
         if(tool.length <= 0){
             showToast("请选择工具箱");
+            return ;
+        }
+        if(startTimeSel=='请选择开始时间'){
+            showToast("请选择开始时间");
+            return ;
+        }
+        if(endTimeSel=='--'){
+            showToast("请选择时长时间");
             return ;
         }
         let eptotalprice = 0 as any;
