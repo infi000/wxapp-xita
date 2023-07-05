@@ -44,7 +44,7 @@ export default {
   createOrder:  WxApiRoot + '/User/createorder', //	21.	添加订单
   subMsg:   WxApiRoot + '/User/submsg', //	28.	订阅消息
   getAllTemplate:   WxApiRoot + '/User/alltemplate', //	31.	获取所有模板信息
-  getClassifySearch:   WxApiRoot + '/Classify/search', //	29.	搜索分类集合
+  getClassifySearch:   WxApiRoot + '/Classify/shopsearch', //	29.	搜索分类集合
   getClassifyGoods:   WxApiRoot + '/Classify/getgoods', //	30.	获取分类集合下的商品
   orderComplete:   WxApiRoot + '/Order/complete', //	30.	获取分类集合下的商品
   picketSearch:   WxApiRoot + '/Picket/search', //	获取我的票
@@ -109,6 +109,7 @@ export default {
   // 首页
   classifySearch: WxApiRoot + '/classify/search', //获取首页数据
   classifyGetexperiments: WxApiRoot + '/classify/getexperiments', //搜索预约设备
+  getbg: WxApiRoot + '/User/getbg', //获取设置getbg
   
 
 };

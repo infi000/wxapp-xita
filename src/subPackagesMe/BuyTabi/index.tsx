@@ -1,14 +1,11 @@
-import Taro, { scope, Component, useState, useDidShow, useEffect, showToast } from '@tarojs/taro';
-import { View, Block, ScrollView, Picker } from '@tarojs/components';
-import { AtButton, AtGrid, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
-import Uploader from '@/components/Uploader';
+import Taro, { useState, useEffect, showToast } from '@tarojs/taro';
+import { View, Image } from '@tarojs/components';
+import { AtButton, AtGrid, AtInput } from 'taro-ui';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
-import { createGoods, getClassifySearch, postPay } from './services';
-import { isArray } from 'lodash';
+import { getbg, postPay } from './services';
 
 import './index.scss';
-import { showSuccessToast } from '@/utils/util';
 
 
 
@@ -16,6 +13,7 @@ const defaultForm: { [key: string]: any } = {};
 
 const ConsignmentCreate = () => {
   const dispatch = useDispatch();
+  const [ bg, setBg ] = useState('');
   const { categorys } = useSelector((state) => state.ConsignmentCreate);
   // title:商品名称
   // thumbinal:商品预览图,文件域
@@ -73,14 +71,22 @@ const ConsignmentCreate = () => {
     return;
   };
 
-  const handleClick = (e) => {
-    console.log(e)
-  }
 
-  console.log('form', form);
+
+
+
+  useEffect(() =>  {
+    getbg({ sname: 'tabg'}).then((d) => {
+      const { pic } = d;
+      setBg(pic);
+    })
+  },[])
+
+
   return (
     <View className='goodgoods-wrap'>
       <View className='myvip-wrap'>
+        <Image mode='aspectFit' style='width: 100%;height: 200px;' src={bg} />
         <AtGrid
           onClick={(e) => handleUpdateForm({ total: e.key})}
           data={

@@ -23,5 +23,5 @@ export const getConsignmenCategorys = (payload: any) => request.get(Api.consignm
  */
 export const createGoods = (payload: any) => request.post(Api.consignmenGoodsadd, payload);
 
-
+export const getbg = (payload: any) => request.get(Api.getbg, payload);
 export default {};

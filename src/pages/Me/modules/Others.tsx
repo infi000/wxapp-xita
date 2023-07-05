@@ -5,17 +5,18 @@ import { subMsg, getAllTemplate } from '../services';
 import '../index.scss';
 import { isArray } from 'lodash';
 import { useSelector } from '@tarojs/redux';
+import { AtIcon } from 'taro-ui'
 
 const LIST_URL_MAP = [
   // { name: '抽奖', url: '/pages/Choujiang/index' },
   // { name: '照片墙', url: '/pages/PhotoWall/index' },
-  { name: '个人中心', url: '/subPackagesMe/UserInfoManage/index' },
-  { name: '购买会员', url: '/subPackagesMe/BuyVip/index' },
-  { name: '购买铊币', url: '/subPackagesMe/BuyTabi/index' },
-  { name: '寄卖', url: '/subPackages/ConsignmentMenu/index' },
+  { name: '个人中心', url: '/subPackagesMe/UserInfoManage/index', icon:{val:'user', color:'#FF9800'} },
+  { name: '购买会员', url: '/subPackagesMe/BuyVip/index', icon:{val:'money', color:'#FF9800'} },
+  { name: '购买铊币', url: '/subPackagesMe/BuyTabi/index', icon:{val:'sketch', color:'#FF9800'} },
+  { name: '寄卖', url: '/subPackages/ConsignmentMenu/index', icon:{val:'mail', color:'#F44336'} },
   // { name: '收藏', url: '/pages/Collect/index' },
   // { name: '我的藏品', url: '/pages/MyVip/index' },
-  { name: '地址管理', url: '/pages/Address/index' },
+  { name: '地址管理', url: '/pages/Address/index', icon:{val:'tag', color:'#2196F3'} },
   // { name: '寄卖列表', url: '/subPackages/Consignment/index' },
   // { name: '寄卖售出列表', url: '/subPackages/ConsignmentSaleList/index' },
   // { name: '寄卖购买列表', url: '/subPackages/ConsignmentBuyList/index' },
@@ -76,7 +77,7 @@ const Others = () => {
   return (
     <View className='me-other-wrap'>
       {LIST_URL_MAP.map((item) => {
-        const { name, url } = item;
+        const { name, url, icon } = item;
         return (
           <View
             className='at-row me-others-con'
@@ -85,13 +86,14 @@ const Others = () => {
               handleClickItem(url);
             }}
           >
-            <View className='at-col-6 textL'>{name}</View>
+            <View className='at-col-1 textL'><AtIcon value={icon.val} size='18' color={icon.color} /></View>
+            <View className='at-col-5 textL'>{name}</View>
             <View
               className='at-col-6 textR'
               // onClick={() => {
               //   handleClickItem(url);
               // }}
-            ></View>
+            ><AtIcon value='chevron-right' size='18' /></View>
           </View>
         );
       })}
@@ -106,12 +108,14 @@ const Others = () => {
       </View>
       } */}
       <View className='at-row me-others-con' onClick={handleLeaseOrder}>
-        <View className='at-col-6 textL'>预约订单</View>
-        <View className='at-col-6 textR'></View>
+        <View className='at-col-1 textL'><AtIcon value='bell' size='18' color='#2196F3' /></View>
+        <View className='at-col-5 textL'>预约订单</View>
+        <View className='at-col-6 textR'><AtIcon value='chevron-right' size='18' /></View>
       </View>
       <View className='at-row me-others-con' onClick={handleTaskList}>
-        <View className='at-col-6 textL'>任务中心</View>
-        <View className='at-col-6 textR'></View>
+        <View className='at-col-1 textL'><AtIcon value='numbered-list' size='18' color='#2196F3' /></View>
+        <View className='at-col-5 textL'>任务中心</View>
+        <View className='at-col-6 textR'><AtIcon value='chevron-right' size='18' /></View>
       </View>
     </View>
   );
