@@ -69,3 +69,13 @@ export {default as liwu_s} from './liwu_s.png';
 
 export {default as wode_s} from './wode_s.png';
 export {default as csend} from './csend.png';
+
+// tabbar
+export {default as shop} from './shop.png';
+export {default as shop_s} from './shop_s.png';
+export {default as community} from './community.png';
+export {default as community_s} from './community_s.png';
+export {default as yue} from './yue.png';
+export {default as yue_s} from './yue_s.png';
+export {default as me} from './me.png';
+export {default as me_s} from './me_s.png';
