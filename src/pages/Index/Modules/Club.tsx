@@ -33,9 +33,9 @@ const Club = (props) => {
         <View className='index-club-one'>
             <Image 
                 data-title={props.data.title} 
-                data-eid={props.data.id}
-                data-cid={props.data.id}
-                data-gid={props.data.id}
+                data-eid={props.data.goods[0].id?props.data.goods[0].id:''}
+                data-cid={props.data.goods[0].id?props.data.goods[0].id:''}
+                data-gid={props.data.goods[0].id?props.data.goods[0].id:''}
                 data-gotype={props.data.gotype} 
                 onClick={imgDump} 
                 className='index-club-one-img' 

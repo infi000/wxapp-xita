@@ -49,9 +49,9 @@ const SwiperImg = (props) => {
                             <View 
                                 data-gotype={item.gotype} 
                                 data-title={item.title}
-                                data-eid={item.id}
-                                data-cid={item.id}
-                                data-gid={item.id}
+                                data-eid={item.goods[0].id?item.goods[0].id:''}
+                                data-cid={item.goods[0].id?item.goods[0].id:''}
+                                data-gid={item.goods[0].id?item.goods[0].id:''}
                                 onClick={dump}
                             >
                                 <Image className='index-swiper-img' src={item.fpath} mode="widthFix" onLoad={computeImgHeight} />
