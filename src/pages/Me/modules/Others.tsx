@@ -13,7 +13,7 @@ const LIST_URL_MAP = [
   { name: '购买会员', url: '/subPackagesMe/BuyVip/index' },
   { name: '购买铊币', url: '/subPackagesMe/BuyTabi/index' },
   { name: '寄卖', url: '/subPackages/ConsignmentMenu/index' },
-  { name: '收藏', url: '/pages/Collect/index' },
+  // { name: '收藏', url: '/pages/Collect/index' },
   // { name: '我的藏品', url: '/pages/MyVip/index' },
   { name: '地址管理', url: '/pages/Address/index' },
   // { name: '寄卖列表', url: '/subPackages/Consignment/index' },
@@ -95,16 +95,16 @@ const Others = () => {
           </View>
         );
       })}
-      <View className='at-row me-others-con' onClick={handleSubscribe}>
+      {/* <View className='at-row me-others-con' onClick={handleSubscribe}>
         <View className='at-col-6 textL'>消息订阅</View>
         <View className='at-col-6 textR'></View>
-      </View>
-      {
+      </View> */}
+      {/* {
         wxUserInfo.ut == '2' &&  <View className='at-row me-others-con' onClick={handleCarm}>
         <View className='at-col-6 textL'>扫码</View>
         <View className='at-col-6 textR'></View>
       </View>
-      }
+      } */}
       <View className='at-row me-others-con' onClick={handleLeaseOrder}>
         <View className='at-col-6 textL'>预约订单</View>
         <View className='at-col-6 textR'></View>
