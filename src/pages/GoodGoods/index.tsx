@@ -2,7 +2,7 @@ import Taro, { scope, Component, useState, useDidShow, useEffect } from '@tarojs
 import { View, Block, ScrollView } from '@tarojs/components';
 import { useSelector, useDispatch } from '@tarojs/redux';
 import SearchBar from './modules/SearchBar';
-import Area from './modules/Area2';
+import Area from './modules/Area3';
 import Banner from './modules/Banner';
 import List from './modules/List';
 import TagBar from './modules/TagBar';
@@ -45,6 +45,7 @@ const GoodGoods = () => {
       setAreaList(arr);
     });
   }, []);
+  console.log('areaList', areaList);
   return (
     <View className='goodgoods-wrap'>
       <ScrollView scrollY={true} scrollWithAnimation style={{ height: '100%' }} onScroll={onScroll} onScrollToLower={onScrollToLower}>
