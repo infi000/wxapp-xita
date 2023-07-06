@@ -1,10 +1,10 @@
 import Taro, { scope, Component, useState, useDidShow, useEffect, showToast } from '@tarojs/taro';
-import { View, Block, ScrollView, Picker } from '@tarojs/components';
+import { View, Block, ScrollView, Image } from '@tarojs/components';
 import { AtButton, AtImagePicker, AtInput, AtInputNumber, AtList, AtListItem, AtRadio } from 'taro-ui';
 import Uploader from '@/components/Uploader';
 
 import { useSelector, useDispatch } from '@tarojs/redux';
-import { createGoods, getClassifySearch, postPay } from './services';
+import { createGoods, getClassifySearch, getbg, postPay } from './services';
 import { isArray } from 'lodash';
 
 import './index.scss';
@@ -17,15 +17,10 @@ const defaultForm: { [key: string]: any } = {};
 const ConsignmentCreate = () => {
   const dispatch = useDispatch();
   const { categorys } = useSelector((state) => state.ConsignmentCreate);
-  // title:商品名称
-  // thumbinal:商品预览图,文件域
-  // des:商品描述
-  // price:商品价格
-  // chargefee:手续费
-  // uphone:联系手机号
-  // gcid:商品分类id 
-  // pics[]:寄卖商品详情图，文件域
+
   const [form, setForm] = useState(defaultForm);
+  const [ bg, setBg ] = useState('');
+
   const handleUpdateForm = (opt: any) => {
     console.log(opt);
     setForm((params) => {
@@ -76,23 +71,23 @@ const ConsignmentCreate = () => {
     return;
   };
   useEffect(() => {
+    getbg({ sname: 'yearbg'}).then((d) => {
+      const { pic } = d;
+      setBg(pic);
+    })
     dispatch({ type: 'ConsignmentCreate/getConsignmenCategorys' });
   }, [])
-  const handleUpdateForm2 = (e) => {
-    console.log(e)
-  }
 
-  console.log('form', form);
   return (
     <View className='goodgoods-wrap'>
       <View className='myvip-wrap'>
       <View style={{ height: '500px', lineHeight: '500px', textAlign: 'center'}}>
-        背景图
+        <Image  style='width: 100%;height: 100%;' src={bg} />
       </View>
         <View className='edit-btn-wrap'>
           <View className='btn-submit'>
             <AtButton type='primary' size='small' onClick={handleSubmit}>
-              购买会员呢
+              购买会员
             </AtButton>
           </View>
 

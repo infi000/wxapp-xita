@@ -1,6 +1,6 @@
 import Taro from '@tarojs/taro';
 import { View, Button, Block } from '@tarojs/components';
-import { AtAvatar } from 'taro-ui';
+import { AtAvatar, AtIcon } from 'taro-ui';
 import { useSelector, useDispatch } from '@tarojs/redux';
 
 import { logIn } from '@/utils/auth';
@@ -39,16 +39,16 @@ const MyAvatar = () => {
           </Button>
         )}
       </View>
-      {/* <View className='at-row at-row--wrap  my-avatar-bottom'>
+      <View className='at-row at-row--wrap  my-avatar-bottom'>
         <View className='at-col at-col-6'>
-          <View>¥0.00</View>
-          <View className='my-avatar-desc'>我的钱包</View>
+          <View>{userInfo.ta || '0'}</View>
+          <View className='my-avatar-desc'>我的铊币</View>
         </View>
         <View className='at-col at-col-6'>
-          <View>0个寄存中</View>
-          <View className='my-avatar-desc'>我的仓库</View>
+          <View>{userInfo.levelscore || '-'}</View>
+          <View className='my-avatar-desc'>等级积分</View>
         </View>
-      </View> */}
+      </View>
     </View>
   );
 };

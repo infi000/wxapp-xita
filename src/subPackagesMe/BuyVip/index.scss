@@ -76,7 +76,7 @@ $border-style: 10px solid $bg-grey-color;
   background-color: $bg-grey-color;
   // height: calc(100vh + 680px);
   height:100vh;
-  overflow: hidden;
+  overflow-y: scroll;
 
 }
 .listgoods-wrap {
