@@ -1,5 +1,6 @@
 @import '~taro-ui/dist/style/components/flex.scss';
 @import '../../static/style/common';
+// @import "~taro-ui/dist/style/components/tabs.scss";
 .comunity-warp {
 background-color: $bg-grey-color;
   height: calc(100vh - 160px);
@@ -12,7 +13,18 @@ background-color: $bg-grey-color;
     z-index: 10;
     background-color: #fff;
     padding-bottom: 10px;
+    // color:#53a8ff !important;
+    // .at-tabs__item-underline {
+    //     color:#53a8ff !important;
+    // }
+    
 }
+// .at-tabs__item--active {
+//     color:#53a8ff !important;
+// }
+// .community-font-color{
+//     color:#53a8ff !important;
+// }
 // 内容居中显示
 .icon-left {
     display: flex;

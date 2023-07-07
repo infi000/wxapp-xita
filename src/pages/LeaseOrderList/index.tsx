@@ -58,7 +58,7 @@ const LeaseOrderList = () => {
                             <View className='LeaseOrderList-img' key={index} data-id={item.id} data-title={item.title} onClick={dumpLease}>
                                 <AtListItem
                                 data-oid={item.id}
-                                title={item.title}
+                                title={(item.ostatus == "0"?'待支付 - ':(item.ostatus == "1"?'待核销 - ':(item.ostatus == "2"?'已核销 - ':'已关闭 - ')))+item.title}
                                 note={"订单金额："+item.totalpay}
                                 extraText='查看'
                                 arrow='right'

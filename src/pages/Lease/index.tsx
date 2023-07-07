@@ -1,6 +1,6 @@
 
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
-import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
+import { View, Swiper, SwiperItem, Image, Picker, Button } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton, AtInputNumber, AtCalendar, AtFloatLayout } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
 import { currentDate,currentHour, showToast } from '@/utils/util';
@@ -52,6 +52,7 @@ const Lease = () => {
     const [startTimeLayout, setStartTimeLayout] = useState<any>(false)
     const startTimeLayoutCloseFunc = () => {
         setStartTimeLayout(false);
+        setTimerLayout(true);
     }
     // 选择时长弹窗控制
     const [timerLayout, setTimerLayout] = useState<any>(false)
@@ -198,9 +199,9 @@ const Lease = () => {
             setEndTimeSel("--")
         }
         // 关闭选择开始时间弹窗
-        startTimeLayoutCloseFunc();
+        // startTimeLayoutCloseFunc();
         // 开启选择时长弹层
-        setTimerLayout(true);
+        // setTimerLayout(true);
     }
 
     // 选择预约日期
@@ -390,6 +391,7 @@ const Lease = () => {
                     indicatorActiveColor='#333'
                     circular
                     indicatorDots
+                    autoplay={false}
                     >
                     {experimentsDetail.pics.map((item, index) => (
                         <SwiperItem key={index}>
@@ -523,6 +525,7 @@ const Lease = () => {
                                 </View>
                             ))}
                     </View>
+                    <Button onClick={startTimeLayoutCloseFunc} className='lease-timer-subbtn'>确定</Button>
                 </AtFloatLayout>
             </View>
             {/* 选择时长弹层 */}
@@ -541,7 +544,8 @@ const Lease = () => {
                         />
                         <View>（小时）</View>
                     </View>
-                    </View>
+                    <Button onClick={timerLayoutCloseFunc} className='lease-timer-subbtn'>确定</Button>
+                </View>
                 </AtFloatLayout>
             </View>
         </View>

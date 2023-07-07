@@ -228,3 +228,11 @@
     overflow-y: scroll;
 }
 
+.lease-order-pay-selector {
+    background-color: #fff;
+    .switch {
+        // $at-switch-title-size: 7px;
+        border: 0px solid #fff;
+    }
+}
+

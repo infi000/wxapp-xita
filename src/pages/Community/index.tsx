@@ -52,7 +52,7 @@ const Community = () => {
           tabList={currentChildTabData}
           onClick={handleClickChildTab}>
              {currentChildTabData.map((item,i)=>(
-            <AtTabsPane key={item.id} current={currentChildTab} index={i}>
+            <AtTabsPane class='community-font-color' key={item.id} current={currentChildTab} index={i}>
               {/* <View > */}
                   <Recomend key={"Recomend_"+item.id} cid={item.id}></Recomend>
               {/* </View> */}
