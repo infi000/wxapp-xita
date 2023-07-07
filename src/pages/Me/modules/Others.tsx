@@ -112,11 +112,11 @@ const Others = () => {
         <View className='at-col-5 textL'>预约订单</View>
         <View className='at-col-6 textR'><AtIcon value='chevron-right' size='18' /></View>
       </View>
-      <View className='at-row me-others-con' onClick={handleTaskList}>
+      {/* <View className='at-row me-others-con' onClick={handleTaskList}>
         <View className='at-col-1 textL'><AtIcon value='numbered-list' size='18' color='#2196F3' /></View>
         <View className='at-col-5 textL'>任务中心</View>
         <View className='at-col-6 textR'><AtIcon value='chevron-right' size='18' /></View>
-      </View>
+      </View> */}
     </View>
   );
 };

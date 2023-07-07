@@ -43,7 +43,7 @@ const SwiperImg = (props) => {
                     indicatorActiveColor='#333'
                     circular
                     indicatorDots
-                    autoplay>
+                    autoplay={false}>
                     {props.datas.map((item, index) => (
                         <SwiperItem key={index}>
                             <View 

@@ -157,4 +157,13 @@
 
 .lease-calendar {
     // width: 100%;
+    z-index: 1000;
+}
+
+.lease-timer-subbtn {
+    width: 90%;
+    position: fixed;
+    bottom: 32px;
+    background-color: #53a8ff;
+    color: #fff;
 }

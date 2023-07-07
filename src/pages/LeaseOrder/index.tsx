@@ -1,6 +1,6 @@
 import Taro, { useState, useEffect, useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { View, Image, Text, Button, ScrollView } from '@tarojs/components';
-import { AtRadio, AtList, AtListItem, AtTag, AtButton, AtIcon, AtBadge, AtActionSheet, AtModal, AtModalHeader, AtModalContent, AtModalAction } from 'taro-ui'
+import { AtForm, AtSwitch, AtRadio, AtList, AtListItem, AtTag, AtBadge, AtActionSheet, AtModal, AtModalHeader, AtModalContent, AtModalAction } from 'taro-ui'
 
 
 import './index.scss';
@@ -24,7 +24,9 @@ const LeaseOrder = () => {
     const [uid, setUid] = useState(4);
     const [selectTool, setSelectTool] = useState<any>();
     const [pageType, setPageType] = useState<any>(0);
-    // 接口数据
+    const [isTBPay, setIsTBPay] = useState<any>(false);
+
+    // 接口数据ostatus:0已下单未支付， 1已支付未核销，2核销完成，3关闭
     const [orderInfo, setOrderInfo] = useState<any>({});
     const [applyList, setApplyList] = useState<any>([]);
     const [tools, setTools] = useState<any>([]);
@@ -126,6 +128,9 @@ const LeaseOrder = () => {
     }
     const closeShare = () => {
         setShareStatus(false);
+    }
+    const isTbPayChange = (e) => {
+        setIsTBPay(e);
     }
 
     useDidShow(() => {
@@ -369,7 +374,9 @@ const LeaseOrder = () => {
                 ) : ''}
 
             </View>
-
+            <View className='lease-order-pay-selector'>
+                <AtSwitch class='switch' border={false} title='铊币支付' checked={isTBPay} color="#45AD21" onChange={isTbPayChange} />
+            </View>
             {/* TODO ostatus=0 */}
             {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
                 <View className='LeaseOrder-footer'>

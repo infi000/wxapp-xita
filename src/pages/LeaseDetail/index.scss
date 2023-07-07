@@ -42,11 +42,12 @@
 
 .lease-detail-subbtn {
     width: 95%;
-    position: fixed;
-    bottom: 100px;
+    // position: fixed;
+    // bottom: 100px;
     padding: 10px 20px;
-
-    .btn{
-        
+    margin-bottom: 30px;
+    button{
+        background-color: #53a8ff;
+        color: #fff;
     }
 }
