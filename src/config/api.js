@@ -1,11 +1,21 @@
 const MOCK = 'http://easy-mock.sftcwl.com/mock/5f6a20a67266ef5678785185/wxschool';
 const MOCK2 = 'http://easy-mock.sftcwl.com/mock/5f1a8bf410c3f359faddc7df/test';
 const yjw_test = 'https://dev.tangguostore.com/index.php/MiniApi';
-const yjw = 'https://dev.tangguostore.com/index.php/MiniApi';
+const yjw = 'https://dev.tangguostore.com';
 const community = 'https://heshenghui.zhiheworld.com';
-const WxApiRoot = yjw;
+const WxApiRoot = yjw + '/index.php/MiniApi'; 
+const assetRoot = yjw + '/Public/MiniApi/images'
 // https://www.tangguostore.com/index.php/MiniApi/CC/myowns?openid=oKDX35X2NHYdiZdb8ukgFZmqwM8M
+// https://dev.tangguostore.com/Public/MiniApi/images/jimai.jpg
+// https://dev.tangguostore.com/Public/MiniApi/images/paimai.jpg
 export default {
+  picJimai: assetRoot + '/jimai.jpg', // 图片
+  picPaimai: assetRoot + '/paimai.jpg', // 图片
+
+
+
+
+
   userInfo: WxApiRoot + '/user/info', // 1.	商品搜索（推荐、最热、最新、关键词、分类、页码）
   searchGoods: WxApiRoot + '/Shop/searchgoods', // 1.	商品搜索（推荐、最热、最新、关键词、分类、页码）
   goodsAllCtype: WxApiRoot + '/Shop/allctype', // 3.	获取商品类型
