@@ -229,6 +229,7 @@ const Lease = () => {
     }
 
     useDidShow(() => {
+        timerLayoutCloseFunc();
         // setResidue(roomDefault);
         const { params } = router;
         const { eid } = params;
@@ -389,7 +390,7 @@ const Lease = () => {
                     indicatorActiveColor='#333'
                     circular
                     indicatorDots
-                    autoplay>
+                    >
                     {experimentsDetail.pics.map((item, index) => (
                         <SwiperItem key={index}>
                             <View className='demo-text-1'>
@@ -458,6 +459,7 @@ const Lease = () => {
                     <View className='lease-selector-timer-num'>
                         <View>请选择时长：</View>
                         <AtInputNumber
+                            type="number"
                             disabledInput
                             min={1}
                             max={maxAtInputNumber}
@@ -524,11 +526,12 @@ const Lease = () => {
                 </AtFloatLayout>
             </View>
             {/* 选择时长弹层 */}
-            <View>
+            <View style={`display: ${timerLayout?'':'none'}` }>
                 <AtFloatLayout isOpened={timerLayout} title="请选择时长" onClose={timerLayoutCloseFunc}>
                 <View className='lease-selector-timer'>
                     <View className='lease-selector-timer-num'>
                         <AtInputNumber
+                            type="number"
                             disabledInput
                             min={1}
                             max={maxAtInputNumber}
