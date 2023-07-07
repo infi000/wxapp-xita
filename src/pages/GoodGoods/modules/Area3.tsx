@@ -10,7 +10,7 @@ import { showToast } from '@/utils/util';
 const Area = (props:any) => {
   const handlePageTo = (type: string) => {
     if(type === 'jimai'){
-      Taro.navigateTo({ url:'/subPackages/ConsignmentMenu/index' });
+      Taro.navigateTo({ url:'/subPackages/Consignment/index' });
     }
     if(type === 'paimai'){
       showToast('建设中！')

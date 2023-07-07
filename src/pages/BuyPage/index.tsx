@@ -2,7 +2,7 @@ import Taro, { useDidShow, useState, useRouter } from '@tarojs/taro';
 import { View } from '@tarojs/components';
 import { useSelector, useDispatch } from '@tarojs/redux';
 import Addr from './modules/Addr';
-import { AtListItem } from 'taro-ui';
+import { AtListItem, AtRadio, AtSwitch } from 'taro-ui';
 import { ImgError } from '../../static/images/index';
 import { getMyAddress, getOderDetail, payex } from './services';
 import { showToast, showSuccessToast } from '@/utils/util';
@@ -13,6 +13,7 @@ const BuyPage = () => {
   const [addrList, setAddrList] = useState([]);
   const [orderData, setOrderData] = useState({});
   const [defaultAddr, setDefaultAddt]: [false | any, Function] = useState(false);
+  const [payType, setPayType] = useState('ta');
   const router = useRouter();
   useDidShow(() => {
     const { params } = router;
@@ -54,7 +55,7 @@ const BuyPage = () => {
     payex({ addressid, tag, orderfrom: 1, paytype: 'miniwxpay' }).then(d => {
       if (d == '1') {
         Taro.navigateBack({
-          delta: 1 , success: function (res) {
+          delta: 1, success: function (res) {
             Taro.showToast({
               title: '购买成功',
               icon: 'success',
@@ -95,6 +96,19 @@ const BuyPage = () => {
     <View className='buypage-wrap'>
       <Addr defaultAddr={defaultAddr} />
       <AtListItem title={get(orderData, ['gdata', 0, 'title'], '未知')} note={`¥${get(orderData, ['total'], '-')}`} thumb={get(orderData, ['gdata', 0, 'fpath'], ImgError)}></AtListItem>
+      <View style={{ margin: '20px 0'}}>
+        <View className='at-article__h3' style={{ padding: '20px 0'}}>
+          选择支付方式：
+        </View>
+        <AtRadio
+          options={[
+            { label: '铊币', value: 'ta', },
+            { label: '微信支付', value: 'wx' },
+          ]}
+          value={payType}
+          onClick={setPayType}
+        />
+      </View>
       <View className='buypage-btn-wrap'>
         <View className='buypage-info'>实付款： {`¥${get(orderData, ['total'], '-')}`}</View>
 

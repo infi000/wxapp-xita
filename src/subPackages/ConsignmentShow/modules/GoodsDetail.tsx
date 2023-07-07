@@ -151,7 +151,7 @@ const GoodsDetail = (props: IProps) => {
               className='buy-btn'
               disabled
             >
-              购买
+              铊币支付
             </Button>
           )}
         </View>
