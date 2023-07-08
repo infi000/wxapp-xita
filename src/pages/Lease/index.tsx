@@ -157,16 +157,17 @@ const Lease = () => {
         let index = event.currentTarget.dataset.index;
         const _residue = [] as any[];
         let cur = { timer: '' };
-        for (let i = 0; i < roomDefault.length; i++) {
-            if (roomDefault[i].status != 'Residue-warp-disabled') {
+        for (let i = 0; i < residue.length; i++) {
+            // residue.length > 0 && residue[i]['status'] == 'Residue-warp-selector'
+            if (residue[i].status != 'Residue-warp-disabled') {
                 if (i == index) {
-                    roomDefault[i].status = 'Residue-warp-selector';
-                    cur = roomDefault[i];
+                    residue[i].status = 'Residue-warp-selector';
+                    cur = residue[i];
                 } else {
-                    roomDefault[i].status = 'Residue-warp';
+                    residue[i].status = 'Residue-warp';
                 }
             }
-            _residue.push(roomDefault[i])
+            _residue.push(residue[i])
         }
 
         setResidue([..._residue]);
@@ -525,7 +526,7 @@ const Lease = () => {
                                 </View>
                             ))}
                     </View>
-                    <Button onClick={startTimeLayoutCloseFunc} className='lease-timer-subbtn'>确定</Button>
+                    <Button key={1} onClick={startTimeLayoutCloseFunc} className='lease-starttimer-subbtn'>确定</Button>
                 </AtFloatLayout>
             </View>
             {/* 选择时长弹层 */}
@@ -544,7 +545,7 @@ const Lease = () => {
                         />
                         <View>（小时）</View>
                     </View>
-                    <Button onClick={timerLayoutCloseFunc} className='lease-timer-subbtn'>确定</Button>
+                    <Button key={2} onClick={timerLayoutCloseFunc} className='lease-timer-subbtn'>确定</Button>
                 </View>
                 </AtFloatLayout>
             </View>

@@ -160,10 +160,20 @@
     z-index: 1000;
 }
 
-.lease-timer-subbtn {
-    width: 90%;
+.lease-starttimer-subbtn {
+    width: 95%;
     position: fixed;
-    bottom: 32px;
+    bottom: 50px;
     background-color: #53a8ff;
     color: #fff;
+    z-index: 100;
+}
+.lease-timer-subbtn {
+    width: 95%;
+    // position: fixed;
+    // bottom: 100px;
+    margin-top: 40%;
+    background-color: #53a8ff;
+    color: #fff;
+    // z-index: 100;
 }
