@@ -1,6 +1,6 @@
 
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
-import { View, Swiper, SwiperItem, Image, Picker, Button } from '@tarojs/components';
+import { View, Swiper, SwiperItem, Image, Video, Button } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton, AtInputNumber, AtCalendar, AtFloatLayout } from 'taro-ui'
 import { useSelector, useDispatch } from '@tarojs/redux';
 import { currentDate,currentHour, showToast } from '@/utils/util';
@@ -70,6 +70,19 @@ const Lease = () => {
         
         // 获取项目信息
         getExperimentDetailService({ eid: eid }).then((res) => {
+            for(let i=0; i<res.pics.length; i++){
+                let item = res.pics[i];
+                let path = item.pic;
+                let suffix = path.substring(path.lastIndexOf(".")+1);
+                if(suffix == 'mp4'){
+                    res.pics[i].type = 'video'
+                }else{
+                    res.pics[i].type = 'image'
+                }
+            }
+            res.pics.sort((a,b)=>{
+                return parseInt(a.sort)-parseInt(b.sort);
+            })
             setExperimentsDetail(res);
         });
 
@@ -397,7 +410,25 @@ const Lease = () => {
                     {experimentsDetail.pics.map((item, index) => (
                         <SwiperItem key={index}>
                             <View className='demo-text-1'>
-                                <Image className='lease-swiper-img' src={item.pic} mode="aspectFit" />
+                                {item.type == 'video'?(
+                                    <Video
+                                    className='index-video'
+                                    style={"width:100%"}
+                                    src={item.pic}
+                                    controls={true}
+                                    autoplay={false}
+                                    // poster='https://misc.aotu.io/booxood/mobile-video/cover_900x500.jpg'
+                                    initialTime={0}
+                                    id='video'
+                                    loop={true}
+                                    muted={true}
+                                    showMuteBtn={true}
+                                />
+                                ):(
+                                    <Image className='lease-swiper-img' src={item.pic} mode="aspectFit" />
+                                )
+                                
+                                }
                             </View>
                         </SwiperItem>
                     ))}
