@@ -88,7 +88,7 @@ const GoodsDetail = (props: IProps) => {
   return (
     <View className='goodsshow-wrap'>
       {/* 商品图片价格描述 */}
-      <Swiper className='swiper-con' indicatorColor='#999' indicatorActiveColor='#ddd' circular indicatorDots autoplay>
+      <Swiper className='swiper-con' indicatorColor='#999' indicatorActiveColor='#ddd' circular indicatorDots>
         {detail.colorimgs &&
           detail.colorimgs[0] &&
           detail.colorimgs[0].map((item) => {
@@ -96,7 +96,7 @@ const GoodsDetail = (props: IProps) => {
             return (
               <SwiperItem key={id}>
                 <View className='swiper-img-con'>
-                  <Image lazyLoad style='width: 100%;height: 100%' src={fpath} />
+                  <Image lazyLoad style='height: 100%' src={fpath}  mode='aspectFit' />
                 </View>
               </SwiperItem>
             );
@@ -110,7 +110,7 @@ const GoodsDetail = (props: IProps) => {
       </View>
 
       {/* 商品属性 */}
-      <View className='goodsshow-con' style={{ paddingBottom: 0 }}>
+      <View className='goodsshow-con' style={{ paddingBottom: 0, overflowX: 'scroll' }}>
         <View className='at-row at-row__justify--between goods-attr-con'>
           <View className='at-col at-col-2 goods-attr'>品牌</View>
           <View className='at-col at-col-10  goods-attr-desc'>{detail.brand}</View>
