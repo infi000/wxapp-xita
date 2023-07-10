@@ -52,7 +52,7 @@ const BuyPage = () => {
     }
     const addressid = defaultAddr.id;
     const tag = orderid;
-    payex({ addressid, tag, orderfrom: 1, paytype: 'miniwxpay' }).then(d => {
+    payex({ addressid, tag, orderfrom: 1, paytype: payType }).then(d => {
       if (d == '1') {
         Taro.navigateBack({
           delta: 1, success: function (res) {
@@ -103,7 +103,7 @@ const BuyPage = () => {
         <AtRadio
           options={[
             { label: '铊币', value: 'ta', },
-            { label: '微信支付', value: 'wx' },
+            { label: '微信支付', value: 'miniwxpay' },
           ]}
           value={payType}
           onClick={setPayType}

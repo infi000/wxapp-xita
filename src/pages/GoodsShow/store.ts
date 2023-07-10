@@ -100,9 +100,9 @@ export default {
     },
     *createOrder({}, { all, call, put, select }) {
       const { gid,detail } = yield select((state) => state.goodsShow);
-      const { size, price } =detail;
+      const { size, price, deposit } =detail;
       // const {addresses} = yield call(getMyAddress);
-      const { orderid } = yield call(createOrder, { "id[]":gid,'sort[]':`1`,'sel[]':`1`,'parameters[]':`${size}`,'price[]':price,'num[]':'1' });
+      const { orderid } = yield call(createOrder, { "id[]":gid,'sort[]':`1`,'sel[]':`1`,'parameters[]':`${size}`,'price[]':price,'num[]':'1', "deposit": deposit || ''});
       Taro.navigateTo({ url:'/pages/BuyPage/index?orderid=' + orderid });
     },
     *createPicketOrder({params}: {params: {price: string;dates: string;times: string; num: number}}, { all, call, put, select }) {
