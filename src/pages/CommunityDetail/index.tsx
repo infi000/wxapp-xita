@@ -141,7 +141,7 @@ const CommunityDetail = () => {
               // className='at-col-12 recomenda-img'
               style={"width:100%;"}
               src={image}
-              controls={false}
+              controls={true}
               autoplay={true}
               initialTime={0}
               id='video'

@@ -94,6 +94,7 @@ const Recomenda = (props) => {
                                         loop={true}
                                         muted={true}
                                         showMuteBtn={true}
+                                        objectFit="cover"
                                     />
                                 ):(
                                     <Image className='at-col-12 recomenda-img' src={item.image} mode='aspectFill' />
