@@ -1,5 +1,5 @@
 import Taro, { useState, useRouter, useEffect } from '@tarojs/taro';
-import { View, Image, Text } from '@tarojs/components';
+import { View, Image, Text, Video } from '@tarojs/components';
 import { AtAvatar, AtIcon, AtFloatLayout, AtTextarea, AtButton } from 'taro-ui'
 
 
@@ -18,6 +18,7 @@ const CommunityDetail = () => {
   const [images, setImages] = useState<any>([]);
   const [image, setImage] = useState<any>([]);
   const [dumpUrl, setDumpUrl] = useState<any>('');
+  const [type, setType] = useState<any>('image');
 
   const [postId, setPostId] = useState<any>(0);
   const [fatherId, setFatherId] = useState<any>();
@@ -48,15 +49,15 @@ const CommunityDetail = () => {
       current: img,
     });
   }
-  
+
   const send = () => {
     console.log("send:", title, commentDetail)
     reply({
       content: commentDetail,
       post_id: parseInt(postId),
       // father_id: fatherId
-    }).then(res=> {
-      
+    }).then(res => {
+
       getDetailData();
     })
 
@@ -76,24 +77,31 @@ const CommunityDetail = () => {
       setComments(res.reply);
       setPostId(res.id);
       setImage(res.image);
-      
-      if(res.thumb_image){
+
+      if (res.thumb_image) {
         setDumpUrl(res.thumb_image)
       }
-      
 
-      if(res.images){
+      let imgPath = res.image;
+      let suffix = imgPath.substring(imgPath.lastIndexOf(".") + 1);
+      if (suffix == 'mp4') {
+        setType('video');
+      } else {
+        setType('image');
+      }
+
+      if (res.images) {
         res.images = res.images.split(",");
-        setImages(res.images.length>0?res.images:[]);
-      }else{
+        setImages(res.images.length > 0 ? res.images : []);
+      } else {
         setImages([]);
       }
-      
+
       // setFatherId(res.father_id)
     });
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     getDetailData();
   }, [])
 
@@ -101,11 +109,11 @@ const CommunityDetail = () => {
     let url = event.currentTarget.dataset.durl;
     // 跳转详情页
     Taro.navigateTo({
-      url: url+"&identity=share"
+      url: url + "&identity=share"
     });
   }
 
-let c = "<Text className='dump-text' data-durl={image} onClick={dumpLeaseOrder}>点击跳转</Text>"
+  let c = "<Text className='dump-text' data-durl={image} onClick={dumpLeaseOrder}>点击跳转</Text>"
   return (
     <View className='index'>
       <View className='at-article article'>
@@ -123,32 +131,44 @@ let c = "<Text className='dump-text' data-durl={image} onClick={dumpLeaseOrder}>
 
         <View className='at-article__p'>
           {content}
-          {dumpUrl!= ''?(
+          {dumpUrl != '' ? (
             <Text className='dump-text' data-durl={dumpUrl} onClick={dumpLeaseOrder}>点击跳转</Text>
-          ):''}
+          ) : ''}
         </View>
         <View className='at-article__p'>
-        {images.length > 0 && (
-          <View
-            className={`${
-              images.length == 4 ? "noWarp" : "imgs"
-            }`}
-          >
-            {images.map((items, index) => {
-              return (
-                <Image
-                  mode='aspectFill'
-                  key={index}
-                  onClick={() => imgClick(images, items)}
-                  src={items}
-                  className={`${
-                    images.length == 1 ? "oneImg" : "imgView"
-                  }`}
-                ></Image>
-              );
-            })}
-          </View>
-        )}
+          {type == 'video' ? (
+            <Video
+              // className='at-col-12 recomenda-img'
+              style={"width:100%;"}
+              src={image}
+              controls={false}
+              autoplay={true}
+              initialTime={0}
+              id='video'
+              loop={true}
+              muted={true}
+              showMuteBtn={true}
+            />
+          ) : ''}
+          {images.length > 0 && (
+            <View
+              className={`${images.length == 4 ? "noWarp" : "imgs"
+                }`}
+            >
+              {images.map((items, index) => {
+                return (
+                  <Image
+                    mode='aspectFill'
+                    key={index}
+                    onClick={() => imgClick(images, items)}
+                    src={items}
+                    className={`${images.length == 1 ? "oneImg" : "imgView"
+                      }`}
+                  ></Image>
+                );
+              })}
+            </View>
+          )}
         </View>
         <View className='reply'>
           <View onClick={changeAtFloatLayoutStatus}>

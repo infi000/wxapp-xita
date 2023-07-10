@@ -1,5 +1,5 @@
 import Taro, { useState, useReachBottom, useEffect, useDidShow } from '@tarojs/taro';
-import { View, ScrollView, Image } from '@tarojs/components';
+import { View, ScrollView, Image, Video } from '@tarojs/components';
 import { AtDivider } from 'taro-ui'
 
 
@@ -53,8 +53,14 @@ const Recomenda = (props) => {
         await getList({ page: curpage, page_size: pageSize, community_id: comunityId }).then((res) => {
             let _listData = listData as any[]
             for (let index in res.list) {
-                // console.log(index);
-                // res.list[index]['image'] = img2;
+                let imgPath = res.list[index].image;
+                let suffix = imgPath.substring(imgPath.lastIndexOf(".")+1);
+                if(suffix == 'mp4'){
+                    res.list[index].type = 'video'
+                }else{
+                    res.list[index].type = 'image'
+                }
+                
                 _listData.push(res.list[index]);
             }
             setListData([..._listData])
@@ -76,7 +82,23 @@ const Recomenda = (props) => {
                     {listData.map((item, index) => (
                         <View key={index} className='at-col at-col-6 recomenda-block' data-id={item.id} onClick={dumpDetailPage}>
                             <View className='recomenda-block-border'>
-                                <Image className='at-col-12 recomenda-img' src={item.image} mode='aspectFill' />
+                                {item.type == 'video'?(
+                                    <Video
+                                        className='at-col-12 recomenda-img'
+                                        style={"width:100%;height:241px"}
+                                        src={item.image}
+                                        controls={false}
+                                        autoplay={true}
+                                        initialTime={0}
+                                        id='video'
+                                        loop={true}
+                                        muted={true}
+                                        showMuteBtn={true}
+                                    />
+                                ):(
+                                    <Image className='at-col-12 recomenda-img' src={item.image} mode='aspectFill' />
+                                )}
+                                
                                 <View className='recomenda-block-title'>{item.title}</View>
                                 <View className='recomenda-block-info'>
                                     <Image className='recomenda-avatar' src={item.user.avatarUrl} mode='aspectFill' />

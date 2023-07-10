@@ -71,6 +71,7 @@ class App extends Component {
       // 'pages/PicketQr/index',
       'pages/CommunityDetail/index',
       'pages/Community/Add/index',
+      'pages/Community/AddVideo/index',
       // 'pages/Choujiang/index',
       'pages/SetAddrId/index',
       // 'pages/PicketResult/index',

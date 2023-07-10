@@ -415,8 +415,8 @@ const Lease = () => {
                                     className='index-video'
                                     style={"width:100%"}
                                     src={item.pic}
-                                    controls={true}
-                                    autoplay={false}
+                                    controls={false}
+                                    autoplay={true}
                                     // poster='https://misc.aotu.io/booxood/mobile-video/cover_900x500.jpg'
                                     initialTime={0}
                                     id='video'
