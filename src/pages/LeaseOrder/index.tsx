@@ -266,8 +266,30 @@ const LeaseOrder = () => {
     // 订单支付
     const orderPay = async () => {
         let oid = router.params.orderId;
+        let paytype = 'miniwxpay';
+        if(isTBPay){
+            paytype = 'ta';
+        }
         // 获取支付信息
-        let payInfo = await leasePayInfo({ oid: oid });
+        let payInfo = await leasePayInfo({ oid: oid,paytype:paytype });
+        // console.log("支付信息", payInfo);
+        // return;
+        // 铊币支付，不走下方的代码
+        if(isTBPay){
+            if(payInfo){
+                Taro.showToast({
+                    title: '购买成功',
+                    icon: 'success',
+                    duration: 2000,
+                })
+                // 获取订单信息
+                orderDetail({ oid: router.params.orderId }).then((res) => {
+                    setOrderInfo(res);
+                });
+            }
+            return;
+        }
+
         if (!payInfo.arraydata) {
             showToast("支付信息不存在");
             return;
@@ -374,9 +396,11 @@ const LeaseOrder = () => {
                 ) : ''}
 
             </View>
-            <View className='lease-order-pay-selector'>
-                <AtSwitch class='switch' border={false} title='铊币支付' checked={isTBPay} color="#45AD21" onChange={isTbPayChange} />
-            </View>
+            {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
+                <View className='lease-order-pay-selector'>
+                    <AtSwitch class='switch' border={false} title='铊币支付' checked={isTBPay} color="#45AD21" onChange={isTbPayChange} />
+                </View>
+            ) : ''}
             {/* TODO ostatus=0 */}
             {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
                 <View className='LeaseOrder-footer'>

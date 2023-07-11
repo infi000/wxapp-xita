@@ -267,7 +267,8 @@ const Lease = () => {
         let todaydate = currentDate();
         await getEquipmentBookTimes({
             epid: epid,
-            prebookdate: prebookdate
+            prebookdate: prebookdate,
+            eid: router.params.eid
         }).then((res) => {
             if(res.prebooks.length == 0){
                console.log("------------",roomDefault, residue);
