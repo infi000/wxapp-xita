@@ -1,5 +1,5 @@
 import Taro, { useState, useEffect, useDidShow, useRouter } from '@tarojs/taro';
-import { View, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
+import { View,Text, Swiper, SwiperItem, Image, Picker } from '@tarojs/components';
 import { AtList, AtListItem, AtInput, AtButton, AtInputNumber } from 'taro-ui'
 
 
@@ -17,7 +17,12 @@ const OrderTools = (props) => {
                 
                 {props.name}{props.num}
             </View>
-            <View className='price'>￥{props.price}</View>
+            {props.pricecolor?(
+                <View className='price'>￥<Text  style={`color:${props.pricecolor}`}>{props.price}</Text></View>
+            ):(
+                <View className='price'>￥{props.price}</View>
+            )}
+            
         </View>
     )
 }

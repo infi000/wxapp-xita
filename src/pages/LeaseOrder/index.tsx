@@ -359,8 +359,8 @@ const LeaseOrder = () => {
             </View>
             <View className='LeaseOrder-sale'>
                 <View className='title'>年卡会员</View>
-                <Tools title={""} key={101} name={"门票减免"} num="" price={orderInfo.yearsubtract}></Tools>
-                <Tools title={""} key={101} name={"项目减免"} num="" price={orderInfo.discount}></Tools>
+                <Tools title={""} key={101} name={"门票减免"} num="" price={"-"+orderInfo.yearsubtract} pricecolor='red'></Tools>
+                <Tools title={""} key={101} name={"项目减免"} num="" price={"-"+orderInfo.discount} pricecolor='red'></Tools>
             </View>
             {/*  TODO ostatus >= 1  */}
             {orderInfo.ostatus >= 0 ? (
