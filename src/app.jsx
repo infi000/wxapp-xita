@@ -86,6 +86,7 @@ class App extends Component {
       'pages/SearchRes/index',
       'pages/Collect/index',
       'pages/SortPage/index',
+      'pages/LeaseOrder/Modules/Protocol/index',
       
     ],
     window: {

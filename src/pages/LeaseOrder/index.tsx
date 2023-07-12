@@ -1,5 +1,5 @@
 import Taro, { useState, useEffect, useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
-import { View, Image, Text, Button, ScrollView } from '@tarojs/components';
+import { View, Image, Text, Button, Radio, WebView } from '@tarojs/components';
 import { AtForm, AtSwitch, AtRadio, AtList, AtListItem, AtTag, AtBadge, AtActionSheet, AtModal, AtModalHeader, AtModalContent, AtModalAction } from 'taro-ui'
 
 
@@ -9,7 +9,7 @@ import Apply from './Modules/Apply';
 import { orderDetail, applyJoin, applyJoinList, applyCheckPass, applyCheckUnPass, leasePayInfo, leaseOrderWxcode, leasePrebookToolAdd } from './services'
 import { sendContent } from '../Community/Add/services';
 import { getToolsService, getToolService } from '../Lease/services';
-import { showToast, showSuccessToast } from '@/utils/util';
+import { showToast, showSuccessToast, showErrorToast } from '@/utils/util';
 import QRCode from '../../utils/weapp-qrcode.js';
 
 const img = "https://img11.360buyimg.com/babel/s700x360_jfs/t1/4776/39/2280/143162/5b9642a5E83bcda10/d93064343eb12276.jpg!q90!cc_350x180";
@@ -25,6 +25,7 @@ const LeaseOrder = () => {
     const [selectTool, setSelectTool] = useState<any>();
     const [pageType, setPageType] = useState<any>(0);
     const [isTBPay, setIsTBPay] = useState<any>(false);
+    const [payProtocol, setPayProtocol] = useState<any>(false)
 
     // 接口数据ostatus:0已下单未支付， 1已支付未核销，2核销完成，3关闭
     const [orderInfo, setOrderInfo] = useState<any>({});
@@ -265,6 +266,10 @@ const LeaseOrder = () => {
 
     // 订单支付
     const orderPay = async () => {
+        if(!payProtocol){
+            showErrorToast("请勾选协议后，再进行预约");
+            return ;
+        }
         let oid = router.params.orderId;
         let paytype = 'miniwxpay';
         if(isTBPay){
@@ -320,6 +325,17 @@ const LeaseOrder = () => {
                 console.log(res)
             }
         })
+    }
+
+    const agreePayProtocol = () => {
+        setPayProtocol(true);
+    }
+    const dumpProtocol = (e) => {
+        console.log(e)
+        let src = e.currentTarget.dataset.url;
+        Taro.navigateTo({
+            url: "/pages/LeaseOrder/Modules/Protocol/index?url=" + src
+         })
     }
 
     useEffect(() => {
@@ -397,8 +413,19 @@ const LeaseOrder = () => {
 
             </View>
             {orderInfo.ostatus == 0 && router.params.identity == 'my' ? (
-                <View className='lease-order-pay-selector'>
-                    <AtSwitch class='switch' border={false} title='铊币支付' checked={isTBPay} color="#45AD21" onChange={isTbPayChange} />
+                <View>
+                    <View className='lease-order-pay-selector'>
+                        <AtSwitch class='switch' border={false} title='铊币支付' checked={isTBPay} color="#45AD21" onChange={isTbPayChange} />
+                    </View>
+                    <View className='lease-order-pay-protocol'>
+                        <Radio onClick={agreePayProtocol} checked={payProtocol}></Radio>
+                        <View>
+                        我已阅读并同意
+                        <Text onClick={dumpProtocol} data-url="https://apidev.leclubthallium.com/Uploads/Picture/2023-07-12/p1.pdf" className='href-text'>《租赁服务协议》</Text>与
+                        <Text onClick={dumpProtocol} data-url="https://apidev.leclubthallium.com/Uploads/Picture/2023-07-12/p2.pdf" className='href-text'>《隐私协议》</Text>与
+                        <Text onClick={dumpProtocol} data-url="https://apidev.leclubthallium.com/Uploads/Picture/2023-07-12/p3.pdf" className='href-text'>《数字证书使用协议》</Text>
+                        </View>
+                    </View>
                 </View>
             ) : ''}
             {/* TODO ostatus=0 */}

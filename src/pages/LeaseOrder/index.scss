@@ -236,3 +236,19 @@
     }
 }
 
+.lease-order-pay-protocol{
+    padding: 10px 20px;
+    font-size: 25px;
+    color: #606266;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #fff;
+
+    .href-text {
+        color:#409EFF;
+    }
+}
+
