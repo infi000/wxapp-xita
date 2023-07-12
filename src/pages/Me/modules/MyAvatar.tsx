@@ -45,7 +45,7 @@ const MyAvatar = () => {
           <View className='my-avatar-desc'>我的铊币</View>
         </View>
         <View className='at-col at-col-6'>
-          <View>{userInfo.levelscore || '-'}</View>
+          <View>lv:{userInfo.level} ({userInfo.levelscore || '-'}分)</View>
           <View className='my-avatar-desc'>等级积分</View>
         </View>
       </View>
