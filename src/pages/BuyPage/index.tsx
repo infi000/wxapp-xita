@@ -53,7 +53,7 @@ const BuyPage = () => {
     const addressid = defaultAddr.id;
     const tag = orderid;
     payex({ addressid, tag, orderfrom: 1, paytype: payType }).then(d => {
-      if (d == '1') {
+      if ( payType == 'ta') {
         Taro.navigateBack({
           delta: 1, success: function (res) {
             Taro.showToast({
