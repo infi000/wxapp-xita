@@ -14,12 +14,12 @@ export default {
         image: shop,
         selectedImage: shop_s,
       },
-      {
-        title: '社区',
-        type: ROUTER_NAME_MAP.community,
-        image: community,
-        selectedImage: community_s,
-      },
+      // {
+      //   title: '社区',
+      //   type: ROUTER_NAME_MAP.community,
+      //   image: community,
+      //   selectedImage: community_s,
+      // },
       {
         title: '预约',
         type: ROUTER_NAME_MAP.reserve,
